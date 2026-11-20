@@ -15,8 +15,8 @@ describe('world art', () => {
     expect(artScale(2, TIERS.low)).toBe('1x')
     expect(artScale(1, TIERS.high)).toBe('1x')
   })
-  it('has far, mid and foreground tiles at 1x and 2x for worlds 1 and 2', () => {
-    for (const w of ['w1', 'w2']) {
+  it('has far, mid and foreground tiles at 1x and 2x for all five worlds', () => {
+    for (const w of ['w1', 'w2', 'w3', 'w4', 'w5']) {
       for (const scale of ['1x', '2x']) {
         const files = worldArtFiles(w, scale)
         expect(Object.keys(files).sort()).toEqual(['far', 'foreground', 'mid'])
@@ -25,8 +25,8 @@ describe('world art', () => {
     }
   })
   it('returns null for a world without art', () => expect(worldArtFiles('w9', '1x')).toBe(null))
-  it('keeps the first world under the 1.5 MB budget at both scales', () => {
-    for (const w of ['w1', 'w2']) {
+  it('keeps every world under the 1.5 MB budget at both scales', () => {
+    for (const w of ['w1', 'w2', 'w3', 'w4', 'w5']) {
       expect(manifest.worlds[w].bytes['1x']).toBeLessThanOrEqual(1.5 * 1024 * 1024)
       expect(manifest.worlds[w].bytes['2x']).toBeLessThanOrEqual(1.5 * 1024 * 1024)
     }

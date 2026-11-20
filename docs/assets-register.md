@@ -25,9 +25,13 @@ OFL conditions that apply: keep the copyright and licence text with the fonts (d
 | World 1 art: `frontend/src/assets/worlds/w1/{far,mid,foreground}@{1x,2x}.webp` (misty hills, small village roofs, pines, blossom trees, a wooden pavilion, bamboo) | Drawn by the team as SVG by code (`frontend/tools/art/world1.mjs`), rasterised to WebP with sharp | Project licence (team-made; no traced photo, no stock file, no AI image, no real landmark, flag or religious symbol) | SVG generator source in the repository; `art-manifest.json` has sizes |
 | World 2 art: `frontend/src/assets/worlds/w2/{far,mid,foreground}@{1x,2x}.webp` (hazy hills, windmill, gabled riverside houses, poplars, stone embankment, lamp posts, flower boxes) | Same, `world2.mjs` | Same | Same |
 
+| World 3 art: `worlds/w3/{far,mid,foreground}@{1x,2x}.webp` (flat-topped hills, a distant cliff with a thin waterfall, birds, baobab and acacia trees, river bank, tall grass) | Same, `world3.mjs` | Same | Same |
+| World 4 art: `worlds/w4/...` (snow-capped peaks, fog bands, snowy pine forest, a timber hut with a gold window, copper rock stacks, bare branches, snowy rocks) | Same, `world4.mjs` | Same | Same |
+| World 5 art: `worlds/w5/...` (night hills, terraced sandstone houses with arched lit windows and lanterns, palms, banana leaves, hanging lanterns; no domes, minarets or temples) | Same, `world5.mjs` | Same | Same |
+
 Build tools for the art: `sharp` (Apache-2.0) and its bundled `libvips` (LGPL-3.0) rasterise the SVG at build time. They are dev tools in `frontend/tools/art/package.json`, not part of the app bundle. Build with `cd frontend/tools/art && npm install && npm run build`; the same input gives the same files.
 
-Alternative text: the scene canvas is decorative and hidden from assistive technology (`aria-hidden`). Everything needed to play is in the DOM, so these images need no alt text. Worlds 3, 4 and 5 are added by S-20.
+Alternative text: the scene canvas is decorative and hidden from assistive technology (`aria-hidden`). Everything needed to play is in the DOM, so these images need no alt text. 
 
 ## Audio
 
