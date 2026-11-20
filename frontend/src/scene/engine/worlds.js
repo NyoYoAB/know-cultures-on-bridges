@@ -1,5 +1,4 @@
-// Placeholder world descriptors and procedural silhouettes.
-// Palettes are placeholders until the world bible (S-08) is merged. World art (S-19, S-20) replaces
+// World descriptors and procedural silhouettes. World art (S-19, S-20) replaces
 // the procedural layers with textures that use the same layer names.
 
 /** Deterministic ridgeline: returns y values (0..1, from the top) for `points` samples. Pure. */
@@ -29,11 +28,12 @@ function mulberry32(seed) {
 
 const ridge = (color, speed, base, amp, seed, extra = {}) => ({ kind: 'ridge', color, speed, base, amp, seed, ...extra })
 
-function world(id, name, palette, timeOfDay) {
+function world(id, name, palette, timeOfDay, weather) {
   return {
     id,
     name,
     timeOfDay,
+    weather,
     palette,
     // Order is back to front. 'bridge' is the slot the bridge and the character render into.
     layers: [
@@ -47,10 +47,12 @@ function world(id, name, palette, timeOfDay) {
   }
 }
 
+// Palettes and time of day from the world bible (content/bible/worlds.md, art specification).
+// Colour roles: skyTop and skyBottom (sky gradient), far and mid (ridges), water, accent (scarf), plank, shade (foreground).
 export const PLACEHOLDER_WORLDS = {
-  w1: world('w1', 'World 1', { skyTop: '#f6c9c3', skyBottom: '#fbe9d9', far: '#b9c7b4', mid: '#7f9c86', water: '#5fa3a8', accent: '#c8321e', plank: '#e9c99a', shade: '#2f4a3c' }, 'dawn'),
-  w2: world('w2', 'World 2', { skyTop: '#f2c879', skyBottom: '#fbe6bd', far: '#c4b7a2', mid: '#a58e72', water: '#2f8c92', accent: '#a3361c', plank: '#e6d2ae', shade: '#4a3a2a' }, 'afternoon'),
-  w3: world('w3', 'World 3', { skyTop: '#c0552a', skyBottom: '#f1a45a', far: '#9c5a47', mid: '#6e3f3a', water: '#b86a4a', accent: '#6a2c91', plank: '#efc48d', shade: '#2e1a1a' }, 'sunset'),
-  w4: world('w4', 'World 4', { skyTop: '#123c52', skyBottom: '#8fc2cf', far: '#5f8999', mid: '#2d5668', water: '#1d5d74', accent: '#a8541f', plank: '#e3ecef', shade: '#0e2530' }, 'blue hour'),
-  w5: world('w5', 'World 5', { skyTop: '#121a4a', skyBottom: '#3b3f8c', far: '#2c2f6b', mid: '#1a1c47', water: '#23306e', accent: '#f2b63d', plank: '#2a2a60', shade: '#0b0d28' }, 'night'),
+  w1: world('w1', 'World 1', { skyTop: '#f4c6d0', skyBottom: '#f7f1e3', far: '#dde7e3', mid: '#6fa58c', water: '#2e4a62', accent: '#d94f30', plank: '#f7f1e3', shade: '#2e4a62' }, 'dawn', 'petals-mist'),
+  w2: world('w2', 'World 2', { skyTop: '#f3e7cf', skyBottom: '#d8c3a0', far: '#6b737a', mid: '#5e7f3e', water: '#3d8c8a', accent: '#c0643e', plank: '#d8c3a0', shade: '#2a2118' }, 'afternoon', 'drizzle-sun'),
+  w3: world('w3', 'World 3', { skyTop: '#1f3b73', skyBottom: '#f08a3c', far: '#7b5ea7', mid: '#7a4e2d', water: '#4e8c6a', accent: '#7b5ea7', plank: '#d9a441', shade: '#2b1608' }, 'sunset', 'dust-haze'),
+  w4: world('w4', 'World 4', { skyTop: '#1e4e5c', skyBottom: '#a9b8c6', far: '#a9b8c6', mid: '#2f5d50', water: '#1e4e5c', accent: '#b8693a', plank: '#f4f7fa', shade: '#14262e' }, 'blue-hour', 'fog-snow'),
+  w5: world('w5', 'World 5', { skyTop: '#23264f', skyBottom: '#2aa3a3', far: '#2f6b3f', mid: '#1d3a3a', water: '#2aa3a3', accent: '#f2a33a', plank: '#23264f', shade: '#0e1030' }, 'night', 'monsoon-fireflies'),
 }
