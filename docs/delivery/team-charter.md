@@ -2,8 +2,8 @@
 
 <!-- Copied into the target project by the Organiser at the start. Every teammate reads it first. -->
 
-Project: Know Cultures on Bridges · Repository: OWNER/know-cultures-on-bridges · Default branch: main · Integration branch: `develop`
-GitHub Project: <url> · Mode: team
+Project: Know Cultures on Bridges · Repository: NyoYoAB/know-cultures-on-bridges · Default branch: main · Integration branch: `develop`
+GitHub Project: https://github.com/users/NyoYoAB/projects/10 · Mode: team
 
 ## Roles
 

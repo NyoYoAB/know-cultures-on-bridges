@@ -1,0 +1,18 @@
+{
+  "repo": "NyoYoAB/know-cultures-on-bridges",
+  "defaultBranch": "main",
+  "project": {
+    "number": 10,
+    "id": "PVT_kwHOB_l1rs4BscuX",
+    "url": "https://github.com/users/NyoYoAB/projects/10",
+    "title": "Know Cultures on Bridges",
+    "owner": "NyoYoAB"
+  },
+  "mode": "team",
+  "phase": "3-discovery",
+  "briefSource": "openai:gpt-5",
+  "gates": {
+    "requirements": null,
+    "design": null
+  }
+}
