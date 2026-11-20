@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createSceneEngine } from '../engine/index.js'
+import { BRIDGE_TYPES } from '../bridges/geometry.js'
 
 const SLOTS = [
   { id: 's1', kind: 'sentence', weight: 3 },
@@ -20,6 +21,7 @@ export default function ScenePlayground() {
   const [tier, setTier] = useState('-')
   const [log, setLog] = useState('Loading the scene...')
   const [reduced, setReduced] = useState(false)
+  const [bridgeType, setBridgeType] = useState('stone-arch')
   const [rendering, setRendering] = useState(false)
 
   useEffect(() => {
@@ -32,7 +34,7 @@ export default function ScenePlayground() {
       setEngine(e)
       offs.push(e.onAnchors(setAnchors), e.onQuality((q) => setTier(`${q.tier}${q.auto ? ' (auto)' : ''}`)))
       await e.loadWorld('w1')
-      await e.showBridge({ type: 'placeholder', slots: SLOTS })
+      await e.showBridge({ type: 'stone-arch', slots: SLOTS })
       setLog('Ready.')
     })
     return () => {
@@ -62,8 +64,14 @@ export default function ScenePlayground() {
     <main data-testid="scene-playground" style={{ display: 'grid', gridTemplateRows: 'auto 1fr', minHeight: '100dvh' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', padding: '0.75rem', background: 'var(--c-paper, #fbf6ec)' }}>
         {['w1', 'w2', 'w3', 'w4', 'w5'].map((w) => (
-          <button key={w} onClick={run(`Load ${w}`, async (e) => { await e.loadWorld(w); await e.showBridge({ type: 'placeholder', slots: SLOTS }) })}>{w}</button>
+          <button key={w} onClick={run(`Load ${w}`, async (e) => { await e.loadWorld(w); await e.showBridge({ type: bridgeType, slots: SLOTS }) })}>{w}</button>
         ))}
+        <select aria-label="Bridge type" value={bridgeType} onChange={(ev) => { setBridgeType(ev.target.value); run('Show bridge', (e) => e.showBridge({ type: ev.target.value, slots: SLOTS }))() }}>
+          {BRIDGE_TYPES.map((t) => <option key={t}>{t}</option>)}
+        </select>
+        <button onClick={run('Light b1', (e) => e.lightPlank('b1'))}>Light b1</button>
+        <button onClick={run('Light b2', (e) => e.lightPlank('b2'))}>Light b2</button>
+        <button onClick={run('Reset planks', (e) => e.resetPlanks())}>Reset</button>
         <button onClick={run('Pan right', (e) => e.panTo(1))}>Pan right</button>
         <button onClick={run('Pan left', (e) => e.panTo(0))}>Pan left</button>
         <button onClick={run('Walk to b1', (e) => e.walkTo('b1'))}>Walk b1</button>

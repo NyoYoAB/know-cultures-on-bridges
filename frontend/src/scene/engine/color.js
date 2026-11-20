@@ -1,10 +1,10 @@
 // Colour helpers for procedural art. Colours are '#rrggbb' strings in world palettes and numbers inside Pixi.
 
 export function hexToNumber(hex) {
-  return parseInt(hex.slice(1), 16)
+  return typeof hex === 'number' ? hex : parseInt(hex.slice(1), 16)
 }
 
-/** Mix two '#rrggbb' colours. t = 0 gives a, t = 1 gives b. Returns a number. */
+/** Mix two colours ('#rrggbb' strings or numbers). t = 0 gives a, t = 1 gives b. Returns a number. */
 export function mix(a, b, t) {
   const ca = hexToNumber(a)
   const cb = hexToNumber(b)

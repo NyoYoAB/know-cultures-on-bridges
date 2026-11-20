@@ -4,6 +4,7 @@
 //   engine.loadWorld('w1')              // Promise: resolves when the cross-fade ends
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
+//   engine.lightPlank(blankId) / engine.resetPlanks()
 //   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
 //   engine.setQuality('auto' | 'high' | 'medium' | 'low')
@@ -14,7 +15,8 @@
 // Module contract for S-16 to S-18 (options.bridge, options.character, options.effects):
 //   ctx = { PIXI, container, palette, animate(fn), wake(), isReduced(), tier() }
 //   animate(fn): fn(dtMs) returns true while it still moves. Call wake() after a change to request a frame.
-//   bridge(ctx)    -> { show(spec) -> designRects[], hide(), destroy() }
+//   bridge(ctx)    -> { show(spec) -> designRects[], hide(), surfaceY?(x), lightPlank?(id), resetPlanks?(), destroy() }
+//                     spec = { type: one of BRIDGE_TYPES (scene/bridges/geometry.js), slots: [{ id, kind: 'sentence' | 'blank', weight }] }
 //   character(ctx) -> { walkTo({x}) Promise, runTo({x}) Promise, stumble() Promise, celebrate() Promise, place({x}), destroy() }
 //                     ctx.surfaceY(x) is the walking line of the bridge (set by the bridge module; arches and slopes)
 //   bridge may offer surfaceY(x) -> y in design px
@@ -27,7 +29,7 @@ import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
 import { DECK, toScreen } from './bridgeSlots.js'
 import { buildLayer } from './layers.js'
-import { createPlaceholderBridge } from './placeholders.js'
+import { createBridge } from '../bridges/bridge.js'
 import { createCharacter } from '../character/character.js'
 import { PLACEHOLDER_WORLDS } from './worlds.js'
 import { createWorldEffects } from '../effects/index.js'
@@ -44,7 +46,7 @@ export async function createSceneEngine(container, options = {}) {
     worlds = PLACEHOLDER_WORLDS,
     quality = 'auto',
     reducedMotion = false,
-    bridge: bridgeFactory = createPlaceholderBridge,
+    bridge: bridgeFactory = createBridge,
     character: characterFactory = createCharacter,
     effects: effectsFactory = createWorldEffects,
     env = {},
@@ -284,6 +286,11 @@ export async function createSceneEngine(container, options = {}) {
       loop.wake()
       await current.character.runTo({ x: r.x + r.width / 2 })
     },
+
+    /** Light the plank of a filled blank (glow, bounce, check mark). Resolves when the effect ends. */
+    lightPlank: (blankId) => current?.bridge.lightPlank?.(blankId) ?? Promise.resolve(),
+    /** Empty all planks again (replay). */
+    resetPlanks: () => current?.bridge.resetPlanks?.(),
 
     stumble: () => current?.character.stumble() ?? Promise.resolve(),
     celebrate: () => current?.character.celebrate() ?? Promise.resolve(),
