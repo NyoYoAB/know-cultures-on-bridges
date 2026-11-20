@@ -1,7 +1,5 @@
 name: Content
 
-# S-07. Needs S-05 (validator) merged. Add this file in the S-07 PR, not S-02.
-
 on:
   pull_request:
     branches: [develop, main]
@@ -9,6 +7,7 @@ on:
       - "content/**"
       - "frontend/src/game/core/**"
       - "package.json"
+      - "package-lock.json"
       - ".github/workflows/content.yml"
 
 permissions:
@@ -32,7 +31,12 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm run test:content
-      - run: npm run content:validate
-      - name: Release gate (all levels approved)
-        if: github.base_ref == 'main'
-        run: npm run content:validate -- --release
+      # content/worlds does not exist until the first world is merged (S-09).
+      # The validator exits 1 on a missing path, so skip the step only while the folder is empty.
+      # The release gate below has no skip: it fails with zero level files.
+      - name: Validate levels
+        if: ${{ hashFiles('content/worlds/**') != '' }}
+        run: npm run content:validate -- content/worlds
+      - name: Release gate (every level approved)
+        if: ${{ github.base_ref == 'main' }}
+        run: npm run content:validate -- --release content/worlds
