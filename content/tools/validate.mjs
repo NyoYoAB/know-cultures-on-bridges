@@ -122,6 +122,12 @@ export function validateLevel(level, opts = {}) {
     }
   }
 
+  // Answer leak: no answer may appear as a plain word in any sentence of the level
+  const plain = level.sentences.map((x) => ({ id: x.id, words: new Set(x.text.replace(/\{[^}]*\}/g, ' ').toLowerCase().match(/[a-z']+/g) ?? []) }))
+  for (const b of level.blanks) {
+    for (const p of plain) if (p.words.has(b.answer.toLowerCase())) err('answer-leak', `${b.id}: the answer "${b.answer}" is written in ${p.id}, so the sentence gives it away`)
+  }
+
   // CEFR band of the world
   const band = WORLD_BAND[level.world]
   if (band && (CEFR_RANK[level.cefr] < CEFR_RANK[band[0]] || CEFR_RANK[level.cefr] > CEFR_RANK[band[1]])) {
