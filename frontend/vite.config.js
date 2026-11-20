@@ -16,7 +16,13 @@ export default defineConfig({
         description: "A playful crossword game for learning English on bridges around the world.",
         start_url: "/",
         display: "standalone",
-        // Icons are added with the store assets (UI developer).
+        theme_color: "#f4c6d0",
+        background_color: "#fbf6ec",
+        icons: [
+          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "/icons/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
       },
       workbox: {
         // Shell, bundled level content and fonts/art/audio are precached for offline play (FR-11).
