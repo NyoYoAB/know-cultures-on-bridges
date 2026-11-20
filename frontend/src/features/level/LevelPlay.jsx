@@ -105,11 +105,11 @@ export default function LevelPlay({ level }) {
   const onKey = useCallback(
     (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey || status !== 'playing' || session.complete) return
-      if (e.target.closest?.('[role="radiogroup"], input, textarea, select, dialog')) return
+      if (e.target.closest?.('input, textarea, select, dialog')) return
       if (e.key === 'h' || e.key === 'H') {
         e.preventDefault()
         hint()
-      } else if (/^[1-9]$/.test(e.key) && tray && Number(e.key) <= tray.options.length) {
+      } else if (!e.target.closest?.('[role="radiogroup"]') && /^[1-9]$/.test(e.key) && tray && Number(e.key) <= tray.options.length) {
         e.preventDefault()
         choose(tray.options[Number(e.key) - 1])
       }

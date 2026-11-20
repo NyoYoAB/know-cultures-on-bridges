@@ -1,5 +1,5 @@
 // Pure view model: turns the level and the session into the props of the puzzle components (S-21).
-import { buildGrid, choicesFor, conflictsWithVisible, crossingsOf, hintsLeft, readingOrder, visibleLetters } from '../../game/core/index.js'
+import { buildGrid, choicesFor, conflictsWithVisible, crossingsOf, engineBridgeType, hintsLeft, readingOrder, visibleLetters } from '../../game/core/index.js'
 
 /** @typedef {import('../../game/core/types.js').Level} Level */
 
@@ -64,7 +64,8 @@ export function sentenceOf(level, blankId) {
 export function bridgeSpec(sentence) {
   const ids = [...sentence.text.matchAll(/\{(b\d+)\}/g)].map((m) => m[1])
   return {
-    type: sentence.bridge,
+    // Content uses the bridge ids of the world bible; the scene engine draws six types.
+    type: engineBridgeType(sentence.bridge),
     slots: [{ id: sentence.id, kind: 'sentence', weight: 3 }, ...ids.map((id) => ({ id, kind: 'blank', weight: 1 }))],
   }
 }
