@@ -4,6 +4,8 @@
 //   engine.loadWorld('w1')              // Promise: resolves when the cross-fade ends
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
+//   engine.lightPlank(blankId) / engine.resetPlanks()
+//   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
 //   engine.setQuality('auto' | 'high' | 'medium' | 'low')
 //   engine.setReducedMotion(boolean)
@@ -13,18 +15,24 @@
 // Module contract for S-16 to S-18 (options.bridge, options.character, options.effects):
 //   ctx = { PIXI, container, palette, animate(fn), wake(), isReduced(), tier() }
 //   animate(fn): fn(dtMs) returns true while it still moves. Call wake() after a change to request a frame.
-//   bridge(ctx)    -> { show(spec) -> designRects[], hide(), destroy() }
-//   character(ctx) -> { walkTo({x,y}) Promise, stumble() Promise, celebrate() Promise, place({x,y}), destroy() }
-//   effects(ctx)   -> { destroy(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
+//   bridge(ctx)    -> { show(spec) -> designRects[], hide(), surfaceY?(x), lightPlank?(id), resetPlanks?(), destroy() }
+//                     spec = { type: one of BRIDGE_TYPES (scene/bridges/geometry.js), slots: [{ id, kind: 'sentence' | 'blank', weight }] }
+//   character(ctx) -> { walkTo({x}) Promise, runTo({x}) Promise, stumble() Promise, celebrate() Promise, place({x}), destroy() }
+//                     ctx.surfaceY(x) is the walking line of the bridge (set by the bridge module; arches and slopes)
+//   bridge may offer surfaceY(x) -> y in design px
+//   effects(ctx)   -> { destroy(), beforeRender?(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
+//                     effect ctx also has { app, root, world, layer(kind) }; the default is scene/effects (S-16)
 
 import { DESIGN, SPAN, createCamera, easeInOutCubic, fitScene, parallaxOffset } from './camera.js'
 import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
-import { toScreen } from './bridgeSlots.js'
+import { DECK, toScreen } from './bridgeSlots.js'
 import { buildLayer } from './layers.js'
-import { createPlaceholderBridge, createPlaceholderCharacter } from './placeholders.js'
+import { createBridge } from '../bridges/bridge.js'
+import { createCharacter } from '../character/character.js'
 import { PLACEHOLDER_WORLDS } from './worlds.js'
+import { createWorldEffects } from '../effects/index.js'
 
 const FADE_MS = 450
 const AMBIENT_DRIFT = 0.012 // camera units, only for layers slower than the world
@@ -38,9 +46,9 @@ export async function createSceneEngine(container, options = {}) {
     worlds = PLACEHOLDER_WORLDS,
     quality = 'auto',
     reducedMotion = false,
-    bridge: bridgeFactory = createPlaceholderBridge,
-    character: characterFactory = createPlaceholderCharacter,
-    effects: effectsFactory = null,
+    bridge: bridgeFactory = createBridge,
+    character: characterFactory = createCharacter,
+    effects: effectsFactory = createWorldEffects,
     env = {},
   } = options
 
@@ -156,7 +164,14 @@ export async function createSceneEngine(container, options = {}) {
     let draw = animators.size > 0 // an animator that ends in this frame still changed the picture
     let again = false
     for (const fn of [...animators]) {
-      if (fn(dt)) again = true
+      let keep = false
+      try {
+        keep = fn(dt)
+      } catch (err) {
+        // One broken animator must not stop the scene.
+        console.error('Scene animator failed and was removed', err)
+      }
+      if (keep) again = true
       else animators.delete(fn)
     }
     if (camera.update(dt)) {
@@ -184,6 +199,7 @@ export async function createSceneEngine(container, options = {}) {
   function render() {
     applyCamera()
     if (state.anchorsDirty) flushAnchors()
+    current?.effects?.beforeRender?.()
     app.render()
   }
 
@@ -200,7 +216,7 @@ export async function createSceneEngine(container, options = {}) {
   }
 
   function makeCtx(container2, palette) {
-    return { PIXI, container: container2, palette, animate, wake: () => loop.wake(), isReduced: () => state.reduced, tier: () => TIERS[state.tierName] }
+    return { PIXI, container: container2, palette, animate, wake: () => loop.wake(), isReduced: () => state.reduced, tier: () => TIERS[state.tierName], surfaceY: (x) => current?.bridge?.surfaceY?.(x), deckY: DECK.y }
   }
 
   function destroyWorld(w) {
@@ -224,7 +240,7 @@ export async function createSceneEngine(container, options = {}) {
 
       const slot = layers.find((l) => l.def.kind === 'bridge')?.container ?? root
       const ctx = makeCtx(slot, def.palette)
-      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.(makeCtx(root, def.palette)) ?? null }
+      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
       const old = current
       current = next
       state.worldId = def.id
@@ -261,6 +277,20 @@ export async function createSceneEngine(container, options = {}) {
       loop.wake()
       await current.character.walkTo({ x: r.x + r.width / 2 })
     },
+
+    /** Run (faster than walkTo) to an anchor: the crossing at the end of a level. */
+    async runTo(anchorId) {
+      const r = anchorRects.find((a) => a.id === anchorId)
+      if (!r || !current) throw new Error(`Unknown anchor: ${anchorId}`)
+      camera.panTo(Math.min(1, Math.max(0, (r.x + r.width / 2 - DESIGN.width / 2) / SPAN)), 900)
+      loop.wake()
+      await current.character.runTo({ x: r.x + r.width / 2 })
+    },
+
+    /** Light the plank of a filled blank (glow, bounce, check mark). Resolves when the effect ends. */
+    lightPlank: (blankId) => current?.bridge.lightPlank?.(blankId) ?? Promise.resolve(),
+    /** Empty all planks again (replay). */
+    resetPlanks: () => current?.bridge.resetPlanks?.(),
 
     stumble: () => current?.character.stumble() ?? Promise.resolve(),
     celebrate: () => current?.character.celebrate() ?? Promise.resolve(),

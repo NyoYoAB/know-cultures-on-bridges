@@ -17,6 +17,7 @@ OFL conditions that apply: keep the copyright and licence text with the fonts (d
 | :--- | :--- | :--- | :--- |
 | UI icons (`Icon.jsx` paths) | Drawn by the team for this project | Project licence (team-made) | Source code in `frontend/src/components/ui/Icon.jsx` |
 | Star shape (`Stars.jsx`) | Drawn by the team | Project licence (team-made) | Source code |
+| App icon: `frontend/public/icons/icon-source.svg` and the PNGs `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (stone bridge, sun and traveller) | Drawn by the team as SVG, PNGs rendered from it in a browser | Project licence (team-made, no third-party parts, no AI-generated image, no real logo or landmark) | The SVG source in the same folder; the PNGs are made from it |
 
 World art, character and bridges are added by stories S-17 to S-20 and get rows here when they land.
 

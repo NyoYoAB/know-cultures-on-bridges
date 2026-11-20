@@ -74,6 +74,12 @@
 }
 @keyframes kc-spin { to { transform: rotate(360deg); } }
 
+/* Reduced motion (OS setting or in-game setting): the busy ring stands still. aria-busy and the label still say "working". */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion='false']) .kc-btn[data-busy]::after { animation: none; }
+}
+:root[data-reduced-motion='true'] .kc-btn[data-busy]::after { animation: none; }
+
 /* ---------- Toggle ---------- */
 .kc-toggle {
   display: flex;

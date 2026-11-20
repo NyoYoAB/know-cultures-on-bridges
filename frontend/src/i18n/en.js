@@ -65,5 +65,8 @@ export const en = {
   'tutorial.skip': 'Skip tutorial',
   'tutorial.replay': 'Replay tutorial',
   'tutorial.replayNote': 'Show the how-to-play steps again in the first level.',
+  'pwa.updateReady': 'Update ready.',
+  'pwa.reload': 'Reload',
+  'pwa.later': 'Later',
   'loading': 'Loading',
 }
