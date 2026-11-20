@@ -58,6 +58,8 @@ export async function createSceneEngine(container, options = {}) {
   const dpr = env.devicePixelRatio ?? (typeof window !== 'undefined' ? window.devicePixelRatio : 1)
 
   // Pixi is a separate chunk: it is not part of the first JS budget.
+  // The production CSP has no unsafe-eval. This shim must load before Pixi compiles any shader.
+  await import('pixi.js/unsafe-eval')
   const PIXI = await import('pixi.js')
 
   const state = {
