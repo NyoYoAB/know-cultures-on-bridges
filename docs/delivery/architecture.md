@@ -294,7 +294,7 @@ Base path `/api`. JSON only. All bodies have Pydantic limits (max lengths, max l
 
 | Method | Path | Request | Response | Auth |
 | :--- | :--- | :--- | :--- | :--- |
-| GET | `/health` | none | `{"status":"ok"}` | none |
+| GET | `/health` | none | `{"status":"healthy"}` | none |
 | GET | `/api/auth/google?nonce=&platform=web\|native` | query | 302 to Google, state cookie | none |
 | GET | `/api/auth/google/callback` | Google code, state | 302 to `/auth/success#token=…&nonce=…` or app deep link | state cookie |
 | GET | `/api/auth/apple?nonce=&platform=` | query | 302 to Apple | none |
@@ -403,7 +403,7 @@ flowchart LR
 | Preview | Vercel preview per PR (guest play only; sign-in off) | none | none |
 | Production | Vercel | Render web service | Managed Postgres (Neon or Render Postgres, see ADR-0006) |
 
-Secret names (values never in Git): `JWT_SECRET`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
+Secret names (values never in Git): `JWT_SECRET_KEY`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
 
 Rollback: Vercel instant rollback; Render "rollback to previous deploy"; Alembic migrations are additive in release 1 (no destructive change without a two-step migration); store apps use staged rollout (Play) and phased release (App Store). Because content ships in the app, a content fix needs a new web deploy and a new store build.
 
