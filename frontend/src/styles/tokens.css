@@ -1,0 +1,187 @@
+/* Design tokens for Know Cultures on Bridges.
+   Rules:
+   - Colour pairs listed in tokens.contrast.test.js must keep their contrast ratios.
+   - Sizes use rem, so the text size setting (--text-scale, 1 to 2; the app sets data-text-size) reflows the layout.
+   - Motion tokens drop to near zero in reduced motion.
+   - World palettes come from content/bible/worlds.md (art specification); a few accents are darkened to keep 3:1 on panels. */
+
+:root {
+  /* Type */
+  --font-display: 'Fredoka', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-text: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: 3.25rem;
+  --leading-tight: 1.15;
+  --leading-text: 1.5;
+
+  /* Text size setting, 1 to 2. Set by the app on <html>. */
+  --text-scale: 1;
+
+  /* Spacing (4 px grid, in rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Smallest touch target: 44 x 44 CSS px at 100 % text size */
+  --target-min: 2.75rem;
+
+  /* Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Colour: paper and ink */
+  --c-paper: #fbf6ec;
+  --c-paper-2: #f3ead7;
+  --c-panel: #fffdf8;
+  --c-ink: #1f2433;
+  --c-ink-soft: #4a5167;
+  --c-line: #7d8396;
+  --c-scrim: rgb(20 24 38 / 0.62);
+
+  /* Colour: brand and state */
+  --c-primary: #0b5d66;
+  --c-primary-hover: #084850;
+  --c-on-primary: #ffffff;
+  --c-lantern: #a63d0c;
+  --c-on-lantern: #ffffff;
+  --c-success: #1b6a38;
+  --c-danger: #a32222;
+  --c-warn: #7d5200;
+  --c-focus: #1a47c9;
+  --c-focus-halo: #ffffff;
+  --c-star-fill: #f4b323;
+  --c-star-edge: #5b3b00;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgb(31 36 51 / 0.14), 0 2px 6px rgb(31 36 51 / 0.1);
+  --shadow-2: 0 4px 12px rgb(31 36 51 / 0.18), 0 10px 28px rgb(31 36 51 / 0.14);
+  --shadow-3: 0 12px 32px rgb(31 36 51 / 0.28), 0 28px 64px rgb(31 36 51 / 0.2);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 480ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Layers */
+  --z-scene: 0;
+  --z-puzzle: 10;
+  --z-hud: 20;
+  --z-sheet: 30;
+  --z-dialog: 40;
+  --z-toast: 50;
+
+  /* World palette: default is world 1. Each world overrides it through data-world. */
+  --w-sky-top: #f4c6d0;
+  --w-sky-bottom: #f7f1e3;
+  --w-far: #dde7e3;
+  --w-mid: #6fa58c;
+  --w-water: #2e4a62;
+  --w-accent: #d94f30;
+  --w-plank: #f7f1e3;
+  --w-plank-ink: #2e4a62;
+  --w-panel: #fbf7ee;
+  --w-panel-ink: #23364a;
+}
+
+:root[data-world='w1'] {
+  /* World 1, dawn, weather petals-mist, bible colours: blossom, mist, jade, ink blue, paper, vermilion */
+  --w-sky-top: #f4c6d0;
+  --w-sky-bottom: #f7f1e3;
+  --w-far: #dde7e3;
+  --w-mid: #6fa58c;
+  --w-water: #2e4a62;
+  --w-accent: #d94f30;
+  --w-plank: #f7f1e3;
+  --w-plank-ink: #2e4a62;
+  --w-panel: #fbf7ee;
+  --w-panel-ink: #23364a;
+}
+
+:root[data-world='w2'] {
+  /* World 2, golden afternoon, weather drizzle-sun. Accent darkened from terracotta #c0643e for 3:1 on panels */
+  --w-sky-top: #f3e7cf;
+  --w-sky-bottom: #d8c3a0;
+  --w-far: #6b737a;
+  --w-mid: #5e7f3e;
+  --w-water: #3d8c8a;
+  --w-accent: #a9502c;
+  --w-plank: #d8c3a0;
+  --w-plank-ink: #2a2118;
+  --w-panel: #f8efdc;
+  --w-panel-ink: #2a2118;
+}
+
+:root[data-world='w3'] {
+  /* World 3, sunset, weather dust-haze */
+  --w-sky-top: #1f3b73;
+  --w-sky-bottom: #f08a3c;
+  --w-far: #7b5ea7;
+  --w-mid: #7a4e2d;
+  --w-water: #4e8c6a;
+  --w-accent: #7b5ea7;
+  --w-plank: #d9a441;
+  --w-plank-ink: #2b1608;
+  --w-panel: #fbf1dc;
+  --w-panel-ink: #2b1608;
+}
+
+:root[data-world='w4'] {
+  /* World 4, blue hour with fog and snow, weather fog-snow. Accent darkened from copper #b8693a for 3:1 */
+  --w-sky-top: #a9b8c6;
+  --w-sky-bottom: #f4f7fa;
+  --w-far: #a9b8c6;
+  --w-mid: #2f5d50;
+  --w-water: #1e4e5c;
+  --w-accent: #a35a2e;
+  --w-plank: #f4f7fa;
+  --w-plank-ink: #14262e;
+  --w-panel: #f4f7fa;
+  --w-panel-ink: #14262e;
+}
+
+:root[data-world='w5'] {
+  /* World 5, monsoon dusk then night, weather monsoon-fireflies */
+  --w-sky-top: #23264f;
+  --w-sky-bottom: #2aa3a3;
+  --w-far: #2f6b3f;
+  --w-mid: #1b1d4a;
+  --w-water: #2aa3a3;
+  --w-accent: #f2a33a;
+  --w-plank: #23264f;
+  --w-plank-ink: #f5d06f;
+  --w-panel: #23264f;
+  --w-panel-ink: #f5d06f;
+}
+
+/* Settings set by the app on <html>:
+   data-text-size = normal | large | xlarge   (100 %, 150 %, 200 %)
+   data-reduced-motion = true | false         (also follows the OS setting when not set) */
+:root[data-text-size='large'] { --text-scale: 1.5; }
+:root[data-text-size='xlarge'] { --text-scale: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion='false']) {
+    --dur-fast: 0.01ms;
+    --dur-base: 0.01ms;
+    --dur-slow: 0.01ms;
+  }
+}
+:root[data-reduced-motion='true'] {
+  --dur-fast: 0.01ms;
+  --dur-base: 0.01ms;
+  --dur-slow: 0.01ms;
+}
