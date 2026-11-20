@@ -101,7 +101,9 @@
     "text": "The Lantern Festival is on the last day of the Chinese New Year celebrations.",
     "source": "Lantern Festival, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Lantern_Festival",
-    "status": "unverified"
+    "quote": "it marks the final day of the traditional Chinese New Year celebrations.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

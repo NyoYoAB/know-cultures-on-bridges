@@ -98,10 +98,12 @@
     }
   ],
   "fact": {
-    "text": "Some people say kites started in China. People in China flew kites more than 2,000 years ago.",
+    "text": "Some people say kites started in China.",
     "source": "Kite, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Kite",
-    "status": "unverified"
+    "quote": "In China, the kite has been claimed as the invention of the 5th-century BC Chinese philosophers Mozi and Lu Ban.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

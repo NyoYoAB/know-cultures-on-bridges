@@ -98,10 +98,12 @@
     }
   ],
   "fact": {
-    "text": "Origami is the art of folding paper. The word is Japanese, but people all over the world fold paper.",
+    "text": "The word origami is Japanese, but people all over the world fold paper.",
     "source": "Origami, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Origami",
-    "status": "unverified"
+    "quote": "Although the word origami has Japanese roots, the practice itself is universal and its origin remains unknown.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

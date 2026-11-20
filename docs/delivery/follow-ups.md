@@ -18,4 +18,4 @@ Owner: Solution Architect. Non-blocking review notes and known gaps. Every open 
 | F-12 | Organiser | Facts: each fact is checked against a source that allows fetching (Britannica refuses automated fetches), with the URL and a quote recorded; `--release` refuses unverified facts. | architect | each world | in progress |
 | F-13 | test on #58 | The busy spinner turns forever under reduced motion. Use a static or pulsing indicator. Also test the kit with the app's `data-text-size` setting once react wires it. | ui, test | before S-43 | open |
 | F-14 | test on #59 | Frame-time AC of S-15 is not measured. Measure it on real devices. | test | S-45 | open |
-| F-15 | Organiser | World 1 facts 1, 3-9 have no verbatim quote yet, so they stay unverified. Record exact sentences (under 125 characters) before release. | architect | before release | open |
+| F-15 | Organiser | World 1 facts: record verbatim quotes (under 125 characters); the in-game text says no more than its quote. All 10 recorded on 2026-11-20. | architect | before release | done |

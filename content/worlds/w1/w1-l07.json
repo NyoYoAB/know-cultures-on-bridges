@@ -101,7 +101,9 @@
     "text": "Some bamboo plants can grow almost one metre in one day.",
     "source": "Bamboo, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Bamboo",
-    "status": "unverified"
+    "quote": "Certain species of bamboo can grow 91 centimeters (36 inches) within a 24-hour period.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

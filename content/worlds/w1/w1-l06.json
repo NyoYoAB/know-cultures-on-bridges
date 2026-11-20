@@ -101,7 +101,9 @@
     "text": "Rice is the main food for more than half of the people in the world.",
     "source": "Rice, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Rice",
-    "status": "unverified"
+    "quote": "is the staple food of over half of the world's population.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

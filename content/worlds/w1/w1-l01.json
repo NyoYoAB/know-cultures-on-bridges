@@ -77,10 +77,12 @@
     }
   ],
   "fact": {
-    "text": "Tea comes from the leaves of the tea plant. People in China drank tea more than 2,000 years ago.",
+    "text": "People in China drank tea more than 2,000 years ago.",
     "source": "History of tea, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/History_of_tea",
-    "status": "unverified"
+    "quote": "tea was drunk by Han dynasty emperors as early as the 2nd century BCE.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

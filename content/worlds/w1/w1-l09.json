@@ -98,10 +98,12 @@
     }
   ],
   "fact": {
-    "text": "Hangul, the Korean alphabet, was created in the 1440s.",
+    "text": "Hangul was first shown to people in the 1440s.",
     "source": "Hangul, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Hangul",
-    "status": "unverified"
+    "quote": "The script was announced around late 1443 to early 1444.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",
