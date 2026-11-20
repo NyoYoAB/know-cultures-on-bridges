@@ -31,6 +31,10 @@ export function worldArtFiles(worldId, scale) {
   return Object.keys(out).length ? out : null
 }
 
+// How many worlds use each file. A file is unloaded only when the last user lets go: loading the same world
+// again (replay) must not destroy the textures of the world that is still on screen.
+const users = new Map()
+
 /** Load the textures. A failed file is left out (that layer stays procedural). */
 export async function loadWorldArt(PIXI, worldId, scale) {
   const files = worldArtFiles(worldId, scale)
@@ -44,6 +48,7 @@ export async function loadWorldArt(PIXI, worldId, scale) {
         // Repeat sideways only. Repeating up and down would blend the top row with the bottom row (a faint line).
         texture.source.style.addressModeU = 'repeat'
         texture.source.style.addressModeV = 'clamp-to-edge'
+        users.set(f.url, (users.get(f.url) ?? 0) + 1)
         art[name] = { texture, y: f.y, height: f.height, url: f.url }
       } catch (err) {
         console.warn(`World art ${worldId}/${name} failed to load; using the procedural layer`, err)
@@ -55,5 +60,12 @@ export async function loadWorldArt(PIXI, worldId, scale) {
 
 export function unloadWorldArt(PIXI, art) {
   if (!art) return
-  for (const a of Object.values(art)) PIXI.Assets.unload(a.url).catch(() => {})
+  for (const a of Object.values(art)) {
+    const left = (users.get(a.url) ?? 1) - 1
+    if (left > 0) users.set(a.url, left)
+    else {
+      users.delete(a.url)
+      PIXI.Assets.unload(a.url).catch(() => {})
+    }
+  }
 }
