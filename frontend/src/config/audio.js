@@ -1,5 +1,6 @@
 // Audio files and sprite map (ADR-0007). The files come from S-22 (UI developer).
-// Until they exist, a missing file is skipped without an error.
+// TODO(ui, S-22): confirm the file paths and the sprite times below when the audio lands.
+// Until the files exist, a missing file is skipped without an error.
 export const audioConfig = {
   musicFadeMs: 1500,
   musicVolume: 0.5,
