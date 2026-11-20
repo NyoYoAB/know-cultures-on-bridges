@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkLogin, loginResultOf, parseAuthFragment } from './fragment.js'
+import { checkLogin, isOwnAuthLink, loginResultOf, parseAuthFragment } from './fragment.js'
 
 describe('parseAuthFragment', () => {
   it('reads a fragment and a full deep link', () => {
@@ -27,5 +27,13 @@ describe('loginResultOf', () => {
     expect(loginResultOf('kcb://auth/error')).toBe('error')
     expect(loginResultOf('kcb://x/success?y=1')).toBe('success')
     expect(loginResultOf('https://app.example/worlds')).toBeNull()
+  })
+})
+
+describe('isOwnAuthLink', () => {
+  it('accepts only the own scheme under /auth', () => {
+    expect(isOwnAuthLink('com.example.knowcultures://auth/success#token=x', 'com.example.knowcultures')).toBe(true)
+    expect(isOwnAuthLink('other.app://auth/success#token=x', 'com.example.knowcultures')).toBe(false)
+    expect(isOwnAuthLink('com.example.knowcultures://level/1', 'com.example.knowcultures')).toBe(false)
   })
 })

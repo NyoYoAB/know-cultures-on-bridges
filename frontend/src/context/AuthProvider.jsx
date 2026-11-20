@@ -3,7 +3,8 @@ import { AuthContext } from './authContext.js'
 import { AUTH_EXPIRED_EVENT, apiFetch, apiUrl } from '../utils/api.js'
 import { closeLoginPage, isNativeApp, onDeepLink, openLoginPage } from '../utils/native.js'
 import { clearToken, newLoginNonce, readToken, saveToken, takeLoginNonce } from '../services/auth/authStorage.js'
-import { checkLogin, loginResultOf } from '../services/auth/fragment.js'
+import { config } from '../config/config.js'
+import { checkLogin, isOwnAuthLink, loginResultOf } from '../services/auth/fragment.js'
 
 // A login result is handled once per fragment, so a second render (StrictMode) does not use the nonce twice.
 const handled = new Map()
@@ -42,6 +43,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     if (!isNativeApp()) return undefined
     return onDeepLink((url) => {
+      if (!isOwnAuthLink(url, config.appScheme)) return
       const result = loginResultOf(url)
       if (!result) return
       closeLoginPage()

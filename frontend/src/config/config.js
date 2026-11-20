@@ -8,6 +8,8 @@ export const config = {
     emailSignIn: import.meta.env.VITE_FEATURE_EMAIL_SIGNIN === "1",
     appleSignIn: import.meta.env.VITE_FEATURE_APPLE_SIGNIN === "1",
   },
+  // URL scheme of the native app for the sign-in return (deep link <scheme>://auth/success). Placeholder until the final app ID is chosen.
+  appScheme: import.meta.env.VITE_APP_SCHEME || "com.example.knowcultures",
   ui: {
     appName: "Know Cultures on Bridges",
   },
