@@ -80,6 +80,3 @@ Previews: a preview URL is not in `CORS_ORIGINS`. Preview deploys give guest pla
 
 Not written yet. The signing secret names are in `architecture.md`, section Deployment. They live in GitHub, never in Git.
 
-## Hardening follow-ups
-
-- Remove `'unsafe-inline'` from the CSP `style-src` when the UI kit and PixiJS no longer need inline styles.
