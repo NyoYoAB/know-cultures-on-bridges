@@ -68,6 +68,7 @@ export default function ScenePlayground() {
         <button onClick={run('Pan left', (e) => e.panTo(0))}>Pan left</button>
         <button onClick={run('Walk to b1', (e) => e.walkTo('b1'))}>Walk b1</button>
         <button onClick={run('Walk to b3', (e) => e.walkTo('b3'))}>Walk b3</button>
+        <button onClick={run('Run to b3', (e) => e.runTo('b3'))}>Run b3</button>
         <button onClick={run('Stumble', (e) => e.stumble())}>Stumble</button>
         <button onClick={run('Celebrate', (e) => e.celebrate())}>Celebrate</button>
         {['auto', 'high', 'medium', 'low'].map((q) => (
