@@ -1,5 +1,9 @@
 import { t } from '../i18n/index.js'
 import { useSettings } from '../hooks/useSettings.js'
+import { Button } from '../components/ui/index.js'
+import { allLevels } from '../services/content/levels.js'
+import { setTutorialReplay } from '../storage/index.js'
+import { useNavigate } from 'react-router-dom'
 import { TEXT_SIZES, QUALITIES } from '../storage/settings.js'
 
 const TOGGLES = [
@@ -12,6 +16,11 @@ const TOGGLES = [
 
 export default function SettingsPage() {
   const { settings, update, saveFailed } = useSettings()
+  const navigate = useNavigate()
+  async function replayTutorial() {
+    await setTutorialReplay(true)
+    if (allLevels[0]) navigate('/level/' + allLevels[0].id)
+  }
   return (
     <section data-testid="settings-page">
       <h1>{t('settings.title')}</h1>
@@ -36,6 +45,13 @@ export default function SettingsPage() {
           </label>
         ))}
       </form>
+      <section aria-labelledby="tutorial-title">
+        <h2 id="tutorial-title">{t('tutorial.label')}</h2>
+        <p>{t('tutorial.replayNote')}</p>
+        <Button variant="secondary" onClick={replayTutorial} data-testid="replay-tutorial">
+          {t('tutorial.replay')}
+        </Button>
+      </section>
     </section>
   )
 }

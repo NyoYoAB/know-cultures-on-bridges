@@ -23,3 +23,9 @@ export const markAgeNoticeSeen = () => kvSet('ageNoticeSeen', true)
 export const saveSession = (session) => kvSet('session:' + session.levelId, session)
 export const loadSession = (levelId) => kvGet('session:' + levelId)
 export const clearSession = (levelId) => kvDel('session:' + levelId)
+
+// "Replay tutorial" from the settings. It lives only on this device: the synced flag tutorialDone never goes back to false.
+export async function hasTutorialReplay() {
+  return (await kvGet('tutorialReplay')) === true
+}
+export const setTutorialReplay = (on) => (on ? kvSet('tutorialReplay', true) : kvDel('tutorialReplay'))

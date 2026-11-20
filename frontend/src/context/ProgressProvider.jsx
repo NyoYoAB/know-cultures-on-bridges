@@ -29,11 +29,19 @@ export function ProgressProvider({ children }) {
     return saveProgress(next)
   }, [])
 
+  const markTutorialDone = useCallback(() => {
+    if (latest.current.tutorialDone) return
+    const next = { ...latest.current, tutorialDone: true }
+    latest.current = next
+    setProgress(next)
+    return saveProgress(next)
+  }, [])
+
   const value = useMemo(() => {
     const completed = new Set(Object.keys(progress.levels))
     const bestStars = (id) => progress.levels[id]?.bestStars ?? 0
-    return { progress, completed, bestStars, complete, ready }
-  }, [progress, complete, ready])
+    return { progress, completed, bestStars, complete, markTutorialDone, ready }
+  }, [progress, complete, markTutorialDone, ready])
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }
