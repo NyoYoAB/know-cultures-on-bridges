@@ -12,7 +12,7 @@
   "sentences": [
     {
       "id": "s1",
-      "text": "The bridge {b1} when a tall ship comes.",
+      "text": "The bridge {b1} when a big ship comes.",
       "bridge": "drawbridge"
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "id": "s3",
-      "text": "The ship is very {b3}, so the bridge opens.",
+      "text": "The ship is very {b3}, so the bridge goes up.",
       "bridge": "drawbridge"
     },
     {

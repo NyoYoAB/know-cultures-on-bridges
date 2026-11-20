@@ -22,17 +22,17 @@
     },
     {
       "id": "s3",
-      "text": "The water was {b3}. Nobody was in it.",
+      "text": "The water felt {b3}, so nobody swam.",
       "bridge": "drawbridge"
     },
     {
       "id": "s4",
-      "text": "Were you {b4} after the long walk?",
+      "text": "Did you feel {b4} after the long walk?",
       "bridge": "drawbridge"
     },
     {
       "id": "s5",
-      "text": "It was a {b5} day by the river.",
+      "text": "We had a {b5} day by the river.",
       "bridge": "drawbridge"
     }
   ],
@@ -81,8 +81,8 @@
         "corn"
       ],
       "explain": {
-        "coat": "A coat is clothes. Water cannot be a coat.",
-        "corn": "Corn is a plant we eat. Water cannot be corn."
+        "coat": "A coat is clothes. Water cannot feel like a coat.",
+        "corn": "Corn is a plant we eat. Water cannot feel like corn."
       }
     },
     {
@@ -97,8 +97,8 @@
         "tiger"
       ],
       "explain": {
-        "tried": "\"Tried\" is the past of \"try\". After \"Were you\" we need a feeling.",
-        "tiger": "A tiger is an animal. You cannot be a tiger after a walk."
+        "tried": "\"Tried\" is the past of \"try\". After \"feel\" we need a feeling word.",
+        "tiger": "A tiger is an animal. You cannot feel tiger after a walk."
       }
     },
     {
@@ -109,12 +109,12 @@
       "col": 0,
       "options": [
         "beautiful",
-        "breakfast",
-        "telephone"
+        "delicious",
+        "talkative"
       ],
       "explain": {
-        "breakfast": "Breakfast is a meal. It cannot describe a day.",
-        "telephone": "A telephone is for calls. It cannot describe a day."
+        "delicious": "\"Delicious\" is for food that tastes good. A day cannot taste good.",
+        "talkative": "\"Talkative\" is for people who talk a lot. A day cannot talk."
       }
     }
   ],

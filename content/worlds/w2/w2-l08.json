@@ -109,12 +109,12 @@
       "col": 0,
       "options": [
         "opposite",
-        "sandwich",
-        "birthday"
+        "upstairs",
+        "downhill"
       ],
       "explain": {
-        "sandwich": "A sandwich is food. \"Opposite\" tells us where.",
-        "birthday": "A birthday is a special day. \"Opposite\" tells us where."
+        "upstairs": "\"Upstairs\" means on a higher floor. It does not tell us where the hotel is next to the bridge.",
+        "downhill": "We say \"downhill from\" a place. \"Opposite\" tells us the hotel is across from the bridge."
       }
     }
   ],

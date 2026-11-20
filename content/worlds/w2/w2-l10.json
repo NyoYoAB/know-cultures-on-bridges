@@ -109,12 +109,12 @@
       "col": 0,
       "options": [
         "thousand",
-        "sandwich",
-        "elephant"
+        "hundreds",
+        "thirteen"
       ],
       "explain": {
-        "sandwich": "A sandwich is food. Here we need a number.",
-        "elephant": "An elephant is an animal. Here we need a number."
+        "hundreds": "After \"two\" we do not add -s: we say \"two thousand years\", not \"two hundreds years\".",
+        "thirteen": "\"Two thirteen\" is not a number. We say \"two thousand\"."
       }
     }
   ],
