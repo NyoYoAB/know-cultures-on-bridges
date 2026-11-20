@@ -10,9 +10,14 @@
         "setup": "node scripts/setup.js",
         "test": "npm --prefix frontend test",
         "lint": "npm --prefix frontend run lint",
-        "build": "npm --prefix frontend run build"
+        "build": "npm --prefix frontend run build",
+        "content:validate": "node content/tools/validate.mjs",
+        "test:content": "node --test \"content/tools/*.test.mjs\""
     },
     "engines": {
         "node": ">=22"
+    },
+    "devDependencies": {
+        "ajv": "^8.20.0"
     }
 }
