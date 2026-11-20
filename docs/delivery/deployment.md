@@ -28,7 +28,8 @@ Migrations run at each start: `alembic upgrade head && uvicorn ...`. The free pl
 | `DATABASE_URL` | Render (linked from the `kcb-db` database) | Postgres connection string |
 | `CORS_ORIGINS` | Render dashboard | Exact origins, comma-separated, no trailing slash, no `*` |
 | `APP_BASE_URL` | Render dashboard | Web app URL |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Render dashboard (S-30) | From Google Cloud |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Render dashboard (S-30) | From the Google Cloud OAuth client |
+| `GOOGLE_REDIRECT_URI` | Render dashboard (S-30) | `https://<web domain>/api/auth/google/callback`. The backend refuses http. |
 | `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Render dashboard (S-32) | From Apple Developer |
 | `EMAIL_API_KEY`, `EMAIL_FROM` | Render dashboard (S-31) | From the email provider |
 | `APP_DEEP_LINK_URL` | Render dashboard (S-36) | App URL scheme |
@@ -80,3 +81,10 @@ Previews: a preview URL is not in `CORS_ORIGINS`. Preview deploys give guest pla
 
 Not written yet. The signing secret names are in `architecture.md`, section Deployment. They live in GitHub, never in Git.
 
+## User tasks before sign-in works
+
+| Task | Where |
+| :--- | :--- |
+| Create a Google Cloud OAuth client of type **Web application**. Add the redirect URI `https://<web domain>/api/auth/google/callback`. | Google Cloud console |
+| Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI` on the Render service. | Render dashboard |
+| Set `APP_DEEP_LINK_URL` when the app scheme exists. | Render dashboard |

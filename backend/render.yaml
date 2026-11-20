@@ -37,10 +37,16 @@ services:
       - key: APP_BASE_URL
         sync: false
       # Added by later stories (sign-in, email). Keep sync: false.
-      # - key: GOOGLE_CLIENT_ID
-      #   sync: false
-      # - key: GOOGLE_CLIENT_SECRET
-      #   sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      # Production: https://<web domain>/api/auth/google/callback (the backend refuses http).
+      - key: GOOGLE_REDIRECT_URI
+        sync: false
+      # App URL scheme for the native sign-in return (S-36, S-41).
+      - key: APP_DEEP_LINK_URL
+        sync: false
       # - key: APPLE_SERVICES_ID
       #   sync: false
       # - key: APPLE_TEAM_ID
