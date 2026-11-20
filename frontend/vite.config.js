@@ -11,5 +11,11 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.{js,jsx}"],
     environment: "node",
+    coverage: {
+      include: ["src/game/core/**"],
+      exclude: ["src/game/core/**/*.test.js", "src/game/core/types.js", "src/game/core/fixtures.js"],
+      // The game core is shared with the validator: keep it well tested (S-04).
+      thresholds: { lines: 90 },
+    },
   },
 })
