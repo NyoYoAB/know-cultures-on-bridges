@@ -3,6 +3,7 @@ import { t } from '../../i18n/index.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { deleteMyAccount, eraseLocalData, exportMyData, saveBlobAsFile } from '../../services/privacy/dataRights.js'
+import { saveOrShareFile } from '../../utils/native.js'
 
 /** What the game keeps, with download, erase on this device, and account deletion. No dark patterns: every dialog has two plain, equal buttons. */
 export default function DataSection() {
@@ -16,10 +17,14 @@ export default function DataSection() {
     setMessage(t('data.downloading'))
     const r = await exportMyData()
     setBusy(false)
-    if (r.ok) {
-      saveBlobAsFile(r.blob, 'my-game-data.json')
+    if (!r.ok) return setMessage(t('data.downloadError'))
+    try {
+      await saveOrShareFile(r.blob, 'my-game-data.json', saveBlobAsFile)
       setMessage(t('data.downloaded'))
-    } else setMessage(t('data.downloadError'))
+    } catch (err) {
+      // Closing the share sheet is not an error.
+      setMessage(/cancel/i.test(String(err?.message)) ? '' : t('data.downloadError'))
+    }
   }
 
   async function erase() {
