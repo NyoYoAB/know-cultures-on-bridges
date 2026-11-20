@@ -95,3 +95,5 @@ Not written yet. The signing secret names are in `architecture.md`, section Depl
 The start command has `--proxy-headers --forwarded-allow-ips='*'`, so the API sees the real client address behind the Render proxy (rate limits use it). This is safe only while Render's proxy is the only way in.
 
 The start command also has `--no-access-log`. The uvicorn access log prints the query string, and the sign-in callback has the OAuth code and state in it. Render still keeps its own request log, which has the path and status. If the app gets a log filter that removes query strings on `/api/auth/*`, the flag can go.
+
+The Render and Vercel edge logs may keep the query string of the sign-in callback. The OAuth code in it is single-use and expires in minutes. The API also redacts the query string of `/api/auth/*` in its own access log.
