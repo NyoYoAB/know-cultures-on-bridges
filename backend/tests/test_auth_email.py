@@ -291,3 +291,50 @@ def test_unknown_provider_is_refused(monkeypatch):
     get_settings.cache_clear()
     with pytest.raises(RuntimeError, match="EMAIL_PROVIDER"):
         get_settings()
+
+
+# --- review fixes (test on #84) -------------------------------------------------------------------
+
+def test_spoofed_forwarded_for_does_not_bypass_the_ip_limit(client, mail, monkeypatch):
+    """Behind one proxy, only the last X-Forwarded-For entry counts; the client writes the start."""
+    monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    get_settings.cache_clear()
+    codes = []
+    for i in range(14):
+        headers = {"X-Forwarded-For": f"10.0.0.{i}, 198.51.100.7"}  # spoofed first, proxy-added last
+        codes.append(client.post("/api/auth/email/start", json={"email": f"p{i}@example.com"}, headers=headers).status_code)
+    assert codes[:10] == [202] * 10
+    assert set(codes[10:]) == {429}
+
+
+def test_real_clients_behind_the_proxy_have_separate_limits(client, mail, monkeypatch):
+    monkeypatch.setenv("TRUSTED_PROXY_HOPS", "1")
+    get_settings.cache_clear()
+    for i in range(10):
+        start_ok = client.post("/api/auth/email/start", json={"email": f"a{i}@example.com"}, headers={"X-Forwarded-For": "198.51.100.7"})
+        assert start_ok.status_code == 202
+    other = client.post("/api/auth/email/start", json={"email": "b@example.com"}, headers={"X-Forwarded-For": "203.0.113.5"})
+    assert other.status_code == 202
+
+
+def test_forwarded_for_is_ignored_without_trusted_proxies(client, mail):
+    for i in range(10):
+        client.post("/api/auth/email/start", json={"email": f"c{i}@example.com"}, headers={"X-Forwarded-For": f"10.1.0.{i}"})
+    response = client.post("/api/auth/email/start", json={"email": "c10@example.com"}, headers={"X-Forwarded-For": "10.1.0.99"})
+    assert response.status_code == 429
+
+
+def test_rate_limiter_frees_keys_whose_hits_have_expired():
+    now = [0.0]
+    limiter = RateLimiter(limit=3, window_seconds=60, clock=lambda: now[0])
+    for i in range(60_000):
+        limiter.hit(f"key-{i}")
+    assert len(limiter) == 60_000
+    now[0] += 61
+    limiter.hit("fresh")
+    assert len(limiter) == 1
+
+
+@pytest.mark.parametrize("code", ["١٢٣٤٥٦", "１２３４５６"])
+def test_verify_refuses_non_ascii_digits(client, mail, code):
+    assert verify(client, code).status_code == 422

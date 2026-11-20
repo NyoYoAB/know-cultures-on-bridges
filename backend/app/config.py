@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     email_api_key: str = ""
     email_from: str = ""
 
+    # Proxies in front of the app that append to X-Forwarded-For (Render: 1). 0 = ignore the header.
+    trusted_proxy_hops: int = 0
+
     # Other settings (Apple) are added by their stories.
 
     model_config = SettingsConfigDict(

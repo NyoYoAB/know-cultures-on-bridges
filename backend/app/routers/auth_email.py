@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from ..config import get_settings
 from ..db import get_db
 from ..services import mailer as mailer_service
+from ..services.client_ip import client_ip
 from ..services.email_codes import check_code, email_hash, issue_code, normalize_email
 from ..services.identity import find_or_create_user
 from ..services.rate_limit import RateLimiter, enforce
@@ -54,12 +55,7 @@ class EmailIn(BaseModel):
 
 
 class VerifyIn(EmailIn):
-    code: str = Field(pattern=r"^\d{6}$")
-
-
-def _client_ip(request: Request) -> str:
-    # Behind Render, uvicorn runs with --proxy-headers, so this is the real client address.
-    return request.client.host if request.client else "unknown"
+    code: str = Field(pattern=r"^[0-9]{6}$")  # ASCII digits only: \d also matches digits of other scripts
 
 
 def _require_enabled() -> None:
@@ -71,7 +67,7 @@ def _require_enabled() -> None:
 async def start(body: EmailIn, request: Request, db: Session = Depends(get_db)):
     """Send a 6-digit code to the address. The answer is the same for every address."""
     _require_enabled()
-    enforce(start_per_ip, _client_ip(request))
+    enforce(start_per_ip, client_ip(request))
     enforce(start_per_email, email_hash(body.email))
     code = issue_code(db, body.email)
     try:
@@ -85,7 +81,7 @@ async def start(body: EmailIn, request: Request, db: Session = Depends(get_db)):
 def verify(body: VerifyIn, request: Request, db: Session = Depends(get_db)):
     """Check the code and return the app token. Wrong, old or dead codes all get the same answer."""
     _require_enabled()
-    enforce(verify_per_ip, _client_ip(request))
+    enforce(verify_per_ip, client_ip(request))
     if not check_code(db, body.email, body.code):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=BAD_CODE)
     user = find_or_create_user(db, "email", normalize_email(body.email))

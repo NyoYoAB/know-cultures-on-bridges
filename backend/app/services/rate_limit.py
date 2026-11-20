@@ -20,6 +20,7 @@ class RateLimiter:
         self._clock = clock
         self._hits: dict[str, deque[float]] = {}
         self._lock = threading.Lock()
+        self._last_sweep = clock()
 
     def hit(self, key: str) -> int:
         """Count one hit. Return 0 when allowed, or the seconds to wait when the limit is reached."""
@@ -31,10 +32,23 @@ class RateLimiter:
             if len(hits) >= self.limit:
                 return max(1, math.ceil(hits[0] + self.window - now))
             hits.append(now)
-            if len(self._hits) > 10_000:  # drop idle keys so memory stays small
-                for k in [k for k, v in self._hits.items() if not v]:
-                    del self._hits[k]
+            self._sweep(now)
             return 0
+
+    def _sweep(self, now: float) -> None:
+        """At most once per window, drop keys whose hits are all older than the window.
+
+        Without this, a key that is never hit again keeps its old hits in memory forever.
+        """
+        if now - self._last_sweep < self.window:
+            return
+        self._last_sweep = now
+        cutoff = now - self.window
+        for key in [k for k, v in self._hits.items() if not v or v[-1] <= cutoff]:
+            del self._hits[key]
+
+    def __len__(self) -> int:
+        return len(self._hits)
 
     def reset(self) -> None:
         with self._lock:
