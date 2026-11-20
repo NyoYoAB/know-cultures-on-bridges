@@ -14,7 +14,7 @@ services:
     buildCommand: pip install -r requirements.txt
     # The free plan has no pre-deploy command, so migrations run at start.
     # Migrations are additive in release 1 (architecture.md, Deployment).
-    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -55,10 +55,15 @@ services:
       #   sync: false
       # - key: APPLE_PRIVATE_KEY
       #   sync: false
-      # - key: EMAIL_API_KEY
-      #   sync: false
-      # - key: EMAIL_FROM
-      #   sync: false
+      # Email one-time code sign-in (S-31). Off until the user has a sending domain.
+      - key: EMAIL_SIGNIN_ENABLED
+        value: "false"
+      - key: EMAIL_PROVIDER
+        value: "resend"
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
 
 databases:
   - name: kcb-db

@@ -31,7 +31,9 @@ Migrations run at each start: `alembic upgrade head && uvicorn ...`. The free pl
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Render dashboard (S-30) | From the Google Cloud OAuth client |
 | `GOOGLE_REDIRECT_URI` | Render dashboard (S-30) | `https://<web domain>/api/auth/google/callback`. The backend refuses http. |
 | `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Render dashboard (S-32) | From Apple Developer |
-| `EMAIL_API_KEY`, `EMAIL_FROM` | Render dashboard (S-31) | From the email provider |
+| `EMAIL_SIGNIN_ENABLED` | `render.yaml` (S-31) | `false` until the sending domain is verified. Then set `true` in the dashboard. |
+| `EMAIL_PROVIDER` | `render.yaml` (S-31) | `resend` |
+| `EMAIL_API_KEY`, `EMAIL_FROM` | Render dashboard (S-31) | From the email provider. `EMAIL_FROM` is an address on the verified domain. |
 | `APP_DEEP_LINK_URL` | Render dashboard (S-36) | App URL scheme |
 
 The app names the signing key `JWT_SECRET_KEY` (the architecture text says `JWT_SECRET`).
@@ -88,3 +90,6 @@ Not written yet. The signing secret names are in `architecture.md`, section Depl
 | Create a Google Cloud OAuth client of type **Web application**. Add the redirect URI `https://<web domain>/api/auth/google/callback`. | Google Cloud console |
 | Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `GOOGLE_REDIRECT_URI` on the Render service. | Render dashboard |
 | Set `APP_DEEP_LINK_URL` when the app scheme exists. | Render dashboard |
+| Choose the mail provider (the Blueprint assumes Resend), verify the sending domain, then set `EMAIL_API_KEY`, `EMAIL_FROM` and `EMAIL_SIGNIN_ENABLED=true`. | Mail provider, Render dashboard |
+
+The start command has `--proxy-headers --forwarded-allow-ips='*'`, so the API sees the real client address behind the Render proxy (rate limits use it). This is safe only while Render's proxy is the only way in.
