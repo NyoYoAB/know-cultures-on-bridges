@@ -62,7 +62,7 @@ Config file: `frontend/vercel.json` (build, SPA fallback, auth proxy, headers, C
 
 ### Backend origin in the file
 
-`vercel.json` cannot read environment variables. The origin `https://kcb-backend.onrender.com` is in two places: the `/api/auth` rewrite and the CSP `connect-src`. If Render gives the service another URL, change both places and deploy again.
+`vercel.json` cannot read environment variables. The origin `https://kcb-backend.onrender.com` is a placeholder: replace it with the real Render URL after the first backend deploy. It is in two places: the `/api/auth` rewrite and the CSP `connect-src`. Change both, then deploy again.
 
 ### Rules in the file
 
@@ -79,3 +79,7 @@ Previews: a preview URL is not in `CORS_ORIGINS`. Preview deploys give guest pla
 ## Mobile builds (S-41, S-42)
 
 Not written yet. The signing secret names are in `architecture.md`, section Deployment. They live in GitHub, never in Git.
+
+## Hardening follow-ups
+
+- Remove `'unsafe-inline'` from the CSP `style-src` when the UI kit and PixiJS no longer need inline styles.
