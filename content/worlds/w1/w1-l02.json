@@ -1,0 +1,92 @@
+{
+  "id": "w1-l02",
+  "world": "w1",
+  "order": 2,
+  "cefr": "A1",
+  "title": "Lanterns at Night",
+  "hints": 3,
+  "grid": {
+    "cols": 4,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The lanterns are {b1}.",
+      "bridge": "lantern-wood"
+    },
+    {
+      "id": "s2",
+      "text": "A cat has four {b2}.",
+      "bridge": "lantern-wood"
+    },
+    {
+      "id": "s3",
+      "text": "There are {b3} boats on the river.",
+      "bridge": "lantern-wood"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "red",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "red",
+        "rod",
+        "rid"
+      ],
+      "explain": {
+        "rod": "A rod is a long, thin stick. It is not a colour.",
+        "rid": "\"Rid\" is not a colour. We need a colour here."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "legs",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "legs",
+        "logs",
+        "pegs"
+      ],
+      "explain": {
+        "logs": "Logs are big pieces of wood from trees.",
+        "pegs": "Pegs hold clothes on a line."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "two",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "two",
+        "too",
+        "toe"
+      ],
+      "explain": {
+        "too": "\"Too\" means \"also\" or \"very\". It sounds like \"two\".",
+        "toe": "A toe is part of your foot."
+      }
+    }
+  ],
+  "fact": {
+    "text": "People in China made paper about 2,000 years ago.",
+    "source": "Paper, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Paper",
+    "quote": "The oldest known archaeological fragments of the immediate precursor to modern paper date to the 2nd century BCE in China.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

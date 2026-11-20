@@ -132,6 +132,11 @@ export function validateLevel(level, opts = {}) {
   // Soft guide checks (warnings)
   for (const s of level.sentences) if (words(s.text) > 16) warn('sentence-length', `${s.id} has ${words(s.text)} words (guide: at most 16)`)
 
+  // Facts (FR-09): a verified fact names the page that was checked and quotes it.
+  if (level.fact.status === 'verified' && (!level.fact.url || !level.fact.quote || !level.fact.checked)) {
+    err('fact', 'a verified fact needs url, quote and checked (date)')
+  }
+  if (opts.release && level.fact.status !== 'verified') err('fact', 'the fact is not verified against its source')
   if (opts.release && level.review.status !== 'approved') err('review', 'level is not approved for release (review.status must be "approved")')
   return { errors, warnings }
 }

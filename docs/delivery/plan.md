@@ -99,7 +99,7 @@ Sprint 0 is sequential: S-01 first; S-02 and S-03 start when S-01 is merged. Aft
 Acceptance criteria:
 
 - [ ] Given a fresh clone, when I run `npm run setup` and `npm run dev`, then the backend answers `/health` and the Vite app opens, on Windows and on Linux.
-- [ ] Given production settings without `JWT_SECRET` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.
+- [ ] Given production settings without `JWT_SECRET_KEY` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.
 - [ ] Given the frontend, when I run `npm test`, then Vitest runs, and `npm run lint` and `npm run build` pass.
 - [ ] Given the repository, when I search it, then no secret is committed and `.env.example` files have placeholders only.
 
@@ -764,7 +764,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the Blueprint, when it is applied, then the API starts on `$PORT`, the health check passes, and migrations run before start.
-- [ ] Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET` and `IDENTITY_PEPPER` are generated.
+- [ ] Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET_KEY` and `IDENTITY_PEPPER` are generated.
 - [ ] Given a bad deploy, when rollback is needed, then the runbook in the PR says how to roll back the service.
 
 ### S-40 Deploy the web app to Vercel with a strict CSP

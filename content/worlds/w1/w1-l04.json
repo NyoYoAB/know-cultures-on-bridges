@@ -1,0 +1,111 @@
+{
+  "id": "w1-l04",
+  "world": "w1",
+  "order": 4,
+  "cefr": "A1",
+  "title": "Blossom Garden",
+  "hints": 3,
+  "grid": {
+    "cols": 6,
+    "rows": 4
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The flowers are {b1}.",
+      "bridge": "zigzag-wood"
+    },
+    {
+      "id": "s2",
+      "text": "A bird sings in the {b2}.",
+      "bridge": "zigzag-wood"
+    },
+    {
+      "id": "s3",
+      "text": "My brother is {b3} years old.",
+      "bridge": "zigzag-wood"
+    },
+    {
+      "id": "s4",
+      "text": "The {b4} is blue today.",
+      "bridge": "zigzag-wood"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "pink",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "pink",
+        "jump",
+        "sofa"
+      ],
+      "explain": {
+        "jump": "\"Jump\" is a verb. Here we need a colour.",
+        "sofa": "A sofa is a seat in a house. It is not a colour."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "tree",
+      "dir": "across",
+      "row": 1,
+      "col": 2,
+      "options": [
+        "tree",
+        "soup",
+        "jump"
+      ],
+      "explain": {
+        "soup": "Soup is food. Birds sing in trees.",
+        "jump": "\"Jump\" is a verb. Here we need a place."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "ten",
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "options": [
+        "ten",
+        "cat",
+        "big"
+      ],
+      "explain": {
+        "cat": "A cat is an animal. Here we need a number.",
+        "big": "\"Big\" is an adjective. Here we need a number."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "sea",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "sea",
+        "run",
+        "eat"
+      ],
+      "explain": {
+        "run": "\"Run\" is a verb. Here we need a thing.",
+        "eat": "\"Eat\" is a verb. Here we need a thing."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Some people say kites started in China. People in China flew kites more than 2,000 years ago.",
+    "source": "Kite, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kite",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}
