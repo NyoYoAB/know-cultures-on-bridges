@@ -108,10 +108,9 @@ export function validateLevel(level, opts = {}) {
   }
 
   // Crossings and the distractor rule (FR-01, FR-02)
-  if (!isTutorial(level)) {
-    if (crossings.length === 0) err('crossing', 'a level after the tutorial needs at least one crossing')
-    else if (!isConnected(level, crossings)) err('crossing', 'all blanks must be linked into one crossing group')
-  }
+  // Every level has at least one crossing. Only the tutorial (w1, levels 1 to 3) may leave blanks unlinked.
+  if (crossings.length === 0) err('crossing', 'every level needs at least one crossing')
+  else if (!isTutorial(level) && !isConnected(level, crossings)) err('crossing', 'all blanks must be linked into one crossing group')
   for (const b of level.blanks) {
     const xs = crossingsOf(crossings, b.id)
     if (!xs.length) continue

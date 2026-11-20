@@ -6,7 +6,7 @@
   "title": "Tea by the River",
   "hints": 3,
   "grid": {
-    "cols": 4,
+    "cols": 3,
     "rows": 5
   },
   "sentences": [
@@ -17,7 +17,7 @@
     },
     {
       "id": "s2",
-      "text": "The river is very {b2}.",
+      "text": "The {b2} drinks milk by the river.",
       "bridge": "lantern-wood"
     },
     {
@@ -31,7 +31,7 @@
       "id": "b1",
       "answer": "tea",
       "dir": "across",
-      "row": 2,
+      "row": 1,
       "col": 0,
       "options": [
         "tea",
@@ -45,18 +45,18 @@
     },
     {
       "id": "b2",
-      "answer": "long",
-      "dir": "across",
+      "answer": "cat",
+      "dir": "down",
       "row": 0,
-      "col": 0,
+      "col": 2,
       "options": [
-        "long",
-        "song",
-        "lung"
+        "cat",
+        "cot",
+        "cut"
       ],
       "explain": {
-        "song": "A song is music. It is not a size.",
-        "lung": "A lung is inside your body. It is not a size."
+        "cot": "A cot is a small bed for a baby. A bed cannot drink.",
+        "cut": "A cut is a small hurt on your skin. It cannot drink."
       }
     },
     {

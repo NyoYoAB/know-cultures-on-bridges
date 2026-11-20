@@ -198,7 +198,7 @@ The validator (`content/tools/validate.mjs`) uses the game core, so the app and 
 | Answer | Answer is not lower-case letters `a-z`; answer not in options |
 | Options | Fewer than 3 or more than 4; duplicates; exactly one option is the answer |
 | Grid | A blank runs outside the grid; two blanks put different letters in one cell; two parallel blanks touch and make an unintended word |
-| Crossing | Levels 4+: fewer than one crossing; the crossing graph is not connected (levels 4+) |
+| Crossing | Any level: no crossing (FR-01). Levels 4+: the crossing graph is not connected (only w1 levels 1 to 3 may have an unlinked blank) |
 | Distractors | A distractor has a different length from the answer; a distractor of a crossing blank matches the answer at every crossing cell (FR-02) |
 | Explanations | A distractor has no explanation |
 | CEFR | Tag missing; tag lower than the world minimum; tag decreases by more than one band inside a world |

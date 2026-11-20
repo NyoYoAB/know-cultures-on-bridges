@@ -6,18 +6,18 @@
   "title": "The Tea House",
   "hints": 3,
   "grid": {
-    "cols": 4,
-    "rows": 5
+    "cols": 6,
+    "rows": 4
   },
   "sentences": [
     {
       "id": "s1",
-      "text": "My mother has a {b1} cup.",
+      "text": "My mother has a {b1} teapot.",
       "bridge": "covered-wind-rain"
     },
     {
       "id": "s2",
-      "text": "Be careful! The tea is {b2}.",
+      "text": "Be careful! The {b2} is hot.",
       "bridge": "covered-wind-rain"
     },
     {
@@ -31,48 +31,48 @@
       "id": "b1",
       "answer": "blue",
       "dir": "across",
-      "row": 0,
+      "row": 3,
       "col": 0,
       "options": [
         "blue",
-        "glue",
-        "clue"
+        "jump",
+        "sing"
       ],
       "explain": {
-        "glue": "Glue is for sticking paper. It is not a colour.",
-        "clue": "A clue helps you find an answer. It is not a colour."
+        "jump": "\"Jump\" is something you do. Here we need a colour.",
+        "sing": "\"Sing\" is something you do. Here we need a colour."
       }
     },
     {
       "id": "b2",
-      "answer": "hot",
+      "answer": "cup",
       "dir": "across",
-      "row": 4,
-      "col": 0,
+      "row": 2,
+      "col": 3,
       "options": [
-        "hot",
-        "hat",
-        "hit"
+        "cup",
+        "sit",
+        "eat"
       ],
       "explain": {
-        "hat": "A hat is clothes for your head.",
-        "hit": "\"Hit\" is a verb. Here we need an adjective."
+        "sit": "\"Sit\" is something you do. Here we need a thing.",
+        "eat": "\"Eat\" is something you do. Here we need a thing."
       }
     },
     {
       "id": "b3",
       "answer": "rice",
-      "dir": "across",
-      "row": 2,
-      "col": 0,
+      "dir": "down",
+      "row": 0,
+      "col": 3,
       "options": [
         "rice",
-        "race",
-        "nice"
+        "book",
+        "song"
       ],
       "explain": {
-        "race": "A race is a sport. You cannot eat it.",
-        "nice": "\"Nice\" is an adjective. Here we need a food."
+        "book": "You read a book. You cannot eat it.",
+        "song": "A song is music. You cannot eat it."
       }
     }
   ],

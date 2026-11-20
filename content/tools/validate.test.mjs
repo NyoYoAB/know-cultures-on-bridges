@@ -10,7 +10,7 @@ import { findLevelFiles, pathProblems, validateFiles, validateLevel } from './va
 const fx = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 const codes = (r) => new Set(r.errors.map((e) => e.code))
 
-test('valid fixtures pass, including a tutorial level with no crossing', () => {
+test('valid fixtures pass, including a tutorial level with an unlinked blank', () => {
   const r = validateFiles(findLevelFiles([path.join(fx, 'valid')]))
   assert.equal(r.count, 2)
   assert.deepEqual(r.errors, [])
@@ -20,6 +20,7 @@ const cases = {
   schema: 'schema', id: 'id', answer: 'answer', 'distractor-length': 'distractor-length', explain: 'explain',
   grid: 'grid', 'crossing-letter': 'crossing-letter', 'grid-touch': 'grid', crossing: 'crossing',
   'distractor-crossing': 'distractor-crossing', cefr: 'cefr',
+  'tutorial-no-crossing': 'crossing',
 }
 for (const [file, code] of Object.entries(cases)) {
   test(`invalid/${file}.json fails with [${code}]`, () => {

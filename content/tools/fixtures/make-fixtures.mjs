@@ -14,7 +14,8 @@ const write = (rel, level) => {
 const blank = (l, id, patch) => { l.blanks = l.blanks.map((b) => (b.id === id ? { ...b, ...patch } : b)); return l }
 
 write('valid/w1-l04.json', base())
-write('valid/w1-l01.json', { ...blank(blank(base(), 'b1', { col: 8 }), 'b3', { row: 3, col: 3 }), id: 'w1-l01', order: 1 }) // tutorial: no crossing needed
+write('valid/w1-l01.json', { ...blank(base(), 'b3', { row: 3, col: 3 }), id: 'w1-l01', order: 1 }) // tutorial: one crossing, one unlinked blank
+write('invalid/tutorial-no-crossing.json', { ...blank(blank(base(), 'b1', { col: 8 }), 'b3', { row: 3, col: 3 }), id: 'w1-l01', order: 1 }) // every level needs a crossing
 write('invalid/schema.json', { ...base(), hints: 'three' })
 write('invalid/id.json', { ...base(), id: 'w1-l09' })
 write('invalid/answer.json', blank(base(), 'b1', { options: ['tie', 'toy', 'ten'], explain: { tie: 'x x x', toy: 'x x x', ten: 'x x x' } }))

@@ -30,9 +30,9 @@
     {
       "id": "b1",
       "answer": "red",
-      "dir": "across",
-      "row": 2,
-      "col": 0,
+      "dir": "down",
+      "row": 0,
+      "col": 1,
       "options": [
         "red",
         "rod",
@@ -47,16 +47,16 @@
       "id": "b2",
       "answer": "legs",
       "dir": "across",
-      "row": 0,
+      "row": 1,
       "col": 0,
       "options": [
         "legs",
         "logs",
-        "pegs"
+        "eggs"
       ],
       "explain": {
         "logs": "Logs are big pieces of wood from trees.",
-        "pegs": "Pegs hold clothes on a line."
+        "eggs": "Eggs come from birds. A cat does not have eggs."
       }
     },
     {

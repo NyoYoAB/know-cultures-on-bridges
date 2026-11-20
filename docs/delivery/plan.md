@@ -172,7 +172,7 @@ Acceptance criteria:
 - [ ] Given a level with two blanks that put different letters in one cell, when the validator runs, then it fails and names the level, the blanks and the cell.
 - [ ] Given a blank with 2 or 5 options, a duplicate option, an answer missing from the options, or a distractor of a different length, then the validator fails with a clear message.
 - [ ] Given a crossing blank whose distractor matches the answer at every crossing cell, then the validator fails (FR-02).
-- [ ] Given a level 4 or later with no crossing or a disconnected crossing graph, then the validator fails.
+- [ ] Given any level with no crossing, or a level 4 or later with a disconnected crossing graph, then the validator fails.
 - [ ] Given a missing CEFR tag, fact source or distractor explanation, then the validator fails.
 - [ ] Given the 5 worlds, when world averages of blanks, grid area, sentence length or CEFR rank fall from one world to the next, then the validator fails (FR-08).
 - [ ] Given `--release`, when any level has `review.status` other than `approved`, then the validator fails.
