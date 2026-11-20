@@ -154,7 +154,8 @@ export function createCharacter(ctx) {
     parts.apply(st.pose)
     holder.position.set(gx, y)
     holder.scale.set(st.dir * CHARACTER_SCALE, CHARACTER_SCALE)
-    parts.root.rotation = Math.max(-0.5, Math.min(0.5, slope)) * (st.dir === 1 ? 1 : -1)
+    // The body stays mostly upright on a slope; only a third of the slope tilts it.
+    parts.root.rotation = Math.max(-0.5, Math.min(0.5, slope)) * 0.33 * (st.dir === 1 ? 1 : -1)
     drawScarf()
   }
 
