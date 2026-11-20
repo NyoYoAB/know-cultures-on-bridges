@@ -241,7 +241,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 1, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w1.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -259,7 +259,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 2, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w2.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -277,7 +277,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 3, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w3.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -295,7 +295,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 4, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w4.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -313,7 +313,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 5, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w5.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.

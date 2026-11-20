@@ -22,7 +22,7 @@
     },
     {
       "id": "s3",
-      "text": "The {b3} is hot today.",
+      "text": "The {b3} is in the blue sky.",
       "bridge": "lantern-wood"
     }
   ],
@@ -71,8 +71,8 @@
         "run"
       ],
       "explain": {
-        "son": "A son is a boy in a family. It sounds like \"sun\".",
-        "run": "\"Run\" is a verb. Here we need a thing."
+        "son": "A son is a boy in a family. A son is not in the sky.",
+        "run": "\"Run\" is something you do. It is not in the sky."
       }
     }
   ],

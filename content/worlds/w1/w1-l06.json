@@ -22,7 +22,7 @@
     },
     {
       "id": "s3",
-      "text": "Bananas are {b3}.",
+      "text": "The bananas at the market are {b3}.",
       "bridge": "moon-arch"
     },
     {
@@ -92,8 +92,8 @@
         "girl"
       ],
       "explain": {
-        "book": "We say \"How much\" to ask about a price.",
-        "girl": "We say \"How much\" to ask about a price."
+        "book": "A book is a thing to read. It does not ask about a price.",
+        "girl": "A girl is a person. It does not ask about a price."
       }
     }
   ],

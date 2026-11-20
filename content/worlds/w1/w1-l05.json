@@ -56,12 +56,12 @@
       "col": 0,
       "options": [
         "water",
-        "happy",
+        "tower",
         "seven"
       ],
       "explain": {
-        "happy": "\"Happy\" is an adjective. Here we need a place.",
-        "seven": "Seven is a number. Here we need a place."
+        "tower": "A tower is a tall building. Fish do not live in it.",
+        "seven": "Seven is a number. Fish live in a place."
       }
     },
     {
@@ -72,11 +72,11 @@
       "col": 3,
       "options": [
         "green",
-        "happy",
+        "grass",
         "table"
       ],
       "explain": {
-        "happy": "\"Happy\" is for people. An umbrella is not happy.",
+        "grass": "Grass grows in a garden. It is not a colour.",
         "table": "A table is furniture. Here we need a colour."
       }
     },
@@ -88,12 +88,12 @@
       "col": 2,
       "options": [
         "under",
-        "apple",
-        "happy"
+        "upper",
+        "apple"
       ],
       "explain": {
-        "apple": "An apple is a fruit. Here we need a word for a place, like \"under\".",
-        "happy": "\"Happy\" is an adjective. Here we need a word for a place."
+        "upper": "\"Upper\" means higher. We say \"under the bridge\".",
+        "apple": "An apple is a fruit. Here we need a word for a place."
       }
     }
   ],
