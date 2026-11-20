@@ -25,3 +25,6 @@ export function loginResultOf(url) {
   if (/\/(auth\/)?error$/.test(path)) return 'error'
   return null
 }
+
+/** The app accepts only deep links of its own scheme under /auth: <scheme>://auth/... */
+export const isOwnAuthLink = (url, scheme) => url.startsWith(`${scheme}://auth/`)
