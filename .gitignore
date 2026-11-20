@@ -9,3 +9,15 @@ __pycache__/
 *.log
 .DS_Store
 .claude/settings.local.json
+*.py[cod]
+*.egg-info/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+.idea/
+.vscode/
+Thumbs.db

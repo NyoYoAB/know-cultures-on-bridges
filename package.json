@@ -1,0 +1,18 @@
+{
+    "name": "know-cultures-on-bridges",
+    "version": "1.0.0",
+    "description": "A playful 2.5D crossword game for learning English on bridges around the world",
+    "private": true,
+    "scripts": {
+        "dev:frontend": "node scripts/dev.js frontend",
+        "dev:backend": "node scripts/dev.js backend",
+        "dev": "node scripts/dev.js both",
+        "setup": "node scripts/setup.js",
+        "test": "npm --prefix frontend test",
+        "lint": "npm --prefix frontend run lint",
+        "build": "npm --prefix frontend run build"
+    },
+    "engines": {
+        "node": ">=22"
+    }
+}

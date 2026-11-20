@@ -1,0 +1,10 @@
+# Same line endings in every worktree and on every OS.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.jar binary
