@@ -97,6 +97,7 @@ The start command has `--proxy-headers --forwarded-allow-ips='*'`, so the API se
 The start command also has `--no-access-log`. The uvicorn access log prints the query string, and the sign-in callback has the OAuth code and state in it. Render still keeps its own request log, which has the path and status. If the app gets a log filter that removes query strings on `/api/auth/*`, the flag can go.
 
 The Render and Vercel edge logs may keep the query string of the sign-in callback. The OAuth code in it is single-use and expires in minutes. The API also redacts the query string of `/api/auth/*` in its own access log.
+
 ## Release risks
 
 The release PR (S-48) must list these.
