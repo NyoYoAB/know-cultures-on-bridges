@@ -15,7 +15,8 @@
 //   animate(fn): fn(dtMs) returns true while it still moves. Call wake() after a change to request a frame.
 //   bridge(ctx)    -> { show(spec) -> designRects[], hide(), destroy() }
 //   character(ctx) -> { walkTo({x,y}) Promise, stumble() Promise, celebrate() Promise, place({x,y}), destroy() }
-//   effects(ctx)   -> { destroy(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
+//   effects(ctx)   -> { destroy(), beforeRender?(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
+//                     effect ctx also has { app, root, world, layer(kind) }; the default is scene/effects (S-16)
 
 import { DESIGN, SPAN, createCamera, easeInOutCubic, fitScene, parallaxOffset } from './camera.js'
 import { createEmitter } from './emitter.js'
@@ -25,6 +26,7 @@ import { toScreen } from './bridgeSlots.js'
 import { buildLayer } from './layers.js'
 import { createPlaceholderBridge, createPlaceholderCharacter } from './placeholders.js'
 import { PLACEHOLDER_WORLDS } from './worlds.js'
+import { createWorldEffects } from '../effects/index.js'
 
 const FADE_MS = 450
 const AMBIENT_DRIFT = 0.012 // camera units, only for layers slower than the world
@@ -40,7 +42,7 @@ export async function createSceneEngine(container, options = {}) {
     reducedMotion = false,
     bridge: bridgeFactory = createPlaceholderBridge,
     character: characterFactory = createPlaceholderCharacter,
-    effects: effectsFactory = null,
+    effects: effectsFactory = createWorldEffects,
     env = {},
   } = options
 
@@ -156,7 +158,14 @@ export async function createSceneEngine(container, options = {}) {
     let draw = animators.size > 0 // an animator that ends in this frame still changed the picture
     let again = false
     for (const fn of [...animators]) {
-      if (fn(dt)) again = true
+      let keep = false
+      try {
+        keep = fn(dt)
+      } catch (err) {
+        // One broken animator must not stop the scene.
+        console.error('Scene animator failed and was removed', err)
+      }
+      if (keep) again = true
       else animators.delete(fn)
     }
     if (camera.update(dt)) {
@@ -184,6 +193,7 @@ export async function createSceneEngine(container, options = {}) {
   function render() {
     applyCamera()
     if (state.anchorsDirty) flushAnchors()
+    current?.effects?.beforeRender?.()
     app.render()
   }
 
@@ -224,7 +234,7 @@ export async function createSceneEngine(container, options = {}) {
 
       const slot = layers.find((l) => l.def.kind === 'bridge')?.container ?? root
       const ctx = makeCtx(slot, def.palette)
-      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.(makeCtx(root, def.palette)) ?? null }
+      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
       const old = current
       current = next
       state.worldId = def.id
