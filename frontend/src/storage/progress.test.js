@@ -21,6 +21,12 @@ describe('mergeProgress', () => {
     expect(mergeProgress(A, B)).toEqual(mergeProgress(B, A))
     expect(mergeProgress(A, A)).toEqual(A)
   })
+  it('compares mixed time formats as instants', () => {
+    const x = { levels: { 'w1-l01': { bestStars: 1, firstCompletedAt: '2026-03-01T10:00:00+00:00' } }, tutorialDone: false }
+    const y = { levels: { 'w1-l01': { bestStars: 1, firstCompletedAt: '2026-03-01T09:00:00Z' } }, tutorialDone: false }
+    expect(mergeProgress(x, y).levels['w1-l01'].firstCompletedAt).toBe('2026-03-01T09:00:00Z')
+    expect(mergeProgress(y, x)).toEqual(mergeProgress(x, y))
+  })
   it('recordCompletion never lowers stars', () => {
     const p = recordCompletion(B, 'w1-l01', 1, '2026-04-01')
     expect(p.levels['w1-l01'].bestStars).toBe(3)

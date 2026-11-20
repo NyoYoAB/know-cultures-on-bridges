@@ -2,6 +2,13 @@
 // The merge is max / min / OR, so it is commutative, associative and idempotent (ADR-0004).
 export const EMPTY_PROGRESS = { levels: {}, tutorialDone: false }
 
+// Compare as instants: the server writes "+00:00", the client writes "Z".
+function earliest(a, b) {
+  if (!a) return b ?? null
+  if (!b) return a
+  return Date.parse(b) < Date.parse(a) ? b : a
+}
+
 export function mergeProgress(a, b) {
   const levels = { ...a.levels }
   for (const [id, r] of Object.entries(b.levels)) {
@@ -9,7 +16,7 @@ export function mergeProgress(a, b) {
     levels[id] = mine
       ? {
           bestStars: Math.max(mine.bestStars, r.bestStars),
-          firstCompletedAt: [mine.firstCompletedAt, r.firstCompletedAt].filter(Boolean).sort()[0] ?? null,
+          firstCompletedAt: earliest(mine.firstCompletedAt, r.firstCompletedAt),
         }
       : { ...r }
   }

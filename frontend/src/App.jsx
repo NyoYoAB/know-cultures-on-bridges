@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { SettingsProvider } from './context/SettingsProvider.jsx'
 import { t } from './i18n/index.js'
@@ -13,7 +13,13 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 /** On each route change, move focus to the main region so keyboard and screen reader users start at the new page. */
 function FocusOnNavigate() {
   const { pathname } = useLocation()
+  const first = useRef(true)
   useEffect(() => {
+    // Skip the first mount so the skip link stays the first tab stop on page load.
+    if (first.current) {
+      first.current = false
+      return
+    }
     document.getElementById('main')?.focus()
   }, [pathname])
   return null
