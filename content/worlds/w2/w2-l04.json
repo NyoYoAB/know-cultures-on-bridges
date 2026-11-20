@@ -1,0 +1,111 @@
+{
+  "id": "w2-l04",
+  "world": "w2",
+  "order": 4,
+  "cefr": "A2",
+  "title": "The Bridge That Opens",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The bridge {b1} when a tall ship comes.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s2",
+      "text": "Cars {b2} and wait for the ship.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s3",
+      "text": "The ship is very {b3}, so the bridge opens.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s4",
+      "text": "A red {b4} means the cars cannot go.",
+      "bridge": "drawbridge"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "opens",
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "options": [
+        "opens",
+        "sings",
+        "jumps"
+      ],
+      "explain": {
+        "sings": "A bridge cannot sing. People and birds sing.",
+        "jumps": "A bridge cannot jump. People and animals jump."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "stop",
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "stop",
+        "sing",
+        "cook"
+      ],
+      "explain": {
+        "sing": "Cars cannot sing. They stop and wait.",
+        "cook": "Cars cannot cook. They stop and wait."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "tall",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "tall",
+        "soft",
+        "kind"
+      ],
+      "explain": {
+        "soft": "Soft does not explain why the bridge opens. A tall ship needs space.",
+        "kind": "Kind is for people. A tall ship needs space."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "light",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "light",
+        "night",
+        "plant"
+      ],
+      "explain": {
+        "night": "Night is a time of day. It does not tell cars to stop.",
+        "plant": "A plant grows in the ground. It does not tell cars to stop."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Tower Bridge in London can open to let tall ships pass.",
+    "source": "Tower Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "w2-l05",
+  "world": "w2",
+  "order": 5,
+  "cefr": "A2",
+  "title": "Market Day",
+  "hints": 2,
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Priya is {b1} apples and cheese at the market.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s2",
+      "text": "The cheese is very {b2} today.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s3",
+      "text": "There is a {b3} of oranges on the table.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s4",
+      "text": "How much is this {b4}, please?",
+      "bridge": "stone-arch-roman"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "buying",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "buying",
+        "garden",
+        "winter"
+      ],
+      "explain": {
+        "garden": "A garden is a place with plants. Here we need what Priya is doing.",
+        "winter": "Winter is a time of year. Here we need what Priya is doing."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "cheap",
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "cheap",
+        "angry",
+        "sorry"
+      ],
+      "explain": {
+        "angry": "Cheese cannot be angry. Only people and animals feel angry.",
+        "sorry": "Cheese cannot be sorry. Only people feel sorry."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "bag",
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "bag",
+        "dog",
+        "sky"
+      ],
+      "explain": {
+        "dog": "A dog is an animal. It does not hold oranges.",
+        "sky": "The sky is above us. It does not hold oranges."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "bread",
+      "dir": "across",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "bread",
+        "smile",
+        "storm"
+      ],
+      "explain": {
+        "smile": "A smile is on your face. You cannot buy it.",
+        "storm": "A storm is bad weather. You cannot buy it."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Ponte Vecchio in Florence, Italy, has shops on the bridge.",
+    "source": "Ponte Vecchio, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ponte_Vecchio",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

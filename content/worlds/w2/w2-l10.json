@@ -1,0 +1,132 @@
+{
+  "id": "w2-l10",
+  "world": "w2",
+  "order": 10,
+  "cefr": "A2",
+  "title": "Arches of Stone",
+  "hints": 2,
+  "grid": {
+    "cols": 10,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "This bridge has {b1} round stone arches.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s2",
+      "text": "The Romans {b2} many bridges and roads.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s3",
+      "text": "The stones in the bridge are very {b3}.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s4",
+      "text": "Cars cannot drive here, so people {b4} across.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s5",
+      "text": "The bridge is almost two {b5} years old.",
+      "bridge": "stone-arch-roman"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "seven",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "seven",
+        "sorry",
+        "spoon"
+      ],
+      "explain": {
+        "sorry": "\"Sorry\" is a feeling. Here we need a number.",
+        "spoon": "A spoon is for eating. Here we need a number."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "built",
+      "dir": "down",
+      "row": 3,
+      "col": 3,
+      "options": [
+        "built",
+        "slept",
+        "drank"
+      ],
+      "explain": {
+        "slept": "\"Slept\" is the past of \"sleep\". You cannot sleep a bridge.",
+        "drank": "\"Drank\" is the past of \"drink\". You cannot drink a bridge."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "heavy",
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "options": [
+        "heavy",
+        "happy",
+        "funny"
+      ],
+      "explain": {
+        "happy": "Stones cannot be happy. Only people and animals feel happy.",
+        "funny": "Stones cannot be funny. People and stories are funny."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "walk",
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "options": [
+        "walk",
+        "sing",
+        "cook"
+      ],
+      "explain": {
+        "sing": "You cannot sing across a bridge. You walk across it.",
+        "cook": "You cannot cook across a bridge. You walk across it."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "thousand",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "thousand",
+        "sandwich",
+        "elephant"
+      ],
+      "explain": {
+        "sandwich": "A sandwich is food. Here we need a number.",
+        "elephant": "An elephant is an animal. Here we need a number."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Romans built aqueducts to bring water into their cities.",
+    "source": "Roman aqueduct, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

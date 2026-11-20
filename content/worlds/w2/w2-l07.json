@@ -1,0 +1,132 @@
+{
+  "id": "w2-l07",
+  "world": "w2",
+  "order": 7,
+  "cefr": "A2",
+  "title": "The Painted Bridge",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The old wooden bridge has a {b1}.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s2",
+      "text": "There are {b2} on the walls inside.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s3",
+      "text": "Mia is {b3} at the pictures with her friend.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s4",
+      "text": "The river below is {b4} and cold.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s5",
+      "text": "Can we {b5} the bridge now?",
+      "bridge": "covered-wood-alpine"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "roof",
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "roof",
+        "rice",
+        "song"
+      ],
+      "explain": {
+        "rice": "Rice is food. A bridge does not have rice.",
+        "song": "A song is music. A bridge does not have a song."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "paintings",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "paintings",
+        "mountains",
+        "breakfast"
+      ],
+      "explain": {
+        "mountains": "Mountains are very big. They cannot be on a wall.",
+        "breakfast": "Breakfast is a morning meal. It is not on a wall."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "looking",
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "looking",
+        "kitchen",
+        "brother"
+      ],
+      "explain": {
+        "kitchen": "A kitchen is a room. Here we need what Mia is doing.",
+        "brother": "A brother is in your family. Here we need what Mia is doing."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "fast",
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "fast",
+        "kind",
+        "late"
+      ],
+      "explain": {
+        "kind": "Kind is for people. A river is fast or slow.",
+        "late": "A river cannot be late. A river is fast or slow."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "cross",
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "options": [
+        "cross",
+        "sleep",
+        "laugh"
+      ],
+      "explain": {
+        "sleep": "You cannot sleep a bridge. You cross it.",
+        "laugh": "You cannot laugh a bridge. You cross it."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Chapel Bridge in Lucerne, Switzerland, is a covered wooden bridge with paintings inside.",
+    "source": "Kapellbrücke (Chapel Bridge), English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

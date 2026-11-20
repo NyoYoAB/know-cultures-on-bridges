@@ -1,0 +1,111 @@
+{
+  "id": "w2-l02",
+  "world": "w2",
+  "order": 2,
+  "cefr": "A1",
+  "title": "At the Café",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Omar {b1} coffee every morning at the café.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s2",
+      "text": "The waiter is {b2} three cups on a tray.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s3",
+      "text": "Can I have a {b3} of water, please?",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s4",
+      "text": "The café is {b4} the bridge.",
+      "bridge": "canal-step"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "drinks",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "drinks",
+        "paints",
+        "builds"
+      ],
+      "explain": {
+        "paints": "You paint a picture, not coffee.",
+        "builds": "You build a house, not coffee."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "carrying",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "carrying",
+        "sleeping",
+        "swimming"
+      ],
+      "explain": {
+        "sleeping": "You cannot sleep cups. The waiter has the cups in his hands.",
+        "swimming": "You swim in water. You cannot swim cups."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "glass",
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "glass",
+        "cloud",
+        "storm"
+      ],
+      "explain": {
+        "cloud": "A cloud is in the sky. You do not drink from it.",
+        "storm": "A storm is bad weather. You do not drink from it."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "near",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "near",
+        "blue",
+        "soft"
+      ],
+      "explain": {
+        "blue": "Blue is a colour. \"Near\" tells us where.",
+        "soft": "Soft is how a thing feels. \"Near\" tells us where."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Modern pizza comes from Naples, a city in Italy.",
+    "source": "Pizza, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pizza",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

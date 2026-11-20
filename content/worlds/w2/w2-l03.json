@@ -1,0 +1,111 @@
+{
+  "id": "w2-l03",
+  "world": "w2",
+  "order": 3,
+  "cefr": "A2",
+  "title": "Boats on the Canal",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "A long boat is {b1} slowly along the canal.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s2",
+      "text": "The {b2} over the canal is very low.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s3",
+      "text": "Ken is {b3} a blue hat on the boat.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s4",
+      "text": "Flowers are growing on the {b4} of the boat.",
+      "bridge": "canal-step"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "moving",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "moving",
+        "eating",
+        "crying"
+      ],
+      "explain": {
+        "eating": "A boat cannot eat. People and animals eat.",
+        "crying": "A boat cannot cry. People cry when they are sad."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "bridge",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "bridge",
+        "bottle",
+        "pocket"
+      ],
+      "explain": {
+        "bottle": "A bottle holds water. It does not go over a canal.",
+        "pocket": "A pocket is part of your clothes. It does not go over a canal."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "wearing",
+      "dir": "across",
+      "row": 5,
+      "col": 2,
+      "options": [
+        "wearing",
+        "cooking",
+        "opening"
+      ],
+      "explain": {
+        "cooking": "You cook food, not a hat.",
+        "opening": "You open a door or a box, not a hat."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "roof",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "roof",
+        "song",
+        "milk"
+      ],
+      "explain": {
+        "song": "A song is music. Flowers cannot grow on it.",
+        "milk": "Milk is a drink. Flowers cannot grow on it."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Amsterdam has more than 100 kilometres of canals.",
+    "source": "Canals of Amsterdam, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Canals_of_Amsterdam",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "w2-l06",
+  "world": "w2",
+  "order": 6,
+  "cefr": "A2",
+  "title": "A Train to the Mountains",
+  "hints": 2,
+  "grid": {
+    "cols": 7,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "We are {b1} the train to the mountains.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s2",
+      "text": "The train {b2} at nine o'clock.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s3",
+      "text": "Look! There is {b3} on the mountains.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s4",
+      "text": "My {b4} for the train is in my bag.",
+      "bridge": "covered-wood-alpine"
+    },
+    {
+      "id": "s5",
+      "text": "The trip is {b5}, but the view is beautiful.",
+      "bridge": "covered-wood-alpine"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "riding",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "riding",
+        "baking",
+        "eating"
+      ],
+      "explain": {
+        "baking": "You bake bread or a cake, not a train.",
+        "eating": "You cannot eat a train. You ride it."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "leaves",
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "options": [
+        "leaves",
+        "smiles",
+        "dreams"
+      ],
+      "explain": {
+        "smiles": "A train cannot smile. People smile.",
+        "dreams": "A train cannot dream. People dream when they sleep."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "snow",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "snow",
+        "soup",
+        "milk"
+      ],
+      "explain": {
+        "soup": "Soup is food in a bowl. It is not on mountains.",
+        "milk": "Milk is a drink. It is not on mountains."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "ticket",
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "options": [
+        "ticket",
+        "garden",
+        "summer"
+      ],
+      "explain": {
+        "garden": "A garden is outside a house. It cannot be in a bag.",
+        "summer": "Summer is a time of year. It cannot be in a bag."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "long",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "long",
+        "blue",
+        "kind"
+      ],
+      "explain": {
+        "blue": "A trip has no colour. \"Long\" tells us about time.",
+        "kind": "Kind is for people. \"Long\" tells us about time."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Switzerland has four national languages: German, French, Italian and Romansh.",
+    "source": "Languages of Switzerland, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Languages_of_Switzerland",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

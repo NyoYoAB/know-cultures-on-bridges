@@ -1,0 +1,132 @@
+{
+  "id": "w2-l09",
+  "world": "w2",
+  "order": 9,
+  "cefr": "A2",
+  "title": "Yesterday by the River",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Yesterday the weather {b1} very warm.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s2",
+      "text": "My friends {b2} on the bridge at six.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s3",
+      "text": "The water was {b3}. Nobody was in it.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s4",
+      "text": "Were you {b4} after the long walk?",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s5",
+      "text": "It was a {b5} day by the river.",
+      "bridge": "drawbridge"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "was",
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "options": [
+        "was",
+        "saw",
+        "met"
+      ],
+      "explain": {
+        "saw": "\"Saw\" is the past of \"see\". Weather cannot see.",
+        "met": "\"Met\" is the past of \"meet\". Weather cannot meet."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "were",
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "options": [
+        "were",
+        "tree",
+        "ball"
+      ],
+      "explain": {
+        "tree": "A tree is a plant. Here we need the verb \"were\".",
+        "ball": "A ball is a toy. Here we need the verb \"were\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "cold",
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "options": [
+        "cold",
+        "kind",
+        "late"
+      ],
+      "explain": {
+        "kind": "Kind is for people. Cold water is why nobody was in it.",
+        "late": "Water cannot be late. Cold water is why nobody was in it."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "tired",
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "options": [
+        "tired",
+        "onion",
+        "pizza"
+      ],
+      "explain": {
+        "onion": "An onion is a vegetable. You cannot be an onion after a walk.",
+        "pizza": "A pizza is food. You cannot be a pizza after a walk."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "beautiful",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "beautiful",
+        "breakfast",
+        "telephone"
+      ],
+      "explain": {
+        "breakfast": "Breakfast is a meal. It cannot describe a day.",
+        "telephone": "A telephone is for calls. It cannot describe a day."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Pont du Gard in France is a Roman bridge that carried water.",
+    "source": "Pont du Gard, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

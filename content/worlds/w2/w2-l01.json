@@ -1,0 +1,111 @@
+{
+  "id": "w2-l01",
+  "world": "w2",
+  "order": 1,
+  "cefr": "A1",
+  "title": "Morning in the Old Town",
+  "hints": 2,
+  "grid": {
+    "cols": 7,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Lena is {b1} to the bakery now.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s2",
+      "text": "The shop opens at eight in the {b2}.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s3",
+      "text": "There is a small {b3} under the bridge.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s4",
+      "text": "Lena is {b4} because the sun is out.",
+      "bridge": "canal-step"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "walking",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "walking",
+        "kitchen",
+        "picture"
+      ],
+      "explain": {
+        "kitchen": "A kitchen is a room for cooking. Here we need what Lena is doing.",
+        "picture": "A picture is a drawing or a photo. Here we need what Lena is doing."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "morning",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "morning",
+        "blanket",
+        "teacher"
+      ],
+      "explain": {
+        "blanket": "A blanket keeps you warm in bed. It is not a time.",
+        "teacher": "A teacher works in a school. It is not a time."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "boat",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "boat",
+        "idea",
+        "fear"
+      ],
+      "explain": {
+        "idea": "An idea is in your head. It cannot be under a bridge.",
+        "fear": "Fear is a feeling. It cannot be under a bridge."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "happy",
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "options": [
+        "happy",
+        "heavy",
+        "dirty"
+      ],
+      "explain": {
+        "heavy": "Heavy is about weight. The sun does not make you heavy.",
+        "dirty": "Dirty means not clean. The sun does not make you dirty."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The city of Venice in Italy has more than 400 bridges.",
+    "source": "Venice, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Venice",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}
