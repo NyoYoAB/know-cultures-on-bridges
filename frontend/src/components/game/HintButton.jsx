@@ -8,7 +8,7 @@ export default function HintButton({ left, onHint, disabled = false }) {
   const none = left <= 0
   return (
     <Button variant="secondary" icon="hint" onClick={onHint} disabled={disabled || none} data-testid="hint-button" aria-keyshortcuts="H">
-      Hint ({left} left)
+      Hint <span className="kc-nowrap">({left} left)</span>
     </Button>
   )
 }

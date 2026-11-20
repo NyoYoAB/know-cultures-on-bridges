@@ -11,7 +11,7 @@
   margin: 0;
   max-width: none;
   inline-size: 100%;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) min(var(--space-4), 3vw);
   background: var(--w-panel);
   color: var(--w-panel-ink);
   border: 3px solid var(--w-panel-ink);
@@ -42,12 +42,14 @@
 }
 .kc-blank:hover:not(:disabled) { background: rgb(127 127 127 / 0.14); }
 .kc-blank:disabled { cursor: default; }
-.kc-blank__slots { display: inline-flex; gap: 0.2rem; flex-wrap: wrap; justify-content: center; }
+/* Slots stay in one row. On a narrow screen at large text they get a little narrower (never below 1.1rem), so a word is never split over lines. */
+.kc-blank__slots { display: inline-flex; gap: 0.2rem; flex-wrap: nowrap; justify-content: center; max-inline-size: 100%; }
 .kc-slot {
   position: relative;
   display: inline-grid;
   place-items: center;
-  inline-size: 1.6rem;
+  inline-size: clamp(1rem, calc((100vw - 6rem) / var(--kc-len, 5)), 1.6rem);
+  flex: none;
   block-size: 2rem;
   border-block-end: 3px solid currentColor;
   font: 700 var(--text-md) / 1 var(--font-display);
@@ -123,7 +125,7 @@
   border-radius: 50%;
   font: 700 var(--text-sm) var(--font-text);
 }
-.kc-choice__word { flex: 1; overflow-wrap: anywhere; }
+.kc-choice__word { flex: 1 1 auto; min-inline-size: 3ch; overflow-wrap: break-word; }
 .kc-choice__mark { font: 700 var(--text-md) var(--font-display); }
 .kc-choice[data-state='correct'] { border-width: 5px; }
 .kc-choice[data-state='wrong'] { border-style: double; border-width: 6px; animation: kc-shake var(--dur-slow) var(--ease-out); }
