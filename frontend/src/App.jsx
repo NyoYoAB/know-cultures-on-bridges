@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { AudioProvider } from './context/AudioProvider.jsx'
 import { SettingsProvider } from './context/SettingsProvider.jsx'
 import { t } from './i18n/index.js'
 import HomePage from './pages/HomePage.jsx'
@@ -52,9 +53,11 @@ function Shell() {
 export default function App() {
   return (
     <SettingsProvider>
-      <BrowserRouter>
-        <Shell />
-      </BrowserRouter>
+      <AudioProvider>
+        <BrowserRouter>
+          <Shell />
+        </BrowserRouter>
+      </AudioProvider>
     </SettingsProvider>
   )
 }
