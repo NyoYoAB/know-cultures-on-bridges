@@ -4,6 +4,7 @@
 //   engine.loadWorld('w1')              // Promise: resolves when the cross-fade ends
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
+//   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
 //   engine.setQuality('auto' | 'high' | 'medium' | 'low')
 //   engine.setReducedMotion(boolean)
@@ -14,7 +15,9 @@
 //   ctx = { PIXI, container, palette, animate(fn), wake(), isReduced(), tier() }
 //   animate(fn): fn(dtMs) returns true while it still moves. Call wake() after a change to request a frame.
 //   bridge(ctx)    -> { show(spec) -> designRects[], hide(), destroy() }
-//   character(ctx) -> { walkTo({x,y}) Promise, stumble() Promise, celebrate() Promise, place({x,y}), destroy() }
+//   character(ctx) -> { walkTo({x}) Promise, runTo({x}) Promise, stumble() Promise, celebrate() Promise, place({x}), destroy() }
+//                     ctx.surfaceY(x) is the walking line of the bridge (set by the bridge module; arches and slopes)
+//   bridge may offer surfaceY(x) -> y in design px
 //   effects(ctx)   -> { destroy(), beforeRender?(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
 //                     effect ctx also has { app, root, world, layer(kind) }; the default is scene/effects (S-16)
 
@@ -22,9 +25,10 @@ import { DESIGN, SPAN, createCamera, easeInOutCubic, fitScene, parallaxOffset } 
 import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
-import { toScreen } from './bridgeSlots.js'
+import { DECK, toScreen } from './bridgeSlots.js'
 import { buildLayer } from './layers.js'
-import { createPlaceholderBridge, createPlaceholderCharacter } from './placeholders.js'
+import { createPlaceholderBridge } from './placeholders.js'
+import { createCharacter } from '../character/character.js'
 import { PLACEHOLDER_WORLDS } from './worlds.js'
 import { createWorldEffects } from '../effects/index.js'
 
@@ -41,7 +45,7 @@ export async function createSceneEngine(container, options = {}) {
     quality = 'auto',
     reducedMotion = false,
     bridge: bridgeFactory = createPlaceholderBridge,
-    character: characterFactory = createPlaceholderCharacter,
+    character: characterFactory = createCharacter,
     effects: effectsFactory = createWorldEffects,
     env = {},
   } = options
@@ -212,7 +216,7 @@ export async function createSceneEngine(container, options = {}) {
   }
 
   function makeCtx(container2, palette) {
-    return { PIXI, container: container2, palette, animate, wake: () => loop.wake(), isReduced: () => state.reduced, tier: () => TIERS[state.tierName] }
+    return { PIXI, container: container2, palette, animate, wake: () => loop.wake(), isReduced: () => state.reduced, tier: () => TIERS[state.tierName], surfaceY: (x) => current?.bridge?.surfaceY?.(x), deckY: DECK.y }
   }
 
   function destroyWorld(w) {
@@ -272,6 +276,15 @@ export async function createSceneEngine(container, options = {}) {
       camera.panTo(Math.min(1, Math.max(0, (r.x + r.width / 2 - DESIGN.width / 2) / SPAN)), 700)
       loop.wake()
       await current.character.walkTo({ x: r.x + r.width / 2 })
+    },
+
+    /** Run (faster than walkTo) to an anchor: the crossing at the end of a level. */
+    async runTo(anchorId) {
+      const r = anchorRects.find((a) => a.id === anchorId)
+      if (!r || !current) throw new Error(`Unknown anchor: ${anchorId}`)
+      camera.panTo(Math.min(1, Math.max(0, (r.x + r.width / 2 - DESIGN.width / 2) / SPAN)), 900)
+      loop.wake()
+      await current.character.runTo({ x: r.x + r.width / 2 })
     },
 
     stumble: () => current?.character.stumble() ?? Promise.resolve(),
