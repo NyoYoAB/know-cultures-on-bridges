@@ -86,5 +86,8 @@ export const en = {
   'auth.errorTitle': 'Sign-in did not work',
   'auth.errorBody': 'You can try again from the settings, or keep playing as a guest.',
   'auth.toSettings': 'Go to settings',
+  'pwa.updateReady': 'Update ready.',
+  'pwa.reload': 'Reload',
+  'pwa.later': 'Later',
   'loading': 'Loading',
 }

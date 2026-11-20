@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AudioProvider } from './context/AudioProvider.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
@@ -14,7 +14,11 @@ import PrivacyPage from './pages/PrivacyPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
 import AuthSuccessPage from './pages/AuthSuccessPage.jsx'
 import AuthErrorPage from './pages/AuthErrorPage.jsx'
+import UpdatePrompt from './features/pwa/UpdatePrompt.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+
+// Dev only: every UI kit component on one page. Not in production builds.
+const UiKitDemo = import.meta.env.DEV ? lazy(() => import('./components/ui/UiKitDemo.jsx')) : null
 
 /** On each route change, move focus to the main region so keyboard and screen reader users start at the new page. */
 function FocusOnNavigate() {
@@ -39,6 +43,7 @@ function Shell() {
         <Link to="/worlds">{t('nav.worlds')}</Link>
         <Link to="/settings">{t('nav.settings')}</Link>
       </nav>
+      <UpdatePrompt />
       <main id="main" tabIndex={-1}>
         <FocusOnNavigate />
         <Routes>
@@ -50,6 +55,9 @@ function Shell() {
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/auth/success" element={<AuthSuccessPage />} />
           <Route path="/auth/error" element={<AuthErrorPage />} />
+          {UiKitDemo && (
+            <Route path="/dev/ui" element={<Suspense fallback={null}><UiKitDemo /></Suspense>} />
+          )}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

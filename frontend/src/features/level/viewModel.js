@@ -1,5 +1,5 @@
 // Pure view model: turns the level and the session into the props of the puzzle components (S-21).
-import { buildGrid, choicesFor, crossingsOf, hintsLeft, readingOrder, visibleLetters } from '../../game/core/index.js'
+import { buildGrid, choicesFor, conflictsWithVisible, crossingsOf, hintsLeft, readingOrder, visibleLetters } from '../../game/core/index.js'
 
 /** @typedef {import('../../game/core/types.js').Level} Level */
 
@@ -39,16 +39,17 @@ export function mapView(level, session) {
   return { rows: level.grid.rows, cols: level.grid.cols, cells: out }
 }
 
-/** Props for the choice tray of the selected blank. Tried and removed words are struck out. */
+/** Props for the choice tray of the selected blank (ChoiceTray). */
 export function trayView(level, session, blankId, lastWord, lastResult) {
   const blank = level.blanks.find((b) => b.id === blankId)
   if (!blank) return null
-  const removed = session.removed[blankId] ?? []
-  const tried = session.tried[blankId] ?? []
+  const options = choicesFor(blank, session.seed)
   return {
-    options: choicesFor(blank, session.seed, removed),
-    // The tray shows both kinds struck out: words taken away by a hint and words already tried.
-    removed: [...removed, ...tried.filter((w) => w !== lastWord)],
+    options,
+    // Words already tried (except the last one, which shows as "wrong" in place) are struck out.
+    tried: (session.tried[blankId] ?? []).filter((w) => w !== lastWord),
+    removed: session.removed[blankId] ?? [],
+    conflicts: options.filter((w) => conflictsWithVisible(session, level, blankId, w)),
     value: lastWord ?? null,
     result: lastWord ? lastResult : null,
   }

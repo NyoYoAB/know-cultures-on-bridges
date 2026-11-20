@@ -43,7 +43,8 @@ describe('trayView', () => {
     const t = trayView(level, s, 'b1', 'toy', 'wrong')
     expect(t.value).toBe('toy')
     expect(t.result).toBe('wrong')
-    expect(t.removed).toEqual(['tie'])
+    expect(t.tried).toEqual(['tie'])
+    expect(t.removed).toEqual([])
     expect([...t.options].sort()).toEqual(['tea', 'tie', 'toy'])
   })
   it('returns null for an unknown blank', () => {

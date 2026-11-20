@@ -6,18 +6,21 @@ import { nextFocusIndex, optionIndexFromKey } from './labels.js'
  * Keys: arrows, Home and End move focus; Enter or Space chooses the focused word; 1 to 4 choose that word at once.
  * Touch and mouse: tap a word. A choice is final for the tray, so the arrows only move focus (they do not choose).
  * Props: options (string[]), value (last chosen word or null), result ('correct' | 'wrong' | null: result for `value`),
- *        removed (string[]: words taken away by a hint), disabled, label, onChoose(word).
+ *        tried (string[]: words already tried and wrong for this blank; struck out with an x, cannot be chosen again),
+ *        removed (string[]: words taken away by a hint), conflicts (string[]: words that do not fit the letters already
+ *        shown; marked with a not-equal sign and a dashed edge, still choosable), disabled, label, onChoose(word).
  * Test IDs: choice-<n> (n from 1).
  */
-export default function ChoiceTray({ options, value = null, result = null, removed = [], disabled = false, label = 'Choose the missing word', onChoose }) {
+export default function ChoiceTray({ options, value = null, result = null, tried = [], removed = [], conflicts = [], disabled = false, label = 'Choose the missing word', onChoose }) {
   const refs = useRef([])
   const labelId = useId()
-  const live = options.map((w, i) => ({ w, i })).filter(({ w }) => !removed.includes(w))
+  const off = (w) => removed.includes(w) || tried.includes(w)
+  const live = options.map((w, i) => ({ w, i })).filter(({ w }) => !off(w))
   const firstLive = live[0]?.i ?? 0
 
   const choose = (i) => {
     const w = options[i]
-    if (disabled || removed.includes(w)) return
+    if (disabled || off(w)) return
     onChoose?.(w)
   }
 
@@ -35,7 +38,7 @@ export default function ChoiceTray({ options, value = null, result = null, remov
     if (next === null) return
     e.preventDefault()
     const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1
-    for (let guard = 0; guard < options.length && removed.includes(options[next]) && e.key.startsWith('Arrow'); guard++) next = (next + step + options.length) % options.length
+    for (let guard = 0; guard < options.length && off(options[next]) && e.key.startsWith('Arrow'); guard++) next = (next + step + options.length) % options.length
     refs.current[next]?.focus()
   }
 
@@ -47,8 +50,10 @@ export default function ChoiceTray({ options, value = null, result = null, remov
       <div role="radiogroup" aria-labelledby={labelId} className="kc-tray__list" onKeyDown={onKeyDown}>
         {options.map((word, i) => {
           const isRemoved = removed.includes(word)
+          const isTried = tried.includes(word) && !isRemoved
+          const isConflict = conflicts.includes(word) && !isRemoved && !isTried
           const checked = value === word
-          const state = isRemoved ? 'removed' : checked ? result ?? 'chosen' : 'idle'
+          const state = isRemoved ? 'removed' : isTried ? 'tried' : checked ? result ?? 'chosen' : isConflict ? 'conflict' : 'idle'
           return (
             <button
               key={word}
@@ -56,7 +61,7 @@ export default function ChoiceTray({ options, value = null, result = null, remov
               type="button"
               role="radio"
               aria-checked={checked}
-              aria-disabled={isRemoved || disabled || undefined}
+              aria-disabled={isRemoved || isTried || disabled || undefined}
               tabIndex={checked || (value === null || !options.includes(value)) && i === firstLive ? 0 : -1}
               className="kc-choice"
               data-testid={`choice-${i + 1}`}
@@ -68,7 +73,10 @@ export default function ChoiceTray({ options, value = null, result = null, remov
               </span>
               <span className="kc-choice__word">{word}</span>
               {isRemoved ? <span className="sr-only"> (removed by a hint)</span> : null}
-              {state === 'wrong' ? <span className="kc-choice__mark" aria-hidden="true">x</span> : null}
+              {isTried ? <span className="sr-only"> (already tried, not correct)</span> : null}
+              {isConflict ? <span className="sr-only"> (does not fit the letters shown)</span> : null}
+              {state === 'wrong' || isTried ? <span className="kc-choice__mark" aria-hidden="true">x</span> : null}
+              {isConflict ? <span className="kc-choice__mark" aria-hidden="true">≠</span> : null}
               {state === 'correct' ? <span className="kc-choice__mark kc-choice__mark--ok" aria-hidden="true">✓</span> : null}
             </button>
           )

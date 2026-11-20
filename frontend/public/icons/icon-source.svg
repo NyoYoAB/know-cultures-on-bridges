@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Know Cultures on Bridges: a stone bridge over water at dawn</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c6d0"/><stop offset="1" stop-color="#f7f1e3"/></linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f94a3"/><stop offset="1" stop-color="#2e4a62"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="338" cy="236" r="92" fill="#fff1d0" opacity=".35"/>
+  <circle cx="338" cy="236" r="58" fill="#fff1d0"/>
+  <path d="M0 292 C70 232 130 236 200 268 C262 214 330 220 400 262 C440 244 480 250 512 270 L512 330 L0 330Z" fill="#c9d9d2"/>
+  <path d="M0 316 C80 276 150 290 230 318 C300 284 380 288 512 322 L512 360 L0 360Z" fill="#6fa58c"/>
+  <rect y="340" width="512" height="172" fill="url(#water)"/>
+  <g fill="#fff" opacity=".28"><rect x="70" y="420" width="70" height="6" rx="3"/><rect x="330" y="446" width="90" height="6" rx="3"/><rect x="190" y="470" width="60" height="6" rx="3"/></g>
+  <!-- bridge -->
+  <path d="M70 330 Q256 238 442 330 L442 352 L70 352Z" fill="#39506a" stroke="#1f2f42" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M70 352 L442 352 L442 380 L70 380Z" fill="#39506a" stroke="#1f2f42" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M130 380 A126 62 0 0 1 382 380Z" fill="url(#water)" stroke="#1f2f42" stroke-width="8"/>
+  <path d="M70 330 Q256 238 442 330" fill="none" stroke="#f7f1e3" stroke-width="12" stroke-linecap="round"/>
+  <!-- traveller -->
+  <g transform="translate(0 -32)">
+  <circle cx="248" cy="262" r="16" fill="#f3d2a8" stroke="#2b1b12" stroke-width="6"/>
+  <path d="M232 262 a16 16 0 0 1 32 -4 l-10 -5 l-22 4z" fill="#3a2a22"/>
+  <rect x="236" y="278" width="24" height="34" rx="9" fill="#2c5f6b" stroke="#2b1b12" stroke-width="6"/>
+  <path d="M240 282 q-34 -4 -58 14 q30 -2 52 8z" fill="#d94f30" stroke="#2b1b12" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+</svg>

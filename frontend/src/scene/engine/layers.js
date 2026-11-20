@@ -31,9 +31,7 @@ export function buildLayer(PIXI, def, palette) {
 
   if (def.kind === 'sky') {
     g.rect(LAYER_X0, 0, LAYER_WIDTH, DESIGN.height).fill(gradient(PIXI, palette.skyTop, palette.skyBottom))
-    // A soft sun or moon: three discs with falling alpha.
-    const glow = mix(palette.skyBottom, '#ffffff', 0.6)
-    for (const [r, a] of [[170, 0.12], [105, 0.2], [58, 0.55]]) g.circle(1120, 300, r).fill({ color: glow, alpha: a })
+    // Sun, moon, clouds and stars are added by the effects module (S-16).
   } else if (def.kind === 'ridge') {
     const pts = 56
     const ys = ridgeline(def.seed, pts, def.base, def.amp)
