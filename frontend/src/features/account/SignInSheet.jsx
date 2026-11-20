@@ -6,7 +6,13 @@ import { useAuth } from '../../hooks/useAuth.js'
 import { Button, Sheet } from '../../components/ui/index.js'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const ERROR_TEXT = { 'wrong-code': 'signin.wrongCode', 'rate-limited': 'signin.rateLimited', error: 'signin.error' }
+const ERROR_TEXT = {
+  'wrong-code': 'signin.wrongCode',
+  'rate-limited': 'signin.rateLimited',
+  invalid: 'signin.badEmail',
+  unavailable: 'signin.emailUnavailable',
+  error: 'signin.error',
+}
 
 /**
  * Sign-in sheet (FR-10). "Not now" is as easy as signing in: same size, same group.
@@ -20,6 +26,8 @@ export default function SignInSheet({ open, onClose }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  // The server can switch email sign-in off (403). Then the button goes away for this visit.
+  const [emailOff, setEmailOff] = useState(false)
 
   function close() {
     setStep('choose')
@@ -30,13 +38,17 @@ export default function SignInSheet({ open, onClose }) {
 
   async function sendCode(e) {
     e.preventDefault()
-    if (!EMAIL_RE.test(email.trim())) return setError('signin.error')
+    if (!EMAIL_RE.test(email.trim())) return setError('signin.badEmail')
     setBusy(true)
     const r = await startEmail(email.trim())
     setBusy(false)
     if (r === 'sent') {
       setError('')
       setStep('code')
+    } else if (r === 'unavailable') {
+      setEmailOff(true)
+      setStep('choose')
+      setError('signin.emailUnavailable')
     } else setError(ERROR_TEXT[r])
   }
 
@@ -55,6 +67,7 @@ export default function SignInSheet({ open, onClose }) {
         {step === 'choose' && (
           <>
             <p>{t('signin.intro')}</p>
+            {error && <p role="alert">{t(error)}</p>}
             <div style={{ display: 'grid', gap: 'var(--space-3)' }}>
               <Button variant="primary" onClick={() => startLogin('google')} data-testid="signin-google">
                 {t('signin.google')}
@@ -64,7 +77,7 @@ export default function SignInSheet({ open, onClose }) {
                   {t('signin.apple')}
                 </Button>
               )}
-              {config.features.emailSignIn && (
+              {config.features.emailSignIn && !emailOff && (
                 <Button variant="primary" onClick={() => setStep('email')} data-testid="signin-email">
                   {t('signin.email')}
                 </Button>

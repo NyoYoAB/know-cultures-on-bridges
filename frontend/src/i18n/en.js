@@ -79,6 +79,8 @@ export const en = {
   'signin.back': 'Back',
   'signin.wrongCode': 'This code is not right. Check it and try again.',
   'signin.rateLimited': 'Too many tries. Please wait a few minutes and try again.',
+  'signin.badEmail': 'Please enter a valid email address.',
+  'signin.emailUnavailable': 'Sign-in with an email code is not available yet. Please use another way, or keep playing as a guest.',
   'signin.error': 'Something went wrong. Please try again.',
   'auth.successTitle': 'Signing you in',
   'auth.errorTitle': 'Sign-in did not work',

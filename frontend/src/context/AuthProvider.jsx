@@ -57,11 +57,13 @@ export function AuthProvider({ children }) {
     return openLoginPage(apiUrl(`/api/auth/${provider}?nonce=${encodeURIComponent(nonce)}&platform=${platform}`))
   }, [])
 
-  /** Ask for a code by email. Resolves to 'sent', 'rate-limited' or 'error'. */
+  /** Ask for a code by email. Resolves to 'sent', 'invalid', 'unavailable' (403: switched off on the server), 'rate-limited' or 'error'. */
   const startEmail = useCallback(async (email) => {
     try {
       const res = await apiFetch(apiUrl('/api/auth/email/start'), { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify({ email }) })
       if (res.status === 202) return 'sent'
+      if (res.status === 422) return 'invalid'
+      if (res.status === 403) return 'unavailable'
       return res.status === 429 ? 'rate-limited' : 'error'
     } catch {
       return 'error'
