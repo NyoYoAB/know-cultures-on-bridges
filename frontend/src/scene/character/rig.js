@@ -6,7 +6,7 @@
 export const BODY = {
   thigh: 24,
   shin: 24,
-  hipHeight: 40, // hip above the ground at rest (leg nearly straight)
+  hipHeight: 46, // hip above the ground at rest (leg nearly straight)
   torso: 34,
   neck: 4,
   head: 17, // radius
@@ -15,8 +15,8 @@ export const BODY = {
 }
 
 export const GAITS = {
-  walk: { speed: 120, stride: 36, duty: 0.6, lift: 9, bob: 2.2, lean: 0.05, armSwing: 0.55 },
-  run: { speed: 300, stride: 48, duty: 0.36, lift: 18, bob: 5, lean: 0.2, armSwing: 0.9 },
+  walk: { speed: 120, hip: 45, stride: 36, duty: 0.6, lift: 9, bob: 2.2, lean: 0.05, armSwing: 0.55 },
+  run: { speed: 300, hip: 38, stride: 48, duty: 0.36, lift: 18, bob: 5, lean: 0.2, armSwing: 0.9 },
 }
 
 const TAU = Math.PI * 2
@@ -97,7 +97,7 @@ export function evalPose(anim, t, opts = {}) {
     const T = cycleTime(gait, speed)
     const phase = (t / T) % 1
     const p = [phase, (phase + 0.5) % 1]
-    const hipH = BODY.hipHeight - gait.bob * (0.5 + 0.5 * Math.cos(phase * TAU * 2))
+    const hipH = gait.hip - gait.bob * (0.5 + 0.5 * Math.cos(phase * TAU * 2))
     legs = p.map((pp) => {
       const f = footPath({ ...gait }, pp)
       const hip = { x: hipX, y: -hipH }
