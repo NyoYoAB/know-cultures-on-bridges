@@ -84,9 +84,26 @@ The player character is a young traveller with a scarf and a small backpack. The
 - [ ] Nothing in the sentence would embarrass a player from the inspiring region.
 - [ ] Distractors are not offensive words, and the explanations are kind.
 
+## Art specification per world
+
+Shared look: a "living picture book". Flat vector shapes with paper grain and soft gradients. Far layers are cooler and lighter; near layers are warmer and darker. The traveller's scarf uses the world accent colour.
+
+Layer list (all worlds, back to front): `sky`, `far`, `mid`, `water`, `bridge`, `character`, `foreground`, `weather`.
+
+| World | Time of day | Weather preset | Palette (hex) | Accent (scarf) |
+| :--- | :--- | :--- | :--- | :--- |
+| w1 | Dawn | `petals-mist` | `#F4C6D0` blossom, `#6FA58C` jade, `#2E4A62` ink blue, `#F7F1E3` paper, `#DDE7E3` mist, `#D94F30` vermilion | `#D94F30` |
+| w2 | Golden afternoon after light rain | `drizzle-sun` | `#D8C3A0` warm stone, `#C0643E` terracotta, `#3D8C8A` river teal, `#5E7F3E` ivy, `#6B737A` wet slate, `#F3E7CF` cream sky | `#C0643E` |
+| w3 | Sunset | `dust-haze` | `#F08A3C` sunset, `#D9A441` ochre, `#7A4E2D` baobab brown, `#7B5EA7` acacia violet, `#4E8C6A` river green, `#1F3B73` deep sky | `#7B5EA7` |
+| w4 | Blue hour, fog and snow | `fog-snow` | `#A9B8C6` fog, `#2F5D50` pine, `#1E4E5C` deep teal, `#B8693A` copper, `#F4F7FA` snow, `#E8C36A` dawn gold | `#B8693A` |
+| w5 | Monsoon dusk, then night | `monsoon-fireflies` | `#2AA3A3` turquoise, `#F2A33A` saffron, `#2F6B3F` deep green, `#D9B98C` sandstone, `#23264F` night indigo, `#F5D06F` lantern gold | `#F2A33A` |
+
+Text never sits directly on these colours: it sits on plank or panel surfaces that meet 4.5:1 contrast (design tokens, S-14).
+
 ## Art direction notes for the UI developer
+
+- **Abstracted architecture only:** no real landmarks, no flags, no religious symbols, no real logos. Bridges are drawn from the bridge types above, not copied from a real bridge. (Facts in the text may name real places; the art does not show them.)
 
 - 5 to 7 parallax layers per world: sky, far, mid, water, bridge, character, foreground, weather.
 - Every bridge type above needs plank anchors for 1 to 3 sentences.
-- Keep cultural details respectful and generic; no real logos, no real flags, no religious symbols as decoration.
 - Each world has one signature moment for the end of level 10: w1 lanterns rise, w2 a rainbow, w3 the falls catch the sunset, w4 the fog clears, w5 a festival of lights.
