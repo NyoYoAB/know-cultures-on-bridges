@@ -13,13 +13,12 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 /** On each route change, move focus to the main region so keyboard and screen reader users start at the new page. */
 function FocusOnNavigate() {
   const { pathname } = useLocation()
-  const first = useRef(true)
+  const last = useRef(pathname)
   useEffect(() => {
-    // Skip the first mount so the skip link stays the first tab stop on page load.
-    if (first.current) {
-      first.current = false
-      return
-    }
+    // Move focus only when the path changes. A ref that holds the last path also
+    // survives the double effect run of StrictMode, so the skip link stays the first tab stop on load.
+    if (last.current === pathname) return
+    last.current = pathname
     document.getElementById('main')?.focus()
   }, [pathname])
   return null
