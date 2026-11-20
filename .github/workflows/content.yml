@@ -3,12 +3,6 @@ name: Content
 on:
   pull_request:
     branches: [develop, main]
-    paths:
-      - "content/**"
-      - "frontend/src/game/core/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/content.yml"
 
 permissions:
   contents: read
