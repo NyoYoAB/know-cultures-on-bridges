@@ -3,10 +3,11 @@ import { useNavigate } from 'react-router-dom'
 import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
+import { useSettings } from '../../hooks/useSettings.js'
 import { useAudio } from '../../hooks/useAudio.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
-import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, HintButton, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
+import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { blankViews, blanksLeft, bridgeSpec, mapView, sentenceOf, trayView } from './viewModel.js'
 import './level.css'
@@ -15,6 +16,7 @@ import './level.css'
 export default function LevelPlay({ level }) {
   const navigate = useNavigate()
   const audio = useAudio()
+  const { settings, update } = useSettings()
   const { status, state, select, choose, hint, resume, restart } = useLevel(level)
   const { session, selected, feedback, event } = state
 
@@ -125,9 +127,7 @@ export default function LevelPlay({ level }) {
   const sceneReady = engine && anchors.length > 0
 
   return (
-    <section className="kc-level" data-testid="level-page" aria-labelledby="level-title">
-      <h1 id="level-title">{level.title}</h1>
-
+    <section className="kc-level" data-testid="level-page">
       <div className="kc-level__stage">
         <div ref={sceneRef} className="kc-level__scene" role="group" aria-label={t('level.sceneLabel')}>
           {sceneReady && (
@@ -142,11 +142,17 @@ export default function LevelPlay({ level }) {
         {!sceneReady && <div className="kc-level__sentence">{sentenceNode}</div>}
       </div>
 
-      <div className="kc-level__hud">
+      <PuzzleHud
+        title={level.title}
+        hintsLeft={hints}
+        onHint={hint}
+        onBack={() => navigate('/worlds')}
+        audioOn={settings.music}
+        onToggleAudio={() => update({ music: !settings.music })}
+      >
         <CrossingMap {...map} activeBlankId={selected} glow={session.complete ? map.cells.map((c) => `${c.row},${c.col}`) : []} />
-        <p>{t('level.hudBlanks', { n: left })}</p>
-        <HintButton left={hints} onHint={hint} disabled={status !== 'playing' || session.complete || !selected} />
-      </div>
+      </PuzzleHud>
+      <p>{t('level.hudBlanks', { n: left })}</p>
 
       <Feedback {...feedbackProps} />
 
@@ -155,7 +161,9 @@ export default function LevelPlay({ level }) {
           <ChoiceTray
             key={selected}
             options={tray.options}
+            tried={tray.tried}
             removed={tray.removed}
+            conflicts={tray.conflicts}
             value={tray.value}
             result={tray.result}
             label={t('level.tray')}
