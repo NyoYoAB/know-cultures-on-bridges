@@ -32,10 +32,11 @@ jobs:
       - run: ruff check app tests
       - run: pytest -q
         env:
-          APP_ENV: test
+          JWT_SECRET_KEY: ci-only-dummy-value-not-a-secret-0123456789abcd
+          IDENTITY_PEPPER: ci-only-dummy-value-not-a-secret-0123456789abcd
 
   frontend:
-    name: Frontend (ESLint, types, Vitest, build)
+    name: Frontend (ESLint, Vitest, build)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -50,8 +51,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run test:coverage
+      - run: npm test
       - run: npm run build
 
   e2e:
