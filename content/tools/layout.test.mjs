@@ -48,8 +48,10 @@ test('explains why no placement exists when words share no letters', () => {
     { ...base.blanks[2], answer: 'gift', options: ['gift', 'lift', 'rift'], explain: { lift: 'x x x', rift: 'x x x' } },
   ] })
   const { problems } = layoutLevel(lvl)
-  assert.equal(problems.length, 1)
   assert.match(problems[0], /no placement/)
+  // one hint line per blank: where it can cross
+  assert.equal(problems.length, 1 + 3)
+  assert.ok(problems.some((p) => /"gift" can cross only at/.test(p)))
 })
 
 test('puts tutorial blanks on separate rows when they cannot cross', () => {
@@ -76,4 +78,18 @@ test('renders the grid and builds a review pack with every part the user must ch
   }
   const withErr = reviewPack('w1', [level], { errors: [{ level: 'w1-l04', code: 'grid', message: 'bad' }] })
   assert.match(withErr, /Validator errors/)
+})
+
+test('finds a layout when the first long word shares no letter with the next one', () => {
+  // Regression: "pink" is placed first and "tree" cannot cross it, but pink-ten-tree-sea is a valid chain.
+  const base = load('valid/w1-l04.json')
+  const mk = (id, answer, options) => ({ id, answer, dir: 'across', row: 0, col: 0, options,
+    explain: Object.fromEntries(options.filter((o) => o !== answer).map((o) => [o, 'Not right here.'])) })
+  const lvl = { ...base, grid: { cols: 3, rows: 3 },
+    sentences: [1, 2, 3, 4].map((i) => ({ id: `s${i}`, text: `Look at the {b${i}} now.`, bridge: 'stone-arch' })),
+    blanks: [mk('b1', 'pink', ['pink', 'jump', 'sofa']), mk('b2', 'tree', ['tree', 'soup', 'jump']),
+      mk('b3', 'ten', ['ten', 'cat', 'big']), mk('b4', 'sea', ['sea', 'run', 'eat'])] }
+  const { level, problems } = layoutLevel(lvl)
+  assert.deepEqual(problems, [])
+  assert.deepEqual(validateLevel(level).errors, [])
 })

@@ -133,24 +133,41 @@ export function layoutLevel(level) {
   let nodes = 0
 
   const score = (ps) => { const b = bounds(ps); return b.rows * b.cols + Math.abs(b.rows - b.cols) }
-  const dfs = (i) => {
+  const unplaced = new Set(blanks.slice(1).map((b) => b.id))
+  const byId = new Map(blanks.map((b) => [b.id, b]))
+  const dfs = () => {
     if (++nodes > NODE_LIMIT) return
     if (best && score(placed) >= best.score) return // a partial layout only grows
-    if (i === blanks.length) {
+    if (unplaced.size === 0) {
       const candidate = applyLayout(level, placed)
       if (!validateLevel(candidate).errors.length) best = { score: score(placed), level: candidate }
       return
     }
-    const b = blanks[i]
-    for (const { p } of candidates(grid, b.answer, b.id)) {
-      addTo(grid, p); placed.push(p)
-      dfs(i + 1)
-      placed.pop(); removeFrom(grid, p)
+    // Any unplaced blank that can cross the placed ones may come next: in the only valid layout a
+    // blank can cross a blank that is not placed yet, so a fixed order can miss solutions.
+    // Blanks with fewer options go first; `seen` stops the same set of placements twice.
+    const options = []
+    for (const id of unplaced) {
+      const b = /** @type {any} */ (byId.get(id))
+      const cs = candidates(grid, b.answer, b.id)
+      if (cs.length) options.push({ id, cs })
+    }
+    options.sort((x, y) => x.cs.length - y.cs.length)
+    for (const { id, cs } of options) {
+      unplaced.delete(id)
+      for (const { p } of cs) {
+        addTo(grid, p); placed.push(p)
+        const sig = placed.map((q) => `${q.id}:${q.dir}:${q.row}:${q.col}`).sort().join('|')
+        if (!seen.has(sig)) { seen.add(sig); dfs() }
+        placed.pop(); removeFrom(grid, p)
+      }
+      unplaced.add(id)
     }
   }
+  const seen = new Set()
   const first = { id: blanks[0].id, answer: blanks[0].answer, dir: 'across', row: 0, col: 0 }
   addTo(grid, first); placed.push(first)
-  dfs(1)
+  dfs()
   if (best) return { level: best.level, problems: [] }
 
   const tutorial = level.world === 'w1' && level.order <= 3
@@ -161,10 +178,31 @@ export function layoutLevel(level) {
     if (!errs.length) return { level: candidate, problems: [] }
     return { level, problems: errs.map((e) => `[${e.code}] ${e.message}`) }
   }
+  const hints = safeCrossingHints(level)
   const why = nodes > NODE_LIMIT
     ? `search stopped after ${NODE_LIMIT} steps; try fewer or shorter blanks`
     : 'no placement links every blank with valid crossings and distractors; change an answer so it shares letters with another, or change distractors that match the answer at the crossing letters'
-  return { level, problems: [why] }
+  return { level, problems: [why, ...hints] }
+}
+
+/**
+ * Letter positions where a blank can cross: every distractor must differ from the answer there
+ * (FR-02 rule). Blanks with no such position can never be crossed, which blocks the layout.
+ * @param {any} level
+ */
+export function safePositions(blank) {
+  const wrong = blank.options.filter((o) => o !== blank.answer)
+  return [...blank.answer].map((_, i) => i).filter((i) => wrong.every((o) => o[i] !== blank.answer[i]))
+}
+
+function safeCrossingHints(level) {
+  return level.blanks.map((b) => {
+    const safe = safePositions(b)
+    const letters = safe.map((i) => `${b.answer[i]}(${i + 1})`).join(', ')
+    return safe.length
+      ? `${b.id} "${b.answer}" can cross only at: ${letters}`
+      : `${b.id} "${b.answer}" cannot cross anywhere: each letter matches some distractor. Use distractors that differ from the answer in the same letter.`
+  })
 }
 
 function main(argv) {
