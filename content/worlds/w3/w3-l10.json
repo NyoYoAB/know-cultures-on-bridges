@@ -143,7 +143,9 @@
     "text": "The Kazungula Bridge crosses the Zambezi River between Zambia and Botswana.",
     "source": "Kazungula Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Kazungula_Bridge",
-    "status": "unverified"
+    "quote": "over the Zambezi River between the countries of Zambia and Botswana",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

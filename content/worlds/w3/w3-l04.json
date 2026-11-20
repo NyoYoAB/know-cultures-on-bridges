@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "Baobab trees store water in their trunks.",
+    "text": "Baobab trees can store water in their trunks.",
     "source": "Adansonia (baobab), English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Adansonia",
-    "status": "unverified"
+    "quote": "Baobabs store water in the trunk (up to 120,000 litres or 32,000 US gallons) to endure harsh drought conditions.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

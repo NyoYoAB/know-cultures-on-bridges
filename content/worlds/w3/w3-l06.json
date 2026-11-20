@@ -17,7 +17,7 @@
     },
     {
       "id": "s2",
-      "text": "When you meet someone, it is polite to {b2} them first.",
+      "text": "When you see a friend, it is polite to {b2} them first.",
       "bridge": "cable-stayed-city"
     },
     {
@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "Swahili is spoken by many people in East Africa.",
+    "text": "Swahili is a language from Tanzania, Kenya and Mozambique.",
     "source": "Swahili language, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Swahili_language",
-    "status": "unverified"
+    "quote": "originally spoken by the Swahili people, who are found primarily in Tanzania, Kenya, and Mozambique",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

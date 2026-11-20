@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "The Nile is the longest river in Africa.",
+    "text": "Many people say the Nile is the longest river in the world.",
     "source": "Nile, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Nile",
-    "status": "unverified"
+    "quote": "At 7,088 kilometers (4,404 mi) long, it is the longest river in the world",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

@@ -122,7 +122,9 @@
     "text": "The Victoria Falls Bridge crosses the Zambezi River just below the falls.",
     "source": "Victoria Falls Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Victoria_Falls_Bridge",
-    "status": "unverified"
+    "quote": "crosses the Zambezi River just below the Victoria Falls",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

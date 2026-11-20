@@ -122,7 +122,9 @@
     "text": "Victoria Falls is on the Zambezi River.",
     "source": "Victoria Falls, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
-    "status": "unverified"
+    "quote": "is a waterfall on the Zambezi River, located on the border between Zambia and Zimbabwe.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

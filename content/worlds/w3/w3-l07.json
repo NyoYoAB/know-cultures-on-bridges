@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "The Congo River is the deepest river in the world.",
+    "text": "The Congo River is very deep: about 220 metres in some places.",
     "source": "Congo River, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Congo_River",
-    "status": "unverified"
+    "quote": "It is the world's deepest recorded river, with measured depths of around 220 m (720 ft).",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

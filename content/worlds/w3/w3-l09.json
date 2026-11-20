@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "The African bush elephant is the largest land animal.",
+    "text": "The African bush elephant is the biggest land animal alive today.",
     "source": "African bush elephant, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
-    "status": "unverified"
+    "quote": "The African bush elephant is the largest and heaviest living land animal.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

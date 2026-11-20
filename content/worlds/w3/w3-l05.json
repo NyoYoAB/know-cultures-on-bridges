@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "Kente is a colourful cloth from Ghana.",
+    "text": "Kente is a cloth from Ghana.",
     "source": "Kente cloth, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Kente_cloth",
-    "status": "unverified"
+    "quote": "Kente is a Ghanaian textile, officially recognised as a geographical indication of Ghana",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

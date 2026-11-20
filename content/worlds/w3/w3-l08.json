@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "Lake Victoria is the largest lake in Africa.",
+    "text": "Lake Victoria covers more land than any other lake in Africa.",
     "source": "Lake Victoria, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Lake_Victoria",
-    "status": "unverified"
+    "quote": "Lake Victoria is Africa's largest lake by area",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",
