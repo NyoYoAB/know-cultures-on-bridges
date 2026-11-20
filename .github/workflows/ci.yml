@@ -68,7 +68,7 @@ jobs:
             frontend/package-lock.json
       - run: npm ci
       - run: npm ci --prefix frontend
-      - run: npm run test:e2e
+      - run: npm run test:e2e --if-present
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
