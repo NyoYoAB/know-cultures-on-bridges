@@ -72,5 +72,8 @@ export const en = {
   'notFound.title': 'Page not found',
   'notFound.body': 'This page does not exist.',
   'notFound.home': 'Go to the home page',
+  'pwa.updateReady': 'Update ready.',
+  'pwa.reload': 'Reload',
+  'pwa.later': 'Later',
   'loading': 'Loading',
 }
