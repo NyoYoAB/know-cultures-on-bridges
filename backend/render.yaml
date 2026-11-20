@@ -14,7 +14,7 @@ services:
     buildCommand: pip install -r requirements.txt
     # The free plan has no pre-deploy command, so migrations run at start.
     # Migrations are additive in release 1 (architecture.md, Deployment).
-    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*' --no-access-log
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -36,6 +36,9 @@ services:
         sync: false
       - key: APP_BASE_URL
         sync: false
+      # Number of proxies in front of the app. Render has one. Never trust all proxies.
+      - key: TRUSTED_PROXY_HOPS
+        value: "1"
       # Added by later stories (sign-in, email). Keep sync: false.
       - key: GOOGLE_CLIENT_ID
         sync: false
