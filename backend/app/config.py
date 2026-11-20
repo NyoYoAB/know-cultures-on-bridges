@@ -32,7 +32,16 @@ class Settings(BaseSettings):
     # CORS: comma-separated list of origins. '*' is refused.
     cors_origins: str = "http://localhost:5173,http://localhost:3000"
 
-    # Other settings (Google, Apple, email) are added by their stories.
+    # Google sign-in (S-30). Without both keys the Google button ends on the error page.
+    # In production the redirect URI uses the frontend domain (vercel.json forwards /api/auth/*).
+    google_client_id: str = ""
+    google_client_secret: str = ""
+    google_redirect_uri: str = "http://localhost:8000/api/auth/google/callback"
+
+    # Native apps: where a sign-in ends, e.g. "<app-scheme>://auth". Empty = native sign-in is off.
+    app_deep_link_url: str = ""
+
+    # Other settings (Apple, email) are added by their stories.
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -80,7 +89,11 @@ def validate_settings(settings: Settings) -> None:
         problems.append("CORS_ORIGINS must list origins; '*' is not allowed")
     if in_production() and not settings.database_url:
         problems.append("DATABASE_URL must be set in production (Postgres)")
-    # Later stories add their checks here (sign-in keys).
+    if in_production() and settings.google_client_id and not settings.google_redirect_uri.startswith("https://"):
+        problems.append("GOOGLE_REDIRECT_URI must use https in production")
+    if "{{" in settings.app_deep_link_url or "}}" in settings.app_deep_link_url:
+        problems.append("APP_DEEP_LINK_URL still holds a {{placeholder}}")
+    # Later stories add their checks here (Apple, email keys).
     if problems:
         raise RuntimeError("Unsafe configuration: " + "; ".join(problems))
 
