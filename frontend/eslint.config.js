@@ -22,7 +22,7 @@ const jsxUsesVars = {
 }
 
 export default defineConfig([
-  globalIgnores(['dist', 'android', 'ios']),
+  globalIgnores(['dist', 'android', 'ios', 'coverage']),
   {
     files: ['**/*.{js,jsx,mjs}'],
     extends: [
