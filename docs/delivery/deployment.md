@@ -93,3 +93,5 @@ Not written yet. The signing secret names are in `architecture.md`, section Depl
 | Choose the mail provider (the Blueprint assumes Resend), verify the sending domain, then set `EMAIL_API_KEY`, `EMAIL_FROM` and `EMAIL_SIGNIN_ENABLED=true`. | Mail provider, Render dashboard |
 
 The start command has `--proxy-headers --forwarded-allow-ips='*'`, so the API sees the real client address behind the Render proxy (rate limits use it). This is safe only while Render's proxy is the only way in.
+
+The start command also has `--no-access-log`. The uvicorn access log prints the query string, and the sign-in callback has the OAuth code and state in it. Render still keeps its own request log, which has the path and status. If the app gets a log filter that removes query strings on `/api/auth/*`, the flag can go.
