@@ -21,7 +21,7 @@ export default function UiKitDemo() {
   useEffect(() => {
     const root = document.documentElement
     root.dataset.world = world
-    root.dataset.motion = reduced ? 'reduced' : 'full'
+    root.dataset.reducedMotion = String(reduced)
     root.style.setProperty('--text-scale', String(scale))
   }, [world, reduced, scale])
 
