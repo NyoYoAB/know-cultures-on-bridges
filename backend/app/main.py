@@ -46,9 +46,10 @@ app.add_middleware(
 # Add the security headers middleware LAST (skill: api-security-hardening),
 # so that it is the outermost and also covers CORS and error responses.
 
-# Routers: one per feature, for example
-# from .routers import items
-# app.include_router(items.router)
+# Routers: one per feature.
+from .routers import progress  # noqa: E402
+
+app.include_router(progress.router)
 
 
 @app.get("/")

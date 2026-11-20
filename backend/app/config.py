@@ -78,7 +78,9 @@ def validate_settings(settings: Settings) -> None:
         problems.append("JWT_ALGORITHM must be HS256, HS384, or HS512")
     if "*" in settings.cors_origin_list:
         problems.append("CORS_ORIGINS must list origins; '*' is not allowed")
-    # Later stories add their checks here (DATABASE_URL in production, sign-in keys).
+    if in_production() and not settings.database_url:
+        problems.append("DATABASE_URL must be set in production (Postgres)")
+    # Later stories add their checks here (sign-in keys).
     if problems:
         raise RuntimeError("Unsafe configuration: " + "; ".join(problems))
 

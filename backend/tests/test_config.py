@@ -58,3 +58,10 @@ def test_all_problems_are_reported_together():
 
 def test_jwt_lasts_thirty_days_by_default():
     assert make().jwt_expiration_hours == 720
+
+
+def test_production_needs_a_database_url(monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        validate_settings(make(database_url=""))
+    validate_settings(make(database_url="postgresql://u:p@db/kcb"))

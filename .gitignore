@@ -21,3 +21,4 @@ htmlcov/
 .idea/
 .vscode/
 Thumbs.db
+kcb-dev.db
