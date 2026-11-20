@@ -1,11 +1,60 @@
-import { config } from './config/config.js'
+import { useEffect, useRef } from 'react'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { SettingsProvider } from './context/SettingsProvider.jsx'
+import { t } from './i18n/index.js'
+import HomePage from './pages/HomePage.jsx'
+import WorldMapPage from './pages/WorldMapPage.jsx'
+import LevelPage from './pages/LevelPage.jsx'
+import SettingsPage from './pages/SettingsPage.jsx'
+import PrivacyPage from './pages/PrivacyPage.jsx'
+import LegalPage from './pages/LegalPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
-// Placeholder shell from the scaffold story (S-01). The React developer replaces it in S-23.
+/** On each route change, move focus to the main region so keyboard and screen reader users start at the new page. */
+function FocusOnNavigate() {
+  const { pathname } = useLocation()
+  const last = useRef(pathname)
+  useEffect(() => {
+    // Move focus only when the path changes. A ref that holds the last path also
+    // survives the double effect run of StrictMode, so the skip link stays the first tab stop on load.
+    if (last.current === pathname) return
+    last.current = pathname
+    document.getElementById('main')?.focus()
+  }, [pathname])
+  return null
+}
+
+function Shell() {
+  return (
+    <>
+      <a href="#main" className="skip-link">{t('app.skipToContent')}</a>
+      <nav aria-label={t('nav.label')}>
+        <Link to="/">{t('nav.home')}</Link>
+        <Link to="/worlds">{t('nav.worlds')}</Link>
+        <Link to="/settings">{t('nav.settings')}</Link>
+      </nav>
+      <main id="main" tabIndex={-1}>
+        <FocusOnNavigate />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/worlds" element={<WorldMapPage />} />
+          <Route path="/level/:levelId" element={<LevelPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+    </>
+  )
+}
+
 export default function App() {
   return (
-    <main>
-      <h1>{config.ui.appName}</h1>
-      <p>The game is being built.</p>
-    </main>
+    <SettingsProvider>
+      <BrowserRouter>
+        <Shell />
+      </BrowserRouter>
+    </SettingsProvider>
   )
 }
