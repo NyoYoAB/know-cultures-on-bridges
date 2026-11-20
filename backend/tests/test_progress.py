@@ -17,6 +17,7 @@ from alembic.migration import MigrationContext  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
 
+from app.config import get_settings  # noqa: E402
 from app.db import get_db, make_engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import Base, User  # noqa: E402
@@ -180,7 +181,10 @@ def test_expired_and_foreign_tokens_are_refused(client, db_factory):
     uid = new_user(db_factory)
     now = datetime.now(timezone.utc)
     base = {"sub": str(uid), "iss": "know-cultures-on-bridges", "aud": "kcb-app"}
-    expired = pyjwt.encode({**base, "iat": now - timedelta(days=40), "exp": now - timedelta(days=10)}, "t" * 48, algorithm="HS256")
+    key = get_settings().jwt_secret_key  # the live key, so only expiry or the other key can fail
+    valid = pyjwt.encode({**base, "iat": now, "exp": now + timedelta(days=1)}, key, algorithm="HS256")
+    assert client.get("/api/progress", headers={"Authorization": f"Bearer {valid}"}).status_code == 200
+    expired = pyjwt.encode({**base, "iat": now - timedelta(days=40), "exp": now - timedelta(days=10)}, key, algorithm="HS256")
     other_key = pyjwt.encode({**base, "iat": now, "exp": now + timedelta(days=1)}, "o" * 48, algorithm="HS256")
     for token in (expired, other_key):
         assert client.get("/api/progress", headers={"Authorization": f"Bearer {token}"}).status_code == 401
