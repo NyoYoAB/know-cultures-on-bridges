@@ -28,7 +28,7 @@
  * @property {{ cols: number, rows: number }} grid
  * @property {Sentence[]} sentences
  * @property {Blank[]} blanks
- * @property {{ text: string, source: string }} fact
+ * @property {{ text: string, source: string, status: 'verified' | 'unverified', url?: string, quote?: string, checked?: string }} fact
  * @property {{ status: 'draft'|'approved', editor: string|null, date: string|null }} review
  *
  * @typedef {object} CellRef
