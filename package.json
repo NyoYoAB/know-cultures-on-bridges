@@ -12,7 +12,9 @@
         "lint": "npm --prefix frontend run lint",
         "build": "npm --prefix frontend run build",
         "content:validate": "node content/tools/validate.mjs",
-        "test:content": "node --test \"content/tools/*.test.mjs\""
+        "test:content": "node --test \"content/tools/*.test.mjs\"",
+        "content:layout": "node content/tools/layout.mjs",
+        "content:review": "node content/tools/review-pack.mjs"
     },
     "engines": {
         "node": ">=22"
