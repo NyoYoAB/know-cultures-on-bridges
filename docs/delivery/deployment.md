@@ -50,7 +50,31 @@ The app names the signing key `JWT_SECRET_KEY` (the architecture text says `JWT_
 
 ## Web app on Vercel (S-40)
 
-Not written yet.
+Config file: `frontend/vercel.json` (build, SPA fallback, auth proxy, headers, CSP).
+
+### Set up (user, once)
+
+1. In Vercel, import the repository. Set **Root Directory** to `frontend`. Set **Framework Preset** to Vite.
+2. Add the variable `VITE_API_URL` (Production only) with the Render service origin, for example `https://kcb-backend.onrender.com`. It is public: it is in the bundle.
+3. Deploy. Copy the Vercel production URL.
+4. In Render, set `CORS_ORIGINS` and `APP_BASE_URL` to that URL (no trailing slash).
+5. In Google Cloud and in Apple Developer, add the redirect URIs `https://<vercel-domain>/api/auth/google/callback` and `https://<vercel-domain>/api/auth/apple/callback`.
+
+### Backend origin in the file
+
+`vercel.json` cannot read environment variables. The origin `https://kcb-backend.onrender.com` is in two places: the `/api/auth` rewrite and the CSP `connect-src`. If Render gives the service another URL, change both places and deploy again.
+
+### Rules in the file
+
+| Rule | Why |
+| :--- | :--- |
+| `/api/auth/*` goes to Render | The sign-in state cookie stays on the web domain. |
+| Every other path without `/api/` goes to `index.html` | Deep links open the app shell. |
+| CSP: `default-src 'self'`, no third-party scripts, `connect-src` only the API origin | Architecture, section Security. |
+| `/sw.js` is never cached | A new service worker is found at once (S-28). |
+| `/assets/*` is cached for one year | File names have a content hash. |
+
+Previews: a preview URL is not in `CORS_ORIGINS`. Preview deploys give guest play only.
 
 ## Mobile builds (S-41, S-42)
 
