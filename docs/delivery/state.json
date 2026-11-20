@@ -9,15 +9,19 @@
     "owner": "NyoYoAB"
   },
   "mode": "team",
-  "phase": "4-design",
+  "phase": "5-build",
   "briefSource": "openai:gpt-5",
   "gates": {
     "requirements": "2026-11-20",
-    "design": null
+    "design": "2026-11-20"
   },
   "decisions": {
     "authoring": "team writes, user reviews",
     "worlds": "5 world regions",
-    "voice": "device TTS"
+    "voice": "device TTS",
+    "assets": "team-made vector + CC0 audio, licence register",
+    "hosting": "free tiers, no domain yet",
+    "legalOwner": "user personally, TODO markers to fill before store submission",
+    "signIn": "Google + email code + Apple"
   }
 }

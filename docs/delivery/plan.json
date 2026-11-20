@@ -1,0 +1,1518 @@
+{
+  "stories": [
+    {
+      "id": "S-01",
+      "title": "Make the monorepo scaffold",
+      "role": "architect",
+      "asA": "developer on the team",
+      "iWant": "a FastAPI and React (Vite) monorepo with safe settings, a health route, Vitest and a content folder",
+      "soThat": "every teammate builds on the same layout",
+      "acceptance": [
+        "Given a fresh clone, when I run `npm run setup` and `npm run dev`, then the backend answers `/health` and the Vite app opens, on Windows and on Linux.",
+        "Given production settings without `JWT_SECRET` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.",
+        "Given the frontend, when I run `npm test`, then Vitest runs, and `npm run lint` and `npm run build` pass.",
+        "Given the repository, when I search it, then no secret is committed and `.env.example` files have placeholders only."
+      ],
+      "requirements": [
+        "NFR-02",
+        "NFR-08"
+      ],
+      "files": [
+        "package.json",
+        "scripts/",
+        "backend/",
+        "frontend/",
+        "content/README.md"
+      ],
+      "skills": [
+        "fastapi-react-scaffold"
+      ],
+      "dependsOn": [],
+      "issue": null
+    },
+    {
+      "id": "S-02",
+      "title": "Make the CI pipeline",
+      "role": "cicd",
+      "asA": "team lead",
+      "iWant": "lint, tests and a build on each pull request into develop",
+      "soThat": "broken code never reaches develop",
+      "acceptance": [
+        "Given a pull request into develop, when CI runs, then ruff, pytest, ESLint, Vitest and the Vite build must pass.",
+        "Given the workflow, when it is read, then permissions are read-only and dependency caches are keyed on the lock files.",
+        "Given a failing test, when CI runs, then the check is red and the PR cannot be merged (branch protection advice written in the PR)."
+      ],
+      "requirements": [
+        "NFR-08"
+      ],
+      "files": [
+        ".github/workflows/ci.yml"
+      ],
+      "skills": [
+        "github-actions-ci"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-03",
+      "title": "Write the test plan, fakes and the browser e2e harness",
+      "role": "test",
+      "asA": "test engineer",
+      "iWant": "a test plan, backend fakes with no network, and a browser e2e harness",
+      "soThat": "tests are fast, free, and repeatable",
+      "acceptance": [
+        "Given the test plan, when it is read, then it maps every FR and NFR to unit, API, e2e, accessibility, performance or manual device tests, and lists the reference devices.",
+        "Given the backend test suite, when it runs without network access, then no test calls Google, Apple or the email service (fakes are used).",
+        "Given `npm run test:e2e`, when it runs in CI, then it starts Vite, opens Chrome, mocks all `/api` routes, and exits non-zero on a failed check."
+      ],
+      "requirements": [
+        "NFR-04",
+        "NFR-08"
+      ],
+      "files": [
+        "docs/delivery/test-plan.md",
+        "backend/tests/conftest.py",
+        "backend/tests/fakes.py",
+        "frontend/tests/"
+      ],
+      "skills": [
+        "testing-pytest-e2e"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-04",
+      "title": "Define the level schema and build the game core",
+      "role": "architect",
+      "asA": "player",
+      "iWant": "correct crossing, choice, hint, star and unlock rules",
+      "soThat": "the game is fair and the same rules run in the app and the validator",
+      "acceptance": [
+        "Given a level, when the core builds the grid, then every crossing cell maps to the right letter index of both blanks.",
+        "Given a filled blank, when the core is asked for a crossing blank, then the shared letters are returned for display.",
+        "Given a blank, when choices are built twice with different seeds, then the order differs, and with the same seed the order is the same.",
+        "Given a hint, when it is used, then the first hint removes one wrong option and the second reveals one letter, and the hint count drops; with no hints left, no hint is given.",
+        "Given 0 mistakes and 0 hints, then 3 stars; 1 or 2 (mistakes + hints), then 2 stars; more, then 1 star; and a replay keeps the best stars.",
+        "Given completed levels, when unlocks are computed, then only the next level in content order opens, and level 10 of a world opens level 1 of the next world.",
+        "Given the core, when `tsc --checkJs` and Vitest run, then there are no type errors and line coverage of `game/core` is at least 90 %."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-16"
+      ],
+      "files": [
+        "content/schema/",
+        "frontend/src/game/core/"
+      ],
+      "skills": [
+        "eval-pair"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-05",
+      "title": "Build the crossword validator CLI",
+      "role": "architect",
+      "asA": "content editor",
+      "iWant": "a validator that rejects broken levels",
+      "soThat": "no broken crossing or ambiguous blank reaches a player",
+      "acceptance": [
+        "Given a level with two blanks that put different letters in one cell, when the validator runs, then it fails and names the level, the blanks and the cell.",
+        "Given a blank with 2 or 5 options, a duplicate option, an answer missing from the options, or a distractor of a different length, then the validator fails with a clear message.",
+        "Given a crossing blank whose distractor matches the answer at every crossing cell, then the validator fails (FR-02).",
+        "Given a level 4 or later with no crossing or a disconnected crossing graph, then the validator fails.",
+        "Given a missing CEFR tag, fact source or distractor explanation, then the validator fails.",
+        "Given the 5 worlds, when world averages of blanks, grid area, sentence length or CEFR rank fall from one world to the next, then the validator fails (FR-08).",
+        "Given `--release`, when any level has `review.status` other than `approved`, then the validator fails.",
+        "Given the fixtures folder, when tests run, then each rule has one passing and one failing fixture."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/tools/validate.mjs",
+        "content/tools/fixtures/"
+      ],
+      "skills": [
+        "eval-pair"
+      ],
+      "dependsOn": [
+        "S-04"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-06",
+      "title": "Build the crossword layout helper and the review-pack export",
+      "role": "architect",
+      "asA": "content editor",
+      "iWant": "a tool that places crossing words and a readable review pack",
+      "soThat": "I write sentences, not coordinates, and the user can review content easily",
+      "acceptance": [
+        "Given a draft level with sentences, answers and distractors but no coordinates, when `npm run content:layout -- <file>` runs, then it writes a compact placement that passes the validator, or explains why none exists.",
+        "Given a world folder, when `npm run content:review -- w1` runs, then `content/review/w1.md` lists every level, sentence, answer, distractors with explanations, CEFR tag, fact and source, with a checkbox per level.",
+        "Given the layout helper, when it runs on the fixtures, then it finishes in under 2 seconds per level."
+      ],
+      "requirements": [
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/tools/layout.mjs",
+        "content/tools/review-pack.mjs"
+      ],
+      "skills": [
+        "eval-pair"
+      ],
+      "dependsOn": [
+        "S-05"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-07",
+      "title": "Run content validation in CI",
+      "role": "cicd",
+      "asA": "team lead",
+      "iWant": "content validated on every pull request and strictly on release",
+      "soThat": "invalid or unapproved content never ships",
+      "acceptance": [
+        "Given a pull request that changes `content/` or `frontend/src/game/core/`, when CI runs, then `npm run content:validate` must pass.",
+        "Given the release PR into main, when CI runs, then `npm run content:validate -- --release` must pass."
+      ],
+      "requirements": [
+        "FR-15"
+      ],
+      "files": [
+        ".github/workflows/content.yml"
+      ],
+      "skills": [
+        "github-actions-ci"
+      ],
+      "dependsOn": [
+        "S-02",
+        "S-05"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-08",
+      "title": "Write the world bible and the writing guide",
+      "role": "architect",
+      "asA": "content editor",
+      "iWant": "a world bible and a writing guide",
+      "soThat": "all 50 levels share one voice, a clear CEFR path and respectful cultural content",
+      "acceptance": [
+        "Given the bible, when it is read, then it names 5 fictional worlds (region of inspiration, bridges, palette, weather, music mood) and the art direction for each.",
+        "Given the writing guide, when it is read, then it gives the CEFR band, grammar focus, vocabulary themes, blanks per level and grid size for each world, and the rules for distractors and explanations.",
+        "Given the cultural rules, when they are read, then they list topics to avoid, the source rules for facts, and a respectful-language checklist.",
+        "Given the bible, when the Organiser sends it to the user, then the user approves it before world content is written past world 1."
+      ],
+      "requirements": [
+        "FR-08",
+        "FR-09",
+        "NFR-09"
+      ],
+      "files": [
+        "content/bible/"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-09",
+      "title": "Write world 1 levels 1 to 10 (East Asia inspired, A1)",
+      "role": "architect",
+      "asA": "learner",
+      "iWant": "ten crossword levels in world 1 at A1",
+      "soThat": "I learn words and grammar at my level while I cross the bridges",
+      "acceptance": [
+        "Given the 10 level files of world 1, when `npm run content:validate` runs, then it passes with no errors.",
+        "Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
+        "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
+        "Given the review pack `content/review/w1.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-09",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/worlds/w1/",
+        "content/review/w1.md"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-06",
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-10",
+      "title": "Write world 2 levels 1 to 10 (Europe inspired, A1 to A2)",
+      "role": "architect",
+      "asA": "learner",
+      "iWant": "ten crossword levels in world 2 at A1 to A2",
+      "soThat": "I learn words and grammar at my level while I cross the bridges",
+      "acceptance": [
+        "Given the 10 level files of world 2, when `npm run content:validate` runs, then it passes with no errors.",
+        "Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
+        "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
+        "Given the review pack `content/review/w2.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-09",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/worlds/w2/",
+        "content/review/w2.md"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-06",
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-11",
+      "title": "Write world 3 levels 1 to 10 (Africa inspired, A2 to B1)",
+      "role": "architect",
+      "asA": "learner",
+      "iWant": "ten crossword levels in world 3 at A2 to B1",
+      "soThat": "I learn words and grammar at my level while I cross the bridges",
+      "acceptance": [
+        "Given the 10 level files of world 3, when `npm run content:validate` runs, then it passes with no errors.",
+        "Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
+        "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
+        "Given the review pack `content/review/w3.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-09",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/worlds/w3/",
+        "content/review/w3.md"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-06",
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-12",
+      "title": "Write world 4 levels 1 to 10 (Americas inspired, B1)",
+      "role": "architect",
+      "asA": "learner",
+      "iWant": "ten crossword levels in world 4 at B1",
+      "soThat": "I learn words and grammar at my level while I cross the bridges",
+      "acceptance": [
+        "Given the 10 level files of world 4, when `npm run content:validate` runs, then it passes with no errors.",
+        "Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
+        "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
+        "Given the review pack `content/review/w4.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-09",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/worlds/w4/",
+        "content/review/w4.md"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-06",
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-13",
+      "title": "Write world 5 levels 1 to 10 (Middle East and South Asia inspired, B1 to B2)",
+      "role": "architect",
+      "asA": "learner",
+      "iWant": "ten crossword levels in world 5 at B1 to B2",
+      "soThat": "I learn words and grammar at my level while I cross the bridges",
+      "acceptance": [
+        "Given the 10 level files of world 5, when `npm run content:validate` runs, then it passes with no errors.",
+        "Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
+        "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
+        "Given the review pack `content/review/w5.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-08",
+        "FR-09",
+        "FR-15",
+        "NFR-09"
+      ],
+      "files": [
+        "content/worlds/w5/",
+        "content/review/w5.md"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-06",
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-14",
+      "title": "Make the design system and the UI kit",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "a beautiful, consistent and accessible interface",
+      "soThat": "the game feels polished and everyone can read and use it",
+      "acceptance": [
+        "Given the tokens, when they are read, then colour, type scale (rem based), spacing, radius, shadow and motion tokens exist, with a palette per world.",
+        "Given every text and control token pair, when contrast is checked, then text is at least 4.5:1 (large text 3:1) and UI parts and focus rings are at least 3:1.",
+        "Given the UI kit (Button, IconButton, Toggle, Slider, Dialog, Sheet, Stars, Toast), when used with a keyboard, then focus is visible, dialogs trap and return focus, and targets are at least 44 x 44 px.",
+        "Given text size 200 %, when any kit component renders, then nothing is cut off or overlaps.",
+        "Given the fonts, when they are checked, then they are self-hosted under the SIL Open Font License and listed in `docs/assets-register.md`."
+      ],
+      "requirements": [
+        "NFR-04",
+        "NFR-10",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/src/styles/",
+        "frontend/src/components/ui/",
+        "frontend/public/fonts/"
+      ],
+      "skills": [
+        "frontend-design",
+        "color-contrast",
+        "keyboard-navigation",
+        "asset-licensing"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-15",
+      "title": "Build the PixiJS scene engine with parallax, camera and quality tiers",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "a smooth, deep 2.5D world behind the puzzle",
+      "soThat": "the game feels alive and runs well on my phone",
+      "acceptance": [
+        "Given the engine API (`loadWorld`, `showBridge`, `walkTo`, `stumble`, `celebrate`, `setQuality`, `setReducedMotion`, `onAnchors`), when a page calls it, then no Pixi object leaks into React code.",
+        "Given 5 to 7 parallax layers, when the camera pans, then layers move at different speeds and the frame time stays under 16.7 ms on a desktop and at the auto tier on the reference phones.",
+        "Given a 2-second frame-time probe, when it ends, then the engine picks high, medium or low, and the player can override it.",
+        "Given reduced motion, when it is on, then parallax motion, camera moves and particles stop and transitions are cross-fades.",
+        "Given the tab is hidden or the scene is idle, when nothing moves, then rendering pauses.",
+        "Given the canvas, when the accessibility tree is read, then the canvas is hidden from assistive technology."
+      ],
+      "requirements": [
+        "FR-03",
+        "NFR-01",
+        "NFR-04"
+      ],
+      "files": [
+        "frontend/src/scene/engine/"
+      ],
+      "skills": [
+        "frontend-design"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-16",
+      "title": "Make water, sky and weather effects",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "living water, skies and weather",
+      "soThat": "each world feels like a real place at a real moment",
+      "acceptance": [
+        "Given a world, when it loads, then the water has displacement ripples and a reflection of the bridge, and the sky has a gradient for the world time of day.",
+        "Given a weather preset (petals, rain, dust, snow, fireflies, fog), when it is active, then particles are GPU friendly and their count follows the quality tier.",
+        "Given the low tier or reduced motion, when the scene shows, then water is a still texture and there are no particles."
+      ],
+      "requirements": [
+        "FR-03",
+        "NFR-01"
+      ],
+      "files": [
+        "frontend/src/scene/effects/"
+      ],
+      "skills": [
+        "frontend-design"
+      ],
+      "dependsOn": [
+        "S-15"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-17",
+      "title": "Make the character rig and its animations",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "a charming character that walks, cheers and stumbles",
+      "soThat": "every right answer feels like progress",
+      "acceptance": [
+        "Given the character, when it is idle, walks, cheers, stumbles or runs across, then each animation loops or ends smoothly with no foot sliding at walk speed.",
+        "Given `walkTo(anchor)`, when it is called, then the character walks along the bridge path (also on arches and slopes) and resolves a promise on arrival.",
+        "Given reduced motion, when the character moves, then it fades to the new place."
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-04"
+      ],
+      "files": [
+        "frontend/src/scene/character/"
+      ],
+      "skills": [
+        "frontend-design",
+        "asset-licensing"
+      ],
+      "dependsOn": [
+        "S-15"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-18",
+      "title": "Render bridges with sentence plank anchors",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "sentences shown on the planks of real-looking bridges",
+      "soThat": "the puzzle and the world feel like one thing",
+      "acceptance": [
+        "Given a bridge type from the bible (at least: stone arch, wooden zigzag, rope, suspension, covered wooden, many-arched stone), when it renders, then it has deck, rails, supports and shadow layers.",
+        "Given a sentence, when the bridge shows, then the engine emits anchor rectangles in screen coordinates for the sentence and each blank, updated when the camera moves or the window resizes.",
+        "Given a filled blank, when `lightPlank(blankId)` is called, then the plank glows and the effect is not colour-only (shape and motion change too)."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-03"
+      ],
+      "files": [
+        "frontend/src/scene/bridges/"
+      ],
+      "skills": [
+        "frontend-design"
+      ],
+      "dependsOn": [
+        "S-15"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-19",
+      "title": "Make the art for worlds 1 and 2",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "beautiful scenes for the first two worlds",
+      "soThat": "the first impression is stunning",
+      "acceptance": [
+        "Given worlds 1 and 2, when they load, then each has sky, far, mid, water, bridge and foreground layers in the world palette from the bible, as WebP or AVIF atlases at 1x and 2x.",
+        "Given world 1, when the first level loads on fast 4G, then its art is at most 1.5 MB.",
+        "Given every asset, when the register is checked, then it has a source and licence row in `docs/assets-register.md`."
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-09",
+        "NFR-01"
+      ],
+      "files": [
+        "frontend/src/assets/worlds/w1/",
+        "frontend/src/assets/worlds/w2/"
+      ],
+      "skills": [
+        "asset-licensing",
+        "accessibility-alt-text"
+      ],
+      "dependsOn": [
+        "S-08",
+        "S-16",
+        "S-17",
+        "S-18"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-20",
+      "title": "Make the art for worlds 3, 4 and 5",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "beautiful scenes for worlds 3 to 5",
+      "soThat": "every world feels new and worth reaching",
+      "acceptance": [
+        "Given worlds 3, 4 and 5, when they load, then each has the full layer set, its own weather preset and its bridge types from the bible.",
+        "Given a world after world 1, when it is first opened, then its art loads on demand and is cached for offline play.",
+        "Given every asset, when the register is checked, then it has a source and licence row."
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-09",
+        "NFR-01"
+      ],
+      "files": [
+        "frontend/src/assets/worlds/w3/",
+        "frontend/src/assets/worlds/w4/",
+        "frontend/src/assets/worlds/w5/"
+      ],
+      "skills": [
+        "asset-licensing"
+      ],
+      "dependsOn": [
+        "S-19"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-21",
+      "title": "Build the puzzle components",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "clear sentence planks, blanks, word choices, a crossing map and kind feedback",
+      "soThat": "I always know what to do and how I did",
+      "acceptance": [
+        "Given a sentence with blanks, when it renders, then each blank is a button with letter slots, shows crossing letters already known, and has a label such as \"Blank 2 of 5, 6 letters, letter R in position 3\".",
+        "Given the choice tray, when it shows 3 or 4 words, then it is a radio group usable with arrows, numbers 1 to 4, touch and a screen reader.",
+        "Given the crossing map, when blanks are filled, then letters appear in the grid and crossings are marked with a shape, not only colour.",
+        "Given feedback for right and wrong answers, when it shows, then it has an icon, text and motion, and the text is sent to an `aria-live` region.",
+        "Given the result screen, when a level completes, then it shows stars (with text, for example \"2 of 3 stars\"), the cultural fact, and Next, Replay and Map buttons.",
+        "Given Storybook-like demo pages in development, when the test engineer opens them, then every component state can be seen."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-04",
+        "FR-06",
+        "FR-07",
+        "NFR-04"
+      ],
+      "files": [
+        "frontend/src/components/game/"
+      ],
+      "skills": [
+        "keyboard-navigation",
+        "color-contrast",
+        "accessibility-alt-text"
+      ],
+      "dependsOn": [
+        "S-14"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-22",
+      "title": "Choose and prepare music and sound effects",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "music for each world and satisfying sounds",
+      "soThat": "crossing a bridge feels rewarding",
+      "acceptance": [
+        "Given each world, when its music is chosen, then there is one seamless loop that matches the mood in the bible.",
+        "Given the effects list (select, correct, wrong, hint, walk step, crossing sting, star, unlock, button), when it is prepared, then all effects are in one audio sprite with loudness normalised.",
+        "Given every audio file, when the register is checked, then it has a source, a licence that allows use in free store apps, and proof."
+      ],
+      "requirements": [
+        "FR-13"
+      ],
+      "files": [
+        "frontend/src/assets/audio/",
+        "docs/assets-register.md"
+      ],
+      "skills": [
+        "asset-licensing"
+      ],
+      "dependsOn": [
+        "S-08"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-23",
+      "title": "Build the app shell, routing, local storage and settings",
+      "role": "react",
+      "asA": "player",
+      "iWant": "an app that opens fast, remembers my settings and progress, and works as a guest",
+      "soThat": "I can start playing at once",
+      "acceptance": [
+        "Given a new player, when the app opens, then the home page offers Play with no account and a 13+ notice is shown once.",
+        "Given settings for text size, reduced motion, quality, music, effects, voice and haptics, when one changes, then it applies at once and is saved in IndexedDB.",
+        "Given the OS asks for reduced motion, when the app starts the first time, then the reduced-motion setting is on.",
+        "Given all UI text, when it is read in code, then it comes from an English message file, not hard-coded strings.",
+        "Given routes for home, world map, level, settings, privacy and legal pages, when a deep link is opened, then the right page shows."
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-14",
+        "FR-16",
+        "NFR-10"
+      ],
+      "files": [
+        "frontend/src/App.jsx",
+        "frontend/src/pages/",
+        "frontend/src/context/",
+        "frontend/src/storage/",
+        "frontend/src/hooks/useSettings.js",
+        "frontend/src/i18n/"
+      ],
+      "skills": [
+        "fastapi-react-scaffold",
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-01",
+        "S-14"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-24",
+      "title": "Build the level play page and the level state machine",
+      "role": "react",
+      "asA": "learner",
+      "iWant": "to select blanks, choose words, see crossings fill and watch my character cross",
+      "soThat": "learning feels like a journey",
+      "acceptance": [
+        "Given a level, when it loads, then the bridge scene shows, sentences sit on the plank anchors, and the character waits at the first unfilled blank.",
+        "Given a correct choice, then the blank fills, shared letters appear in crossing blanks, the character walks to the next blank or bridge, and positive feedback plays.",
+        "Given a wrong choice, then the character does not advance, gentle feedback with the explanation shows, the option is struck out, and the player can retry.",
+        "Given hints, when the player uses one, then the core hint rule applies and the counter drops.",
+        "Given the last blank is correct, then the crossing celebration plays, stars are computed, progress is saved, and the next level unlocks.",
+        "Given the player leaves mid-level, when they return, then they can resume (same seed, fills, mistakes and hints) or restart.",
+        "Given only a keyboard, when the player plays a full level, then every action works without a mouse."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "FR-07",
+        "FR-16"
+      ],
+      "files": [
+        "frontend/src/features/level/",
+        "frontend/src/hooks/useLevel.js"
+      ],
+      "skills": [
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-04",
+        "S-15",
+        "S-17",
+        "S-18",
+        "S-21",
+        "S-23"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-25",
+      "title": "Build the world map and level select with unlocks",
+      "role": "react",
+      "asA": "player",
+      "iWant": "a map of worlds and levels with my stars and locks",
+      "soThat": "I see my progress and where to go next",
+      "acceptance": [
+        "Given progress, when the map opens, then 5 worlds and their levels show with stars and locked states, and the next playable level is in focus.",
+        "Given a locked level, when the player opens it, then it does not open and a message says which level to finish first.",
+        "Given the last level of a world is complete, when the map opens, then the next world unlocks with a short reveal (a fade with reduced motion)."
+      ],
+      "requirements": [
+        "FR-05",
+        "FR-06",
+        "FR-16"
+      ],
+      "files": [
+        "frontend/src/features/map/"
+      ],
+      "skills": [
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-24"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-26",
+      "title": "Build the tutorial and onboarding",
+      "role": "react",
+      "asA": "first-time player",
+      "iWant": "short guided steps in level 1",
+      "soThat": "I learn to select, choose, cross and use a hint in under a minute",
+      "acceptance": [
+        "Given a first-time player, when level 1 starts, then guided steps show how to select a blank, choose a word, cross and use a hint, with a Skip button.",
+        "Given the tutorial was finished or skipped, when the player returns, then it does not show again, and settings offer \"Replay tutorial\".",
+        "Given a screen reader, when the tutorial runs, then each step is announced and focus moves to the target."
+      ],
+      "requirements": [
+        "FR-12"
+      ],
+      "files": [
+        "frontend/src/features/tutorial/"
+      ],
+      "skills": [
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-24",
+        "S-09"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-27",
+      "title": "Build the audio service and on-device pronunciation",
+      "role": "react",
+      "asA": "learner",
+      "iWant": "music, sounds and spoken sentences that I can turn off",
+      "soThat": "I hear correct English and enjoy the game",
+      "acceptance": [
+        "Given the first user gesture, when audio starts, then world music cross-fades and effects play from the sprite.",
+        "Given music, effects or voice is turned off, then that audio stops at once and the choice is remembered.",
+        "Given a completed sentence, when the player taps the speak control, then the sentence is spoken with the best English voice on the device (Web Speech on web and iOS, the TTS plugin on Android).",
+        "Given no English voice, when the sentence completes, then the speak control is hidden and the text stays visible.",
+        "Given the app goes to the background, when it returns, then music resumes only if it was on."
+      ],
+      "requirements": [
+        "FR-13",
+        "NFR-05"
+      ],
+      "files": [
+        "frontend/src/services/audio/"
+      ],
+      "skills": [],
+      "dependsOn": [
+        "S-22",
+        "S-23"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-28",
+      "title": "Make the web app work offline as a PWA",
+      "role": "react",
+      "asA": "player on a train",
+      "iWant": "to keep playing with no network",
+      "soThat": "my daily practice does not stop",
+      "acceptance": [
+        "Given the web app was loaded once, when the device is offline, then the app shell, all level content and the art of visited worlds load from the cache, and all levels can be played.",
+        "Given a new version is deployed, when the player opens the app, then a quiet \"Update ready\" prompt shows and never interrupts a level.",
+        "Given the service worker, when it caches, then it never caches `/api/` responses."
+      ],
+      "requirements": [
+        "FR-11",
+        "NFR-06"
+      ],
+      "files": [
+        "frontend/vite.config.js",
+        "frontend/src/services/pwa/"
+      ],
+      "skills": [
+        "deploy-vercel-frontend"
+      ],
+      "dependsOn": [
+        "S-23"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-29",
+      "title": "Add the database, migrations and the progress sync API",
+      "role": "architect",
+      "asA": "signed-in player",
+      "iWant": "my progress saved on the server and merged from all my devices",
+      "soThat": "I never lose stars when I change device",
+      "acceptance": [
+        "Given the models, when Alembic runs on an empty Postgres, then tables `users`, `identities`, `level_progress`, `user_flags`, `email_codes`, `event_counts`, `client_errors` exist as in the architecture.",
+        "Given `PUT /api/progress` with stars for a level, when the server has a higher value, then the higher value is kept; the merge is idempotent and order does not matter (property test).",
+        "Given a request with a user ID in the body, when it is processed, then the ID from the token is used and the body ID is ignored.",
+        "Given more than 500 levels or a bad level ID or stars outside 1 to 3, then the API returns 422.",
+        "Given no token or a bad token, then the API returns 401 with fixed text."
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-11",
+        "NFR-02",
+        "NFR-03"
+      ],
+      "files": [
+        "backend/app/db/",
+        "backend/app/models/",
+        "backend/alembic/",
+        "backend/app/routers/progress.py",
+        "backend/app/services/progress.py",
+        "backend/tests/test_progress.py"
+      ],
+      "skills": [
+        "fastapi-react-scaffold",
+        "data-minimization"
+      ],
+      "dependsOn": [
+        "S-01"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-30",
+      "title": "Add Google sign-in with JWT sessions",
+      "role": "architect",
+      "asA": "player",
+      "iWant": "to sign in with Google on web and in the apps",
+      "soThat": "my progress follows me",
+      "acceptance": [
+        "Given the Google flow, when the callback has a bad state cookie or nonce, then sign-in fails with fixed text.",
+        "Given a successful sign-in, then the identity is stored only as an HMAC of the Google subject, and a JWT with the user UUID returns in the URL fragment (web) or the deep link (native).",
+        "Given the same Google account signs in twice, then the same user is found.",
+        "Given `frontend/vercel.json` needs the `/api/auth/*` rewrite, when this story is done, then the CI/CD engineer is asked to add it in S-40."
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-02"
+      ],
+      "files": [
+        "backend/app/routers/auth_google.py",
+        "backend/app/services/google_auth.py",
+        "backend/app/services/tokens.py",
+        "backend/app/dependencies.py",
+        "backend/tests/test_auth_google.py"
+      ],
+      "skills": [
+        "google-oauth-jwt-auth"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-31",
+      "title": "Add email one-time code sign-in",
+      "role": "architect",
+      "asA": "player without Google",
+      "iWant": "to sign in with a code sent to my email",
+      "soThat": "I do not need a password or a Google account",
+      "acceptance": [
+        "Given `POST /api/auth/email/start`, when it is called for any address, then it returns 202, and a code is sent only through the mailer (a fake in tests).",
+        "Given the code, when it is stored, then only a hash is stored, it expires in 10 minutes, and after 5 wrong tries it is dead.",
+        "Given more than 3 starts in 15 minutes for one address or 10 per hour for one IP, then the API returns 429 with Retry-After.",
+        "Given the database and logs, when they are searched after a sign-in, then the email address is not in them."
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-02",
+        "NFR-03"
+      ],
+      "files": [
+        "backend/app/routers/auth_email.py",
+        "backend/app/services/email_codes.py",
+        "backend/app/services/mailer.py",
+        "backend/app/services/rate_limit.py",
+        "backend/tests/test_auth_email.py"
+      ],
+      "skills": [
+        "llm-cost-guard-rate-limit",
+        "data-minimization"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-32",
+      "title": "Add Sign in with Apple",
+      "role": "architect",
+      "asA": "iPhone player",
+      "iWant": "to sign in with Apple and hide my email",
+      "soThat": "I keep my privacy and the iOS app meets App Store rules",
+      "acceptance": [
+        "Given the Apple flow with `form_post`, when the callback arrives, then the state and nonce are checked and the `id_token` is verified against Apple public keys (cached).",
+        "Given a successful sign-in, then the identity is stored only as an HMAC of the Apple subject and a JWT returns as in the Google flow.",
+        "Given a forged or expired `id_token`, then sign-in fails with fixed text."
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-17",
+        "NFR-02",
+        "NFR-11"
+      ],
+      "files": [
+        "backend/app/routers/auth_apple.py",
+        "backend/app/services/apple_auth.py",
+        "backend/tests/test_auth_apple.py"
+      ],
+      "skills": [
+        "google-oauth-jwt-auth"
+      ],
+      "dependsOn": [
+        "S-30"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-33",
+      "title": "Add account export and deletion API",
+      "role": "architect",
+      "asA": "signed-in player",
+      "iWant": "to download or delete all my server data",
+      "soThat": "I control my data",
+      "acceptance": [
+        "Given `GET /api/me/export`, then the response holds all rows for the user and nothing about other users.",
+        "Given `DELETE /api/me` with confirmation, then all rows for the user are removed in one transaction and the old token no longer works.",
+        "Given deletion, when the logs are checked, then a deletion record has no personal data."
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-03"
+      ],
+      "files": [
+        "backend/app/routers/me.py",
+        "backend/tests/test_me.py"
+      ],
+      "skills": [
+        "data-deletion-privacy-rights"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-34",
+      "title": "Add the opt-in diagnostics API",
+      "role": "architect",
+      "asA": "product team",
+      "iWant": "anonymous daily counts and scrubbed error reports from players who opt in",
+      "soThat": "we find hard levels and bugs without tracking anyone",
+      "acceptance": [
+        "Given allow-listed events, when they are posted, then only daily counts by name and level ID are stored; unknown names return 422.",
+        "Given an error report, when it is stored, then it is truncated and kept for at most 30 days by a cleanup job.",
+        "Given these routes, when they are called too often from one IP, then 429 is returned.",
+        "Given any diagnostics row, when it is read, then it has no user ID, device ID or IP address."
+      ],
+      "requirements": [
+        "NFR-03",
+        "NFR-08"
+      ],
+      "files": [
+        "backend/app/routers/diagnostics.py",
+        "backend/app/services/diagnostics.py",
+        "backend/tests/test_diagnostics.py"
+      ],
+      "skills": [
+        "data-minimization",
+        "llm-cost-guard-rate-limit"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-35",
+      "title": "Harden the API security baseline",
+      "role": "architect",
+      "asA": "player",
+      "iWant": "an API that is safe by default",
+      "soThat": "my account and progress are protected",
+      "acceptance": [
+        "Given any response, then security headers are set and OpenAPI docs are off in production.",
+        "Given a body over 64 KB, then the API returns 413.",
+        "Given a request from an origin not in the allow list (web origin, `capacitor://localhost`, `https://localhost`), then CORS blocks it.",
+        "Given every request model, then all strings and lists have maximum lengths."
+      ],
+      "requirements": [
+        "NFR-02"
+      ],
+      "files": [
+        "backend/app/main.py",
+        "backend/app/middleware/",
+        "backend/tests/test_security.py"
+      ],
+      "skills": [
+        "api-security-hardening"
+      ],
+      "dependsOn": [
+        "S-30",
+        "S-31",
+        "S-32",
+        "S-33",
+        "S-34"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-36",
+      "title": "Build the sign-in screens and the progress sync client",
+      "role": "react",
+      "asA": "player",
+      "iWant": "to sign in when I want, keep my guest progress, and sync quietly",
+      "soThat": "I can move between devices without losing anything",
+      "acceptance": [
+        "Given a guest with progress, when they sign in with Google, Apple or an email code, then local and server progress merge with the higher values kept.",
+        "Given a signed-in player completes a level offline, when the network returns, then the sync runs with backoff and play never waits for it.",
+        "Given the native app, when sign-in runs, then it opens the system browser and returns by deep link, with the nonce in `localStorage`.",
+        "Given the token expires, when an API call returns 401, then the player is signed out quietly and keeps playing as a guest with local data.",
+        "Given the sign-in sheet, when it shows, then \"Not now\" is as easy as signing in, and the 13+ and privacy notice links are visible."
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-11",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/src/features/account/",
+        "frontend/src/services/sync/",
+        "frontend/src/hooks/useAuth.js",
+        "frontend/src/utils/native.js",
+        "frontend/src/utils/api.js"
+      ],
+      "skills": [
+        "google-oauth-jwt-auth",
+        "capacitor-mobile-wrap",
+        "form-consent"
+      ],
+      "dependsOn": [
+        "S-23",
+        "S-30",
+        "S-31",
+        "S-32"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-37",
+      "title": "Build the privacy settings, consent and account deletion screens",
+      "role": "react",
+      "asA": "player",
+      "iWant": "to choose diagnostics, read the legal pages, and export or delete my account",
+      "soThat": "I am in control of my data",
+      "acceptance": [
+        "Given diagnostics are off by default, when the player opens privacy settings, then \"Allow\" and \"No thanks\" have equal weight, and no event or error is sent before \"Allow\".",
+        "Given the player changes the choice, then it applies at once and is saved with a version and date.",
+        "Given a signed-in player, when they choose Export, then they get a JSON file (a share sheet on mobile); when they choose Delete and confirm, then server data is deleted and the app returns to guest mode.",
+        "Given the legal pages, when they open, then the privacy policy, terms and age notice from `docs/legal/` render offline."
+      ],
+      "requirements": [
+        "NFR-03",
+        "FR-10",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/src/features/privacy/",
+        "frontend/src/services/diagnostics/"
+      ],
+      "skills": [
+        "cookie-consent",
+        "form-consent",
+        "dark-pattern-prevention",
+        "data-deletion-privacy-rights"
+      ],
+      "dependsOn": [
+        "S-33",
+        "S-34",
+        "S-36",
+        "S-38"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-38",
+      "title": "Write the privacy policy, terms and age notice",
+      "role": "architect",
+      "asA": "player",
+      "iWant": "clear and true legal pages",
+      "soThat": "I know what the game does with my data",
+      "acceptance": [
+        "Given the privacy policy, when it is compared with the code, then every data item, processor (hosting, database, email, sign-in providers), retention and right in the architecture is listed and nothing else.",
+        "Given the terms, then they state the 13+ age rule, free use with no ads, and the content licence.",
+        "Given controller identity and contact facts, when they are missing, then the pages keep a clearly marked TODO that blocks the release check, and the Organiser asks the user."
+      ],
+      "requirements": [
+        "NFR-03",
+        "NFR-11"
+      ],
+      "files": [
+        "docs/legal/"
+      ],
+      "skills": [
+        "privacy-policy",
+        "terms-of-service",
+        "childrens-privacy-age-consent",
+        "business-information",
+        "claims-verification"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-39",
+      "title": "Deploy the backend to Render with managed Postgres",
+      "role": "cicd",
+      "asA": "team lead",
+      "iWant": "the API and database running in production",
+      "soThat": "signed-in players can sync",
+      "acceptance": [
+        "Given the Blueprint, when it is applied, then the API starts on `$PORT`, the health check passes, and migrations run before start.",
+        "Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET` and `IDENTITY_PEPPER` are generated.",
+        "Given a bad deploy, when rollback is needed, then the runbook in the PR says how to roll back the service."
+      ],
+      "requirements": [
+        "NFR-06",
+        "NFR-02"
+      ],
+      "files": [
+        "backend/render.yaml",
+        "backend/Procfile",
+        "backend/runtime.txt"
+      ],
+      "skills": [
+        "deploy-render-backend"
+      ],
+      "dependsOn": [
+        "S-29"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-40",
+      "title": "Deploy the web app to Vercel with a strict CSP",
+      "role": "cicd",
+      "asA": "web player",
+      "iWant": "a fast, safe web app",
+      "soThat": "I can play in any modern browser",
+      "acceptance": [
+        "Given `vercel.json`, then SPA fallback skips `/api/`, `/api/auth/*` is rewritten to the backend, and security headers and a CSP with no third-party sources are set.",
+        "Given a deep link such as `/world/w2`, when it opens, then the app loads (no blank page).",
+        "Given a preview deployment, when it opens, then guest play works and sign-in is turned off."
+      ],
+      "requirements": [
+        "FR-17",
+        "NFR-01",
+        "NFR-02",
+        "NFR-07"
+      ],
+      "files": [
+        "frontend/vercel.json"
+      ],
+      "skills": [
+        "deploy-vercel-frontend",
+        "api-security-hardening"
+      ],
+      "dependsOn": [
+        "S-28",
+        "S-35"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-41",
+      "title": "Wrap the app for iOS and Android with Capacitor",
+      "role": "cicd",
+      "asA": "mobile player",
+      "iWant": "store apps for iPhone and Android",
+      "soThat": "I can install the game and play offline",
+      "acceptance": [
+        "Given the Capacitor projects, when they build, then the app runs with bundled content and plays offline on an Android and an iOS device.",
+        "Given the URL scheme, when sign-in returns, then the deep link opens the app and completes sign-in.",
+        "Given the TTS and haptics plugins, when they are used on a device, then sentences are spoken and haptics fire.",
+        "Given the app icon and splash screen, then they are made from the UI developer assets for all required sizes."
+      ],
+      "requirements": [
+        "FR-17",
+        "FR-11",
+        "FR-13"
+      ],
+      "files": [
+        "frontend/capacitor.config.json",
+        "frontend/android/",
+        "frontend/ios/"
+      ],
+      "skills": [
+        "capacitor-mobile-wrap"
+      ],
+      "dependsOn": [
+        "S-28",
+        "S-36"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-42",
+      "title": "Make the mobile build pipeline and store listings",
+      "role": "cicd",
+      "asA": "team lead",
+      "iWant": "signed store builds and complete listings",
+      "soThat": "the apps can be submitted to both stores",
+      "acceptance": [
+        "Given a tag `v*`, when the workflow runs, then it builds a signed Android AAB and an iOS archive with secrets from GitHub, and uploads to the Play internal track and TestFlight.",
+        "Given `docs/store/`, then it holds the listing text, screenshots for the required sizes, privacy labels (Apple) and Data safety form (Google), and the age rating answers.",
+        "Given the listing text, when claims are checked, then every claim has evidence and no text says the content was written without AI.",
+        "Given the SDK audit, then every native and npm dependency is listed with what data it sends (expected: none)."
+      ],
+      "requirements": [
+        "NFR-11",
+        "FR-17"
+      ],
+      "files": [
+        ".github/workflows/mobile.yml",
+        "docs/store/"
+      ],
+      "skills": [
+        "capacitor-mobile-wrap",
+        "claims-verification",
+        "third-party-sdk-audit"
+      ],
+      "dependsOn": [
+        "S-41",
+        "S-38"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-43",
+      "title": "Automate the main player journeys end to end",
+      "role": "test",
+      "asA": "team lead",
+      "iWant": "the main journeys tested in a real browser on each PR",
+      "soThat": "regressions are caught before merge",
+      "acceptance": [
+        "Given journey 1, when the e2e runs, then a guest finishes the tutorial level, gets stars, and level 2 unlocks.",
+        "Given journey 3, then a wrong choice shows the explanation and does not advance, and a retry with the right choice advances.",
+        "Given journey 6, when the browser goes offline, then the player completes a level, and after going online a sync request is sent (mocked API).",
+        "Given journey 2, then a guest signs in (mocked) and the merged progress shows the higher values.",
+        "Given a locked level, when it is opened by URL, then it does not open."
+      ],
+      "requirements": [
+        "FR-01",
+        "FR-02",
+        "FR-04",
+        "FR-05",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-16"
+      ],
+      "files": [
+        "frontend/tests/journeys/"
+      ],
+      "skills": [
+        "testing-pytest-e2e"
+      ],
+      "dependsOn": [
+        "S-25",
+        "S-26",
+        "S-36"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-44",
+      "title": "Audit accessibility to WCAG 2.2 AA",
+      "role": "test",
+      "asA": "player with assistive technology",
+      "iWant": "to play a full level with only the keyboard or a screen reader",
+      "soThat": "the game is for everyone",
+      "acceptance": [
+        "Given every page, when axe-core runs in the browser, then there are no serious or critical violations.",
+        "Given journey 5, when a tester plays a full level with only the keyboard (web) and with VoiceOver and TalkBack (apps), then the level completes and the steps are recorded.",
+        "Given text size 200 % and reduced motion, when a level is played, then nothing is cut off and nothing moves except essential fades.",
+        "Given findings, when they are found, then each one is filed to the owner role with the WCAG criterion."
+      ],
+      "requirements": [
+        "NFR-04",
+        "FR-04",
+        "FR-13",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/tests/a11y/",
+        "docs/delivery/a11y-report.md"
+      ],
+      "skills": [
+        "keyboard-navigation",
+        "color-contrast",
+        "accessibility-alt-text"
+      ],
+      "dependsOn": [
+        "S-25",
+        "S-37"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-45",
+      "title": "Test performance on the reference devices",
+      "role": "test",
+      "asA": "mobile player",
+      "iWant": "a smooth game that loads fast",
+      "soThat": "the visuals feel stunning, not slow",
+      "acceptance": [
+        "Given the web build on throttled fast 4G, when the first level loads, then it is playable within 5 seconds and the initial JS is at most 350 KB gzip.",
+        "Given each reference device, when a level is played for 2 minutes, then p95 frame rate is at least 50 fps at the auto tier and memory stays under 300 MB on Android.",
+        "Given a budget miss, when it is found, then an issue is filed with a trace and the owner role."
+      ],
+      "requirements": [
+        "NFR-01",
+        "NFR-07"
+      ],
+      "files": [
+        "frontend/tests/perf/",
+        "docs/delivery/perf-report.md"
+      ],
+      "skills": [
+        "testing-pytest-e2e"
+      ],
+      "dependsOn": [
+        "S-20",
+        "S-24",
+        "S-41"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-46",
+      "title": "Run the production compliance audit and fix critical findings",
+      "role": "architect",
+      "asA": "team lead",
+      "iWant": "a compliance audit of the finished app",
+      "soThat": "we launch without known critical or high risks",
+      "acceptance": [
+        "Given the integration branch, when the audit runs, then a report lists findings with severity and evidence.",
+        "Given critical and high findings, when the audit ends, then each one is fixed by its owner role or accepted in writing by the user through the Organiser."
+      ],
+      "requirements": [
+        "NFR-02",
+        "NFR-03",
+        "NFR-04",
+        "NFR-11"
+      ],
+      "files": [
+        "docs/delivery/compliance-report.md"
+      ],
+      "skills": [
+        "production-compliance-audit"
+      ],
+      "dependsOn": [
+        "S-42",
+        "S-43",
+        "S-44"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-47",
+      "title": "Write the project documentation",
+      "role": "docs",
+      "asA": "new developer or content editor",
+      "iWant": "clear, current docs",
+      "soThat": "I can run, change, write content for and release the game",
+      "acceptance": [
+        "Given the docs, when a fresh reader follows them, then they can set up, run, test, add a level, validate it and deploy.",
+        "Given every doc, when it is checked, then it is in ASD-STE100 style with Mermaid diagrams and matches the code."
+      ],
+      "requirements": [
+        "NFR-08"
+      ],
+      "files": [
+        "README.md",
+        "CLAUDE.md",
+        "docs/",
+        "CHANGELOG.md"
+      ],
+      "skills": [
+        "ste-docs",
+        "project-docs-standard"
+      ],
+      "dependsOn": [
+        "S-46"
+      ],
+      "issue": null
+    },
+    {
+      "id": "S-48",
+      "title": "Open the release pull request",
+      "role": "cicd",
+      "asA": "user",
+      "iWant": "one release PR from develop into main with evidence",
+      "soThat": "I can review and merge the first release",
+      "acceptance": [
+        "Given the release PR, when CI runs, then all checks pass, including `content:validate --release`.",
+        "Given the PR body, when it is read, then it links the test report, accessibility, performance and compliance reports, and the store readiness checklist."
+      ],
+      "requirements": [
+        "FR-17",
+        "NFR-08",
+        "NFR-11"
+      ],
+      "files": [
+        ".github/release-notes.md"
+      ],
+      "skills": [
+        "github-actions-ci"
+      ],
+      "dependsOn": [
+        "S-47",
+        "S-45"
+      ],
+      "issue": null
+    }
+  ]
+}
