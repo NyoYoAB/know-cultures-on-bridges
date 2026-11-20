@@ -209,12 +209,33 @@ export function validateFiles(files, opts = {}) {
   return { errors, warnings, count: files.length }
 }
 
+/**
+ * Problems with the paths themselves: a path that does not exist is an error (a typo in a CI path
+ * must not let content pass), and so is finding no level at all in release mode.
+ * @param {string[]} paths  Paths given on the command line (empty: the default folder).
+ * @param {number} found    Level files found.
+ * @param {boolean} release
+ */
+export function pathProblems(paths, found, release) {
+  const errors = []; const warnings = []
+  for (const p of paths) if (!fs.existsSync(p)) errors.push({ code: 'path', level: p, message: 'path does not exist' })
+  if (found === 0) {
+    if (release) errors.push({ code: 'path', level: '-', message: 'no level files found; release mode needs content' })
+    else warnings.push({ code: 'path', level: '-', message: 'no level files found' })
+  }
+  return { errors, warnings }
+}
+
 function main(argv) {
   const release = argv.includes('--release')
   const json = argv.includes('--json')
   const paths = argv.filter((a) => !a.startsWith('--'))
   const files = findLevelFiles(paths.length ? paths : [path.join(repoRoot, 'content', 'worlds')])
-  const { errors, warnings, count } = validateFiles(files, { release })
+  const result = validateFiles(files, { release })
+  const pp = pathProblems(paths, files.length, release)
+  const errors = [...pp.errors, ...result.errors]
+  const warnings = [...pp.warnings, ...result.warnings]
+  const count = result.count
   if (json) console.log(JSON.stringify({ count, errors, warnings }, null, 2))
   else {
     for (const w of warnings) console.log(`warning ${w.level} [${w.code}] ${w.message}`)

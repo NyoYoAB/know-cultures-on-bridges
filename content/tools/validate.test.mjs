@@ -1,9 +1,11 @@
 // Golden-file tests for the validator: one passing and one failing fixture per rule (S-05).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { findLevelFiles, validateFiles, validateLevel } from './validate.mjs'
+import { spawnSync } from 'node:child_process'
+import { findLevelFiles, pathProblems, validateFiles, validateLevel } from './validate.mjs'
 
 const fx = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 const codes = (r) => new Set(r.errors.map((e) => e.code))
@@ -54,4 +56,28 @@ test('bad JSON and unknown blank markers are reported, not thrown', () => {
   assert.ok(bad.errors.length > 0)
   const r = validateFiles([path.join(fx, 'missing-file.json')])
   assert.ok(codes(r).has('json'))
+})
+
+const cli = path.join(path.dirname(fileURLToPath(import.meta.url)), 'validate.mjs')
+const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' })
+
+test('a path that does not exist fails (exit 1)', () => {
+  const r = run(path.join(fx, 'no-such-folder'))
+  assert.equal(r.status, 1)
+  assert.ok(r.stdout.includes("[path] path does not exist"))
+  assert.deepEqual(pathProblems(['nope'], 0, false).errors.map((e) => e.code), ['path'])
+})
+
+test('release mode fails when it checks 0 files; normal mode only warns', () => {
+  const empty = path.join(fx, 'empty')
+  fs.mkdirSync(empty, { recursive: true })
+  assert.equal(run('--release', empty).status, 1)
+  const normal = run(empty)
+  assert.equal(normal.status, 0)
+  assert.match(normal.stdout, /warning .*no level files found/)
+})
+
+test('the CLI exits 0 for valid fixtures and 1 for an invalid one', () => {
+  assert.equal(run(path.join(fx, 'valid')).status, 0)
+  assert.equal(run(path.join(fx, 'invalid', 'cefr.json')).status, 1)
 })
