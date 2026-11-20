@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
+import { diagnostics } from '../../services/diagnostics/instance.js'
 import { useAudio } from '../../hooks/useAudio.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
@@ -57,6 +58,15 @@ export default function LevelPlay({ level }) {
     // The bridge changes with the sentence only; fills and selection are handled by the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine, spec, status === 'loading' || status === 'choose'])
+
+  // Diagnostics (only when the player allowed it): which level started, which hints, which level ended.
+  useEffect(() => {
+    if (status === 'playing') diagnostics.track('level_start', level.id)
+  }, [status, level.id])
+  useEffect(() => {
+    if (event?.type === 'hint') diagnostics.track('hint_used', level.id)
+    if (event?.type === 'complete') diagnostics.track('level_complete', level.id)
+  }, [event, level.id])
 
   // Scene, sound and haptics follow the events of the state machine (one run per event id).
   const lastEvent = useRef(0)

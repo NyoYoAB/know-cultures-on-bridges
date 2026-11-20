@@ -38,6 +38,9 @@ export default function SettingsPage() {
         ))}
       </form>
       <AccountSection />
+      <p>
+        <Link to="/settings/privacy">{t('privset.link')}</Link>
+      </p>
     </section>
   )
 }

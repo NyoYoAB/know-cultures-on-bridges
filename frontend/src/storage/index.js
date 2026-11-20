@@ -1,5 +1,6 @@
 import { kvDel, kvGet, kvSet } from './kv.js'
 import { normalizeSettings, firstRunSettings } from './settings.js'
+import { normalizeConsent } from './consent.js'
 import { EMPTY_PROGRESS } from './progress.js'
 
 export async function loadSettings(prefersReducedMotion) {
@@ -23,3 +24,8 @@ export const markAgeNoticeSeen = () => kvSet('ageNoticeSeen', true)
 export const saveSession = (session) => kvSet('session:' + session.levelId, session)
 export const loadSession = (levelId) => kvGet('session:' + levelId)
 export const clearSession = (levelId) => kvDel('session:' + levelId)
+
+export async function loadConsent() {
+  return normalizeConsent(await kvGet('consent'))
+}
+export const saveConsent = (consent) => kvSet('consent', consent)

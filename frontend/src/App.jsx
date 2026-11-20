@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AudioProvider } from './context/AudioProvider.jsx'
+import { ConsentProvider } from './context/ConsentProvider.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { SyncProvider } from './context/SyncProvider.jsx'
 import { ProgressProvider } from './context/ProgressProvider.jsx'
@@ -14,6 +15,7 @@ import PrivacyPage from './pages/PrivacyPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
 import AuthSuccessPage from './pages/AuthSuccessPage.jsx'
 import AuthErrorPage from './pages/AuthErrorPage.jsx'
+import PrivacySettingsPage from './pages/PrivacySettingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 /** On each route change, move focus to the main region so keyboard and screen reader users start at the new page. */
@@ -47,6 +49,7 @@ function Shell() {
           <Route path="/level/:levelId" element={<LevelPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/settings/privacy" element={<PrivacySettingsPage />} />
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/auth/success" element={<AuthSuccessPage />} />
           <Route path="/auth/error" element={<AuthErrorPage />} />
@@ -60,6 +63,7 @@ function Shell() {
 export default function App() {
   return (
     <SettingsProvider>
+      <ConsentProvider>
       <AudioProvider>
         <ProgressProvider>
           <AuthProvider>
@@ -71,6 +75,7 @@ export default function App() {
           </AuthProvider>
         </ProgressProvider>
       </AudioProvider>
+      </ConsentProvider>
     </SettingsProvider>
   )
 }
