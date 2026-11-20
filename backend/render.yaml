@@ -1,0 +1,62 @@
+# Render Blueprint for the API (S-39, ADR-0006).
+# The file lives in backend/, not in the repo root. When you create the Blueprint in the
+# Render dashboard, set "Blueprint file path" to backend/render.yaml.
+# No secret value is in this file. Values with sync: false are typed in the dashboard.
+services:
+  - type: web
+    name: kcb-backend
+    runtime: python
+    region: frankfurt
+    plan: free
+    rootDir: backend
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    # The free plan has no pre-deploy command, so migrations run at start.
+    # Migrations are additive in release 1 (architecture.md, Deployment).
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DEBUG
+        value: "false"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: IDENTITY_PEPPER
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kcb-db
+          property: connectionString
+      # Exact origins, comma-separated, no trailing slash, no "*".
+      # Add the Vercel production URL (https://<project>.vercel.app) after the first web deploy.
+      # Native apps add capacitor://localhost (iOS) and https://localhost (Android).
+      - key: CORS_ORIGINS
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      # Added by later stories (sign-in, email). Keep sync: false.
+      # - key: GOOGLE_CLIENT_ID
+      #   sync: false
+      # - key: GOOGLE_CLIENT_SECRET
+      #   sync: false
+      # - key: APPLE_SERVICES_ID
+      #   sync: false
+      # - key: APPLE_TEAM_ID
+      #   sync: false
+      # - key: APPLE_KEY_ID
+      #   sync: false
+      # - key: APPLE_PRIVATE_KEY
+      #   sync: false
+      # - key: EMAIL_API_KEY
+      #   sync: false
+      # - key: EMAIL_FROM
+      #   sync: false
+
+databases:
+  - name: kcb-db
+    plan: free
+    region: frankfurt
+    databaseName: kcb
+    user: kcb
