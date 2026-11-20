@@ -40,12 +40,12 @@
       "col": 0,
       "options": [
         "buying",
-        "garden",
-        "winter"
+        "buyers",
+        "button"
       ],
       "explain": {
-        "garden": "A garden is a place with plants. Here we need what Priya is doing.",
-        "winter": "Winter is a time of year. Here we need what Priya is doing."
+        "buyers": "\"Buyers\" are people who buy. After \"Priya is\" we need \"buying\".",
+        "button": "A button is on a shirt. Here we need what Priya is doing."
       }
     },
     {
@@ -72,12 +72,12 @@
       "col": 5,
       "options": [
         "bag",
-        "dog",
-        "sky"
+        "bat",
+        "bed"
       ],
       "explain": {
-        "dog": "A dog is an animal. It does not hold oranges.",
-        "sky": "The sky is above us. It does not hold oranges."
+        "bat": "A bat is an animal or a stick for a game. It does not hold oranges.",
+        "bed": "A bed is for sleeping. It does not hold oranges."
       }
     },
     {
@@ -88,20 +88,22 @@
       "col": 5,
       "options": [
         "bread",
-        "smile",
+        "dream",
         "storm"
       ],
       "explain": {
-        "smile": "A smile is on your face. You cannot buy it.",
+        "dream": "You have a dream when you sleep. You cannot buy it.",
         "storm": "A storm is bad weather. You cannot buy it."
       }
     }
   ],
   "fact": {
-    "text": "The Ponte Vecchio in Florence, Italy, has shops on the bridge.",
+    "text": "The Ponte Vecchio, an old bridge in Italy, has shops on it.",
     "source": "Ponte Vecchio, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Ponte_Vecchio",
-    "status": "unverified"
+    "quote": "it is noted for the shops built along it",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

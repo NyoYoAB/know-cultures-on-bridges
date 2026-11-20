@@ -45,12 +45,12 @@
       "col": 1,
       "options": [
         "roof",
-        "rice",
-        "song"
+        "reef",
+        "root"
       ],
       "explain": {
-        "rice": "Rice is food. A bridge does not have rice.",
-        "song": "A song is music. A bridge does not have a song."
+        "reef": "A reef is rocks under the sea. A bridge has no reef.",
+        "root": "A root is part of a plant. A wooden bridge has no root."
       }
     },
     {
@@ -77,12 +77,12 @@
       "col": 2,
       "options": [
         "looking",
-        "kitchen",
-        "brother"
+        "licking",
+        "leaving"
       ],
       "explain": {
-        "kitchen": "A kitchen is a room. Here we need what Mia is doing.",
-        "brother": "A brother is in your family. Here we need what Mia is doing."
+        "licking": "You lick ice cream with your tongue. You look at pictures.",
+        "leaving": "You leave a place. You look at pictures."
       }
     },
     {
@@ -93,11 +93,11 @@
       "col": 4,
       "options": [
         "fast",
-        "kind",
+        "last",
         "late"
       ],
       "explain": {
-        "kind": "Kind is for people. A river is fast or slow.",
+        "last": "\"Last\" means at the end. A river is fast or slow.",
         "late": "A river cannot be late. A river is fast or slow."
       }
     },
@@ -109,20 +109,22 @@
       "col": 8,
       "options": [
         "cross",
-        "sleep",
-        "laugh"
+        "crown",
+        "sleep"
       ],
       "explain": {
-        "sleep": "You cannot sleep a bridge. You cross it.",
-        "laugh": "You cannot laugh a bridge. You cross it."
+        "crown": "A crown is for a king or a queen. You cross a bridge.",
+        "sleep": "You cannot sleep a bridge. You cross it."
       }
     }
   ],
   "fact": {
-    "text": "The Chapel Bridge in Lucerne, Switzerland, is a covered wooden bridge with paintings inside.",
+    "text": "The Chapel Bridge in Lucerne is a covered wooden bridge.",
     "source": "Kapellbrücke (Chapel Bridge), English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Kapellbr%C3%BCcke",
-    "status": "unverified"
+    "quote": "is a covered wooden footbridge spanning the river Reuss diagonally in the city of Lucerne",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

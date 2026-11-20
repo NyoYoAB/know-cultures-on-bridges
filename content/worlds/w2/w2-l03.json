@@ -40,12 +40,12 @@
       "col": 0,
       "options": [
         "moving",
-        "eating",
-        "crying"
+        "making",
+        "mixing"
       ],
       "explain": {
-        "eating": "A boat cannot eat. People and animals eat.",
-        "crying": "A boat cannot cry. People cry when they are sad."
+        "making": "You make things, like a cake. A boat moves along a canal.",
+        "mixing": "You mix food in a bowl. A boat moves along a canal."
       }
     },
     {
@@ -56,12 +56,12 @@
       "col": 3,
       "options": [
         "bridge",
-        "bottle",
-        "pocket"
+        "breeze",
+        "bottle"
       ],
       "explain": {
-        "bottle": "A bottle holds water. It does not go over a canal.",
-        "pocket": "A pocket is part of your clothes. It does not go over a canal."
+        "breeze": "A breeze is a light wind. You cannot cross it over a canal.",
+        "bottle": "A bottle holds water. It does not go over a canal."
       }
     },
     {
@@ -72,12 +72,12 @@
       "col": 2,
       "options": [
         "wearing",
-        "cooking",
-        "opening"
+        "warning",
+        "waiting"
       ],
       "explain": {
-        "cooking": "You cook food, not a hat.",
-        "opening": "You open a door or a box, not a hat."
+        "warning": "You warn a person about danger, not a hat.",
+        "waiting": "You wait for something. You wear a hat."
       }
     },
     {
@@ -88,12 +88,12 @@
       "col": 1,
       "options": [
         "roof",
-        "song",
-        "milk"
+        "reef",
+        "rock"
       ],
       "explain": {
-        "song": "A song is music. Flowers cannot grow on it.",
-        "milk": "Milk is a drink. Flowers cannot grow on it."
+        "reef": "A reef is rocks under the sea. A boat has no reef on top.",
+        "rock": "A rock is a big stone. Flowers grow on the roof of the boat."
       }
     }
   ],
@@ -101,7 +101,9 @@
     "text": "Amsterdam has more than 100 kilometres of canals.",
     "source": "Canals of Amsterdam, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Canals_of_Amsterdam",
-    "status": "unverified"
+    "quote": "has more than 100 kilometers (62 mi) of grachten (canals)",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

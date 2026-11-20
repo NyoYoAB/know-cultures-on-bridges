@@ -45,12 +45,12 @@
       "col": 2,
       "options": [
         "was",
-        "saw",
-        "met"
+        "has",
+        "saw"
       ],
       "explain": {
-        "saw": "\"Saw\" is the past of \"see\". Weather cannot see.",
-        "met": "\"Met\" is the past of \"meet\". Weather cannot meet."
+        "has": "\"Has\" is not used with an adjective like \"warm\". We say \"was very warm\".",
+        "saw": "\"Saw\" is the past of \"see\". Weather cannot see."
       }
     },
     {
@@ -61,12 +61,12 @@
       "col": 2,
       "options": [
         "were",
-        "tree",
-        "ball"
+        "well",
+        "here"
       ],
       "explain": {
-        "tree": "A tree is a plant. Here we need the verb \"were\".",
-        "ball": "A ball is a toy. Here we need the verb \"were\"."
+        "well": "\"Well\" means in a good way. The sentence needs the verb \"were\".",
+        "here": "\"Here\" is a place word. The sentence needs the verb \"were\"."
       }
     },
     {
@@ -77,12 +77,12 @@
       "col": 8,
       "options": [
         "cold",
-        "kind",
-        "late"
+        "coat",
+        "corn"
       ],
       "explain": {
-        "kind": "Kind is for people. Cold water is why nobody was in it.",
-        "late": "Water cannot be late. Cold water is why nobody was in it."
+        "coat": "A coat is clothes. Water cannot be a coat.",
+        "corn": "Corn is a plant we eat. Water cannot be corn."
       }
     },
     {
@@ -93,12 +93,12 @@
       "col": 4,
       "options": [
         "tired",
-        "onion",
-        "pizza"
+        "tried",
+        "tiger"
       ],
       "explain": {
-        "onion": "An onion is a vegetable. You cannot be an onion after a walk.",
-        "pizza": "A pizza is food. You cannot be a pizza after a walk."
+        "tried": "\"Tried\" is the past of \"try\". After \"Were you\" we need a feeling.",
+        "tiger": "A tiger is an animal. You cannot be a tiger after a walk."
       }
     },
     {
@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "The Pont du Gard in France is a Roman bridge that carried water.",
+    "text": "The Pont du Gard is an old Roman bridge that carried water.",
     "source": "Pont du Gard, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
-    "status": "unverified"
+    "quote": "The Pont du Gard is an ancient Roman aqueduct bridge built in the first century AD to carry water",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

@@ -22,7 +22,7 @@
     },
     {
       "id": "s3",
-      "text": "There is a small {b3} under the bridge.",
+      "text": "A small {b3} is sailing under the bridge.",
       "bridge": "canal-step"
     },
     {
@@ -40,12 +40,12 @@
       "col": 0,
       "options": [
         "walking",
-        "kitchen",
-        "picture"
+        "working",
+        "wishing"
       ],
       "explain": {
-        "kitchen": "A kitchen is a room for cooking. Here we need what Lena is doing.",
-        "picture": "A picture is a drawing or a photo. Here we need what Lena is doing."
+        "working": "You work at a place. \"To the bakery\" needs a word for going.",
+        "wishing": "You wish for something. \"To the bakery\" needs a word for going."
       }
     },
     {
@@ -56,12 +56,12 @@
       "col": 4,
       "options": [
         "morning",
-        "blanket",
-        "teacher"
+        "meaning",
+        "warning"
       ],
       "explain": {
-        "blanket": "A blanket keeps you warm in bed. It is not a time.",
-        "teacher": "A teacher works in a school. It is not a time."
+        "meaning": "A meaning is what a word says. It is not a time of day.",
+        "warning": "A warning tells you about danger. It is not a time of day."
       }
     },
     {
@@ -72,12 +72,12 @@
       "col": 3,
       "options": [
         "boat",
-        "idea",
-        "fear"
+        "bear",
+        "bell"
       ],
       "explain": {
-        "idea": "An idea is in your head. It cannot be under a bridge.",
-        "fear": "Fear is a feeling. It cannot be under a bridge."
+        "bear": "A bear is an animal. It cannot sail.",
+        "bell": "A bell rings. It cannot sail."
       }
     },
     {
@@ -98,10 +98,12 @@
     }
   ],
   "fact": {
-    "text": "The city of Venice in Italy has more than 400 bridges.",
+    "text": "In Venice, Italy, more than 400 bridges link parts of the city.",
     "source": "Venice, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Venice",
-    "status": "unverified"
+    "quote": "portions of the city are linked by 472 bridges",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

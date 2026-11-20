@@ -61,12 +61,12 @@
       "col": 6,
       "options": [
         "left",
-        "blue",
-        "warm"
+        "lift",
+        "blue"
       ],
       "explain": {
-        "blue": "Blue is a colour. You turn left or right.",
-        "warm": "Warm is about heat. You turn left or right."
+        "lift": "A lift carries people up and down. You turn left or right.",
+        "blue": "Blue is a colour. You turn left or right."
       }
     },
     {
@@ -77,12 +77,12 @@
       "col": 1,
       "options": [
         "between",
-        "because",
-        "morning"
+        "beneath",
+        "because"
       ],
       "explain": {
-        "because": "\"Because\" gives a reason. \"Between\" tells us where.",
-        "morning": "Morning is a time of day. \"Between\" tells us where."
+        "beneath": "\"Beneath\" means under one thing. With two places, we say \"between\".",
+        "because": "\"Because\" gives a reason. \"Between\" tells us where."
       }
     },
     {
@@ -93,12 +93,12 @@
       "col": 1,
       "options": [
         "lost",
-        "tall",
-        "rich"
+        "loud",
+        "lazy"
       ],
       "explain": {
-        "tall": "Being tall does not stop you finding a hotel.",
-        "rich": "Being rich does not stop you finding a hotel."
+        "loud": "Loud is about noise. It does not explain why you cannot find the hotel.",
+        "lazy": "Lazy means you do not want to work. It does not explain why you cannot find the hotel."
       }
     },
     {
@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "People started to build Charles Bridge in Prague in 1357.",
+    "text": "Work on Charles Bridge started in 1357.",
     "source": "Charles Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
-    "status": "unverified"
+    "quote": "Its construction started in 1357 under the auspices of King Charles IV",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

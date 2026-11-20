@@ -56,12 +56,12 @@
       "col": 4,
       "options": [
         "stop",
-        "sing",
-        "cook"
+        "shop",
+        "spot"
       ],
       "explain": {
-        "sing": "Cars cannot sing. They stop and wait.",
-        "cook": "Cars cannot cook. They stop and wait."
+        "shop": "Cars cannot shop. People shop in a store.",
+        "spot": "To spot means to see. Cars stop and wait."
       }
     },
     {
@@ -72,12 +72,12 @@
       "col": 0,
       "options": [
         "tall",
-        "soft",
-        "kind"
+        "tame",
+        "tidy"
       ],
       "explain": {
-        "soft": "Soft does not explain why the bridge opens. A tall ship needs space.",
-        "kind": "Kind is for people. A tall ship needs space."
+        "tame": "Tame is for animals that are not wild. A tall ship needs the bridge to open.",
+        "tidy": "Tidy means in order. A tall ship needs the bridge to open."
       }
     },
     {
@@ -89,19 +89,21 @@
       "options": [
         "light",
         "night",
-        "plant"
+        "sight"
       ],
       "explain": {
         "night": "Night is a time of day. It does not tell cars to stop.",
-        "plant": "A plant grows in the ground. It does not tell cars to stop."
+        "sight": "Sight is what your eyes do. It does not tell cars to stop."
       }
     }
   ],
   "fact": {
-    "text": "Tower Bridge in London can open to let tall ships pass.",
+    "text": "Tower Bridge in London can open for ships.",
     "source": "Tower Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Tower_Bridge",
-    "status": "unverified"
+    "quote": "a central pair of bascules that can open to allow shipping",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

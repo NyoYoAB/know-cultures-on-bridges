@@ -40,12 +40,12 @@
       "col": 6,
       "options": [
         "drinks",
-        "paints",
-        "builds"
+        "thinks",
+        "drives"
       ],
       "explain": {
-        "paints": "You paint a picture, not coffee.",
-        "builds": "You build a house, not coffee."
+        "thinks": "You think about things. You cannot think coffee.",
+        "drives": "You drive a car, not coffee."
       }
     },
     {
@@ -56,12 +56,12 @@
       "col": 0,
       "options": [
         "carrying",
-        "sleeping",
-        "swimming"
+        "climbing",
+        "worrying"
       ],
       "explain": {
-        "sleeping": "You cannot sleep cups. The waiter has the cups in his hands.",
-        "swimming": "You swim in water. You cannot swim cups."
+        "climbing": "You climb a tree or stairs, not cups.",
+        "worrying": "You worry about things. You cannot worry cups on a tray."
       }
     },
     {
@@ -72,12 +72,12 @@
       "col": 1,
       "options": [
         "glass",
-        "cloud",
-        "storm"
+        "globe",
+        "glove"
       ],
       "explain": {
-        "cloud": "A cloud is in the sky. You do not drink from it.",
-        "storm": "A storm is bad weather. You do not drink from it."
+        "globe": "A globe is a round map of the world. You do not drink from it.",
+        "glove": "A glove is for your hand. You do not drink from it."
       }
     },
     {
@@ -88,12 +88,12 @@
       "col": 3,
       "options": [
         "near",
-        "blue",
-        "soft"
+        "neat",
+        "next"
       ],
       "explain": {
-        "blue": "Blue is a colour. \"Near\" tells us where.",
-        "soft": "Soft is how a thing feels. \"Near\" tells us where."
+        "neat": "\"Neat\" means tidy. \"Near\" tells us where.",
+        "next": "We say \"next to the bridge\". Without \"to\", we say \"near\"."
       }
     }
   ],
@@ -101,7 +101,9 @@
     "text": "Modern pizza comes from Naples, a city in Italy.",
     "source": "Pizza, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Pizza",
-    "status": "unverified"
+    "quote": "Modern pizza evolved from similar flatbread dishes in Naples, Italy, in the 18th or early 19th century.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

@@ -45,12 +45,12 @@
       "col": 6,
       "options": [
         "seven",
-        "sorry",
-        "spoon"
+        "never",
+        "raven"
       ],
       "explain": {
-        "sorry": "\"Sorry\" is a feeling. Here we need a number.",
-        "spoon": "A spoon is for eating. Here we need a number."
+        "never": "\"Never\" means not at any time. Here we need a number.",
+        "raven": "A raven is a black bird. Here we need a number."
       }
     },
     {
@@ -78,11 +78,11 @@
       "options": [
         "heavy",
         "happy",
-        "funny"
+        "hairy"
       ],
       "explain": {
         "happy": "Stones cannot be happy. Only people and animals feel happy.",
-        "funny": "Stones cannot be funny. People and stories are funny."
+        "hairy": "Stones have no hair. Heavy is about weight."
       }
     },
     {
@@ -93,12 +93,12 @@
       "col": 1,
       "options": [
         "walk",
-        "sing",
-        "cook"
+        "wait",
+        "wake"
       ],
       "explain": {
-        "sing": "You cannot sing across a bridge. You walk across it.",
-        "cook": "You cannot cook across a bridge. You walk across it."
+        "wait": "You wait for something. You walk across a bridge.",
+        "wake": "You wake up in the morning. You walk across a bridge."
       }
     },
     {
@@ -119,10 +119,12 @@
     }
   ],
   "fact": {
-    "text": "The Romans built aqueducts to bring water into their cities.",
+    "text": "Roman aqueducts brought water into cities and towns.",
     "source": "Roman aqueduct, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
-    "status": "unverified"
+    "quote": "to bring water from outside sources into cities and towns",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",

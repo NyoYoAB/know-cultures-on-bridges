@@ -45,12 +45,12 @@
       "col": 0,
       "options": [
         "riding",
-        "baking",
-        "eating"
+        "rowing",
+        "riders"
       ],
       "explain": {
-        "baking": "You bake bread or a cake, not a train.",
-        "eating": "You cannot eat a train. You ride it."
+        "rowing": "You row a boat with oars. You ride a train.",
+        "riders": "\"Riders\" are people. After \"We are\" we need \"riding\"."
       }
     },
     {
@@ -61,12 +61,12 @@
       "col": 0,
       "options": [
         "leaves",
-        "smiles",
-        "dreams"
+        "lowers",
+        "smiles"
       ],
       "explain": {
-        "smiles": "A train cannot smile. People smile.",
-        "dreams": "A train cannot dream. People dream when they sleep."
+        "lowers": "To lower is to move something down. A train leaves a station.",
+        "smiles": "A train cannot smile. People smile."
       }
     },
     {
@@ -77,12 +77,12 @@
       "col": 3,
       "options": [
         "snow",
-        "soup",
-        "milk"
+        "stew",
+        "soup"
       ],
       "explain": {
-        "soup": "Soup is food in a bowl. It is not on mountains.",
-        "milk": "Milk is a drink. It is not on mountains."
+        "stew": "Stew is hot food in a pot. It is not on mountains.",
+        "soup": "Soup is food in a bowl. It is not on mountains."
       }
     },
     {
@@ -93,12 +93,12 @@
       "col": 1,
       "options": [
         "ticket",
-        "garden",
-        "summer"
+        "pocket",
+        "garden"
       ],
       "explain": {
-        "garden": "A garden is outside a house. It cannot be in a bag.",
-        "summer": "Summer is a time of year. It cannot be in a bag."
+        "pocket": "A pocket is part of your clothes. It is not for a train.",
+        "garden": "A garden is outside a house. It cannot be in a bag."
       }
     },
     {
@@ -109,11 +109,11 @@
       "col": 5,
       "options": [
         "long",
-        "blue",
+        "lost",
         "kind"
       ],
       "explain": {
-        "blue": "A trip has no colour. \"Long\" tells us about time.",
+        "lost": "A trip cannot be lost. \"Long\" tells us about time.",
         "kind": "Kind is for people. \"Long\" tells us about time."
       }
     }
@@ -122,7 +122,9 @@
     "text": "Switzerland has four national languages: German, French, Italian and Romansh.",
     "source": "Languages of Switzerland, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Languages_of_Switzerland",
-    "status": "unverified"
+    "quote": "The four national languages of Switzerland are German, French, Italian, and Romansh.",
+    "status": "verified",
+    "checked": "2026-11-20"
   },
   "review": {
     "status": "draft",
