@@ -52,7 +52,7 @@ export default function WorldMapPage() {
           data-reveal={fresh.includes(world.id) ? 'new' : undefined}
           aria-labelledby={`${world.id}-title`}
         >
-          <h2 id={`${world.id}-title`}>{t('worlds.world', { n: world.number })}</h2>
+          <h2 id={`${world.id}-title`}>{t('worlds.world', { n: world.number })}: {t('world.' + world.id + '.name')}</h2>
           {fresh.includes(world.id) && <p role="status">{t('worlds.newWorld')}</p>}
           {world.comingSoon ? (
             <p>{t('worlds.comingSoon')}</p>

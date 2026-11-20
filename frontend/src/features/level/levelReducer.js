@@ -54,7 +54,7 @@ export function levelReducer(state, action) {
           ...state,
           session: next,
           feedback: { kind: 'wrong', text: result.explanation ?? undefined },
-          event: emit(state, 'wrong', { blankId }),
+          event: emit(state, 'wrong', { blankId, word: action.word }),
         }
       }
       const done = result.complete

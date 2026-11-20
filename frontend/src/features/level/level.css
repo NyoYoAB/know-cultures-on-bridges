@@ -1,0 +1,13 @@
+/* Layout of the level screen. Colours and type come from the design tokens. */
+.kc-level { display: grid; gap: var(--space-4); }
+.kc-level__scene {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  min-block-size: 14rem;
+  overflow: hidden;
+  border-radius: var(--radius-3, 1rem);
+  background: var(--c-panel);
+}
+.kc-level__sentence { padding: var(--space-3); background: var(--c-panel); border-radius: var(--radius-3, 1rem); }
+.kc-level__hud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }

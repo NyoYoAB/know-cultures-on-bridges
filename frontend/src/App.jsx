@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { AudioProvider } from './context/AudioProvider.jsx'
 import { ProgressProvider } from './context/ProgressProvider.jsx'
 import { SettingsProvider } from './context/SettingsProvider.jsx'
 import { t } from './i18n/index.js'
@@ -53,11 +54,13 @@ function Shell() {
 export default function App() {
   return (
     <SettingsProvider>
-      <ProgressProvider>
-        <BrowserRouter>
-          <Shell />
-        </BrowserRouter>
-      </ProgressProvider>
+      <AudioProvider>
+        <ProgressProvider>
+          <BrowserRouter>
+            <Shell />
+          </BrowserRouter>
+        </ProgressProvider>
+      </AudioProvider>
     </SettingsProvider>
   )
 }
