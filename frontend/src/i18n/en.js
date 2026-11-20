@@ -120,5 +120,8 @@ export const en = {
   'delete.working': 'Deleting',
   'delete.done': 'Your account and your server data were deleted.',
   'delete.error': 'We could not delete your account. Nothing was changed. Please try again later.',
+  'pwa.updateReady': 'Update ready.',
+  'pwa.reload': 'Reload',
+  'pwa.later': 'Later',
   'loading': 'Loading',
 }

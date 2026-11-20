@@ -4,10 +4,11 @@ import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
 import { diagnostics } from '../../services/diagnostics/instance.js'
+import { useSettings } from '../../hooks/useSettings.js'
 import { useAudio } from '../../hooks/useAudio.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
-import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, HintButton, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
+import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { blankViews, blanksLeft, bridgeSpec, mapView, sentenceOf, trayView } from './viewModel.js'
 import './level.css'
@@ -16,6 +17,7 @@ import './level.css'
 export default function LevelPlay({ level }) {
   const navigate = useNavigate()
   const audio = useAudio()
+  const { settings, update } = useSettings()
   const { status, state, select, choose, hint, resume, restart } = useLevel(level)
   const { session, selected, feedback, event } = state
 
@@ -49,7 +51,7 @@ export default function LevelPlay({ level }) {
     let cancelled = false
     engine.showBridge(spec).then(() => {
       if (cancelled) return
-      for (const id of Object.keys(session.filled)) engine.lightPlank?.(id)
+      for (const id of Object.keys(session.filled)) engine.lightPlank(id)
       if (selected) engine.walkTo(selected).catch(() => {})
     })
     return () => {
@@ -73,17 +75,19 @@ export default function LevelPlay({ level }) {
   useEffect(() => {
     if (!event || event.id === lastEvent.current) return
     lastEvent.current = event.id
-    if (event.type === 'wrong') {
+    if (event.type === 'restart') {
+      engine?.resetPlanks()
+    } else if (event.type === 'wrong') {
       audio.playEffect('wrong')
       audio.haptic('warning')
       engine?.stumble()
     } else if (event.type === 'correct' || event.type === 'complete') {
       audio.playEffect(event.type === 'complete' ? 'complete' : 'correct')
       audio.haptic('success')
-      engine?.lightPlank?.(event.blankId)
+      engine?.lightPlank(event.blankId)
       if (event.type === 'correct' && selected && sentenceOf(level, selected).id === sentence.id) engine?.walkTo(selected).catch(() => {})
       if (event.type === 'complete') {
-        const done = engine ? engine.celebrate() : Promise.resolve()
+        const done = engine ? engine.runTo(event.blankId).catch(() => {}).then(() => engine.celebrate()) : Promise.resolve()
         // The result shows after the celebration, or after a short time at most.
         Promise.race([done, new Promise((r) => setTimeout(r, 1600))]).then(() => setResultEventId(event.id))
       }
@@ -135,9 +139,7 @@ export default function LevelPlay({ level }) {
   const sceneReady = engine && anchors.length > 0
 
   return (
-    <section className="kc-level" data-testid="level-page" aria-labelledby="level-title">
-      <h1 id="level-title">{level.title}</h1>
-
+    <section className="kc-level" data-testid="level-page">
       <div className="kc-level__stage">
         <div ref={sceneRef} className="kc-level__scene" role="group" aria-label={t('level.sceneLabel')}>
           {sceneReady && (
@@ -152,11 +154,17 @@ export default function LevelPlay({ level }) {
         {!sceneReady && <div className="kc-level__sentence">{sentenceNode}</div>}
       </div>
 
-      <div className="kc-level__hud">
+      <PuzzleHud
+        title={level.title}
+        hintsLeft={hints}
+        onHint={hint}
+        onBack={() => navigate('/worlds')}
+        audioOn={settings.music}
+        onToggleAudio={() => update({ music: !settings.music })}
+      >
         <CrossingMap {...map} activeBlankId={selected} glow={session.complete ? map.cells.map((c) => `${c.row},${c.col}`) : []} />
-        <p>{t('level.hudBlanks', { n: left })}</p>
-        <HintButton left={hints} onHint={hint} disabled={status !== 'playing' || session.complete || !selected} />
-      </div>
+      </PuzzleHud>
+      <p>{t('level.hudBlanks', { n: left })}</p>
 
       <Feedback {...feedbackProps} />
 
@@ -165,7 +173,9 @@ export default function LevelPlay({ level }) {
           <ChoiceTray
             key={selected}
             options={tray.options}
+            tried={tray.tried}
             removed={tray.removed}
+            conflicts={tray.conflicts}
             value={tray.value}
             result={tray.result}
             label={t('level.tray')}
