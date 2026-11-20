@@ -12,7 +12,7 @@ const FRONTEND = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'
 // Fixed ports, with --strictPort for Vite: if a port is in use, the run fails at once
 // and does not test another server by chance. No real backend listens on the API port:
 // the route handler below answers all requests to it.
-const API = 8765, WEB = 5199;
+const API = Number(process.env.E2E_API_PORT || 8765), WEB = Number(process.env.E2E_WEB_PORT || 5199);  // override when another run holds the port
 const API_ORIGIN = `http://localhost:${API}`;
 // Must be the same as AUTH_STORAGE_KEY in src/utils/api.js.
 const AUTH_KEY = 'kcb-auth';
