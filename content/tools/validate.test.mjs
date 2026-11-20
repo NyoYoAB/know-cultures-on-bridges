@@ -20,7 +20,7 @@ const cases = {
   schema: 'schema', id: 'id', answer: 'answer', 'distractor-length': 'distractor-length', explain: 'explain',
   grid: 'grid', 'crossing-letter': 'crossing-letter', 'grid-touch': 'grid', crossing: 'crossing',
   'distractor-crossing': 'distractor-crossing', cefr: 'cefr',
-  'tutorial-no-crossing': 'crossing', 'answer-leak': 'answer-leak',
+  'tutorial-no-crossing': 'crossing', 'answer-leak': 'answer-leak', bridge: 'bridge',
 }
 for (const [file, code] of Object.entries(cases)) {
   test(`invalid/${file}.json fails with [${code}]`, () => {

@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
-import { blankCells, buildGrid, cellKey, crossingsOf, isConnected, readingOrder } from '../../frontend/src/game/core/index.js'
+import { blankCells, buildGrid, cellKey, crossingsOf, engineBridgeType, isConnected, readingOrder } from '../../frontend/src/game/core/index.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(here, '..', '..')
@@ -121,6 +121,9 @@ export function validateLevel(level, opts = {}) {
       }
     }
   }
+
+  // Bridge ids: the scene must know how to draw each one (game/core/bridges.js)
+  for (const x of level.sentences) if (engineBridgeType(x.bridge) === null) err('bridge', `${x.id}: bridge "${x.bridge}" is not in the bridge map (frontend/src/game/core/bridges.js)`)
 
   // Answer leak: no answer may appear as a plain word in any sentence of the level
   const plain = level.sentences.map((x) => ({ id: x.id, words: new Set(x.text.replace(/\{[^}]*\}/g, ' ').toLowerCase().match(/[a-z']+/g) ?? []) }))
