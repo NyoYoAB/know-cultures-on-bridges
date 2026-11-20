@@ -1,0 +1,153 @@
+{
+  "id": "w3-l06",
+  "world": "w3",
+  "order": 6,
+  "cefr": "B1",
+  "title": "Many Ways to Say Hello",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Juma can {b1} three languages, and he is learning a fourth.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s2",
+      "text": "When you meet someone, it is polite to {b2} them first.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s3",
+      "text": "Swahili was {b3} to learn than I expected.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s4",
+      "text": "My teacher {b4} the new words very clearly.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s5",
+      "text": "We are going to {b5} my cousins in the city next week.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s6",
+      "text": "There is not much {b6} before the bus leaves.",
+      "bridge": "cable-stayed-city"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "speak",
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "speak",
+        "spark",
+        "spoil"
+      ],
+      "explain": {
+        "spark": "A spark is a small light from a fire. You speak a language.",
+        "spoil": "To spoil is to make something worse. You speak a language."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "greet",
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "options": [
+        "greet",
+        "guest",
+        "sweet"
+      ],
+      "explain": {
+        "guest": "A guest is a person you invite. Here we need the verb \"greet\".",
+        "sweet": "\"Sweet\" is an adjective, like sugar. Here we need the verb \"greet\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "easier",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "easier",
+        "busier",
+        "easily"
+      ],
+      "explain": {
+        "busier": "Busy is for people with a lot to do. A language is not busy.",
+        "easily": "\"Easily\" tells us how. Before \"than\" we need \"easier\"."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "explained",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "explained",
+        "contained",
+        "attracted"
+      ],
+      "explain": {
+        "contained": "To contain is to have something inside. The teacher made the words clear.",
+        "attracted": "To attract is to pull something close. The teacher made the words clear."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "meet",
+      "dir": "across",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "meet",
+        "meal",
+        "mint"
+      ],
+      "explain": {
+        "meal": "A meal is food, like lunch. Here we need the verb \"meet\".",
+        "mint": "To mint is to make coins. You meet your cousins."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "time",
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "time",
+        "lime",
+        "rice"
+      ],
+      "explain": {
+        "lime": "A lime is a green fruit. Before the bus leaves, we have little time.",
+        "rice": "Rice is food. Before the bus leaves, we have little time."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Swahili is spoken by many people in East Africa.",
+    "source": "Swahili language, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Swahili_language",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

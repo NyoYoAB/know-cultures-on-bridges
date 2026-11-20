@@ -1,0 +1,132 @@
+{
+  "id": "w3-l03",
+  "world": "w3",
+  "order": 3,
+  "cefr": "A2",
+  "title": "The Bridge in the Spray",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The old steel bridge {b1} the river below the falls.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s2",
+      "text": "Amara {b2} a photo of the rainbow in the spray.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s3",
+      "text": "It was the most {b3} view of our whole trip.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s4",
+      "text": "Trains and cars still {b4} the bridge every day.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s5",
+      "text": "Be careful, the {b5} near the edge is wet and slippery.",
+      "bridge": "steel-arch-falls"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "crosses",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "crosses",
+        "crashes",
+        "presses"
+      ],
+      "explain": {
+        "crashes": "To crash is to hit something hard. The bridge goes over the river.",
+        "presses": "To press is to push something down. The bridge goes over the river."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "took",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "took",
+        "tied",
+        "tell"
+      ],
+      "explain": {
+        "tied": "To tie is to close something with string. You take a photo.",
+        "tell": "\"Tell\" is for words and stories. You take a photo."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "beautiful",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "beautiful",
+        "difficult",
+        "expensive"
+      ],
+      "explain": {
+        "difficult": "A view is not difficult. Difficult is for problems or tests.",
+        "expensive": "A view does not cost money. Expensive is for things you buy."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "use",
+      "dir": "down",
+      "row": 5,
+      "col": 7,
+      "options": [
+        "use",
+        "see",
+        "eat"
+      ],
+      "explain": {
+        "see": "Trains and cars cannot see. They use the bridge to cross.",
+        "eat": "Trains and cars cannot eat. They use the bridge to cross."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "path",
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "options": [
+        "path",
+        "pain",
+        "past"
+      ],
+      "explain": {
+        "pain": "Pain is a bad feeling in your body. You walk on a path.",
+        "past": "The past is time before now. You walk on a path."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Victoria Falls Bridge crosses the Zambezi River just below the falls.",
+    "source": "Victoria Falls Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Victoria_Falls_Bridge",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

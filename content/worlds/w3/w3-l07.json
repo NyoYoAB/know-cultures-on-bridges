@@ -1,0 +1,153 @@
+{
+  "id": "w3-l07",
+  "world": "w3",
+  "order": 7,
+  "cefr": "B1",
+  "title": "The Deep River",
+  "hints": 2,
+  "grid": {
+    "cols": 11,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The river is so {b1} that sunlight cannot reach the bottom.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s2",
+      "text": "Scientists {b2} many new kinds of fish in its water.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s3",
+      "text": "The ferry was {b3} than we hoped because of the strong current.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s4",
+      "text": "Musa {b4} a big fish, but he let it go.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s5",
+      "text": "We crossed to the other {b5} on a busy wooden ferry.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s6",
+      "text": "There were too many {b6} on the ferry, so we waited.",
+      "bridge": "ferry-dock"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "deep",
+      "dir": "down",
+      "row": 3,
+      "col": 9,
+      "options": [
+        "deep",
+        "damp",
+        "dull"
+      ],
+      "explain": {
+        "damp": "Damp means a little wet. It does not stop sunlight.",
+        "dull": "Dull means boring. It does not stop sunlight."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "discovered",
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "discovered",
+        "discounted",
+        "complained"
+      ],
+      "explain": {
+        "discounted": "To discount is to make a price lower. Scientists found new fish.",
+        "complained": "To complain is to say you are unhappy. Scientists found new fish."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "slower",
+      "dir": "across",
+      "row": 4,
+      "col": 5,
+      "options": [
+        "slower",
+        "slowly",
+        "shower"
+      ],
+      "explain": {
+        "slowly": "\"Slowly\" tells us how. Before \"than\" we need \"slower\".",
+        "shower": "A shower is for washing. Here we need \"slower\"."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "caught",
+      "dir": "down",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "caught",
+        "taught",
+        "fourth"
+      ],
+      "explain": {
+        "taught": "You teach people, not fish. Musa caught a fish.",
+        "fourth": "\"Fourth\" is a number word. Here we need the verb \"caught\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "side",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "side",
+        "sale",
+        "seed"
+      ],
+      "explain": {
+        "sale": "A sale is when things cost less. We crossed to the other side.",
+        "seed": "A seed grows into a plant. We crossed to the other side."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "people",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "people",
+        "purple",
+        "puzzle"
+      ],
+      "explain": {
+        "purple": "Purple is a colour. Too many people were on the ferry.",
+        "puzzle": "A puzzle is a game. Too many people were on the ferry."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Congo River is the deepest river in the world.",
+    "source": "Congo River, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Congo_River",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

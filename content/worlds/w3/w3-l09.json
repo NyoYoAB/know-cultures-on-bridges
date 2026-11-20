@@ -1,0 +1,153 @@
+{
+  "id": "w3-l09",
+  "world": "w3",
+  "order": 9,
+  "cefr": "B1",
+  "title": "Giants of the Savanna",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The elephant is the {b1} animal that lives on land.",
+      "bridge": "rope-gorge"
+    },
+    {
+      "id": "s2",
+      "text": "A family of elephants {b2} slowly to the river to drink.",
+      "bridge": "rope-gorge"
+    },
+    {
+      "id": "s3",
+      "text": "Our guide asked us to stay {b3} near the animals.",
+      "bridge": "rope-gorge"
+    },
+    {
+      "id": "s4",
+      "text": "Elephants need a lot of {b4} every day.",
+      "bridge": "rope-gorge"
+    },
+    {
+      "id": "s5",
+      "text": "The young elephant stayed {b5} to its mother all day.",
+      "bridge": "rope-gorge"
+    },
+    {
+      "id": "s6",
+      "text": "Ranger Sipho has {b6} in this park for twenty years.",
+      "bridge": "rope-gorge"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "heaviest",
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "options": [
+        "heaviest",
+        "happiest",
+        "earliest"
+      ],
+      "explain": {
+        "happiest": "We cannot measure how happy an animal is. Elephants are the heaviest.",
+        "earliest": "\"Earliest\" is about time. Here we need a word about weight."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "walked",
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "options": [
+        "walked",
+        "walnut",
+        "warmly"
+      ],
+      "explain": {
+        "walnut": "A walnut is a kind of nut. Here we need a verb.",
+        "warmly": "\"Warmly\" tells us how. Here we need the verb \"walked\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "quiet",
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "options": [
+        "quiet",
+        "quite",
+        "quick"
+      ],
+      "explain": {
+        "quite": "\"Quite\" means \"very\" or \"a little\". After \"stay\" we need \"quiet\".",
+        "quick": "Quick moves can scare animals. The guide wanted no noise."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "water",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "water",
+        "waste",
+        "watch"
+      ],
+      "explain": {
+        "waste": "Waste is rubbish that people throw away. Elephants need water.",
+        "watch": "A watch tells the time. Elephants need water."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "close",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "close",
+        "cloth",
+        "clown"
+      ],
+      "explain": {
+        "cloth": "Cloth is material for clothes. We say \"close to\" for near.",
+        "clown": "A clown makes people laugh. We say \"close to\" for near."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "worked",
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "options": [
+        "worked",
+        "warned",
+        "wicked"
+      ],
+      "explain": {
+        "warned": "To warn is to tell someone about danger. It needs a person after it.",
+        "wicked": "\"Wicked\" means very bad. Here we need the verb \"worked\"."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The African bush elephant is the largest land animal.",
+    "source": "African bush elephant, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}
