@@ -51,9 +51,11 @@ app.add_middleware(
 # so that it is the outermost and also covers CORS and error responses.
 
 # Routers: one per feature.
-from .routers import auth_google, progress  # noqa: E402
+from .routers import auth_email, auth_google, me, progress  # noqa: E402
 
 app.include_router(auth_google.router)
+app.include_router(auth_email.router)
+app.include_router(me.router)
 app.include_router(progress.router)
 
 
