@@ -1074,7 +1074,9 @@
         "Given any response, then security headers are set and OpenAPI docs are off in production.",
         "Given a body over 64 KB, then the API returns 413.",
         "Given a request from an origin not in the allow list (web origin, `capacitor://localhost`, `https://localhost`), then CORS blocks it.",
-        "Given every request model, then all strings and lists have maximum lengths."
+        "Given every request model, then all strings and lists have maximum lengths.",
+        "Given the sign-in routes (/api/auth/google, /api/auth/google/callback, and later Apple), when one IP calls them more than 30 times in 15 minutes, then the API returns 429 with Retry-After (uses services/rate_limit.py from S-31).",
+        "Given any log line (app, uvicorn, host), then it holds no OAuth code, state, nonce, token, or email address."
       ],
       "requirements": [
         "NFR-02"

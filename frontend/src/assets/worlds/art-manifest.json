@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "tileWidth": 1700,
+  "scales": [
+    "1x",
+    "2x"
+  ],
+  "worlds": {
+    "w1": {
+      "layers": {
+        "far": {
+          "y": 250,
+          "height": 330,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "far@1x.webp",
+              "bytes": 11330
+            },
+            "2x": {
+              "file": "far@2x.webp",
+              "bytes": 26530
+            }
+          }
+        },
+        "mid": {
+          "y": 330,
+          "height": 300,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "mid@1x.webp",
+              "bytes": 27584
+            },
+            "2x": {
+              "file": "mid@2x.webp",
+              "bytes": 54634
+            }
+          }
+        },
+        "foreground": {
+          "y": 560,
+          "height": 340,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "foreground@1x.webp",
+              "bytes": 29206
+            },
+            "2x": {
+              "file": "foreground@2x.webp",
+              "bytes": 61816
+            }
+          }
+        }
+      },
+      "bytes": {
+        "1x": 68120,
+        "2x": 142980
+      }
+    },
+    "w2": {
+      "layers": {
+        "far": {
+          "y": 250,
+          "height": 330,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "far@1x.webp",
+              "bytes": 17518
+            },
+            "2x": {
+              "file": "far@2x.webp",
+              "bytes": 43014
+            }
+          }
+        },
+        "mid": {
+          "y": 330,
+          "height": 300,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "mid@1x.webp",
+              "bytes": 29230
+            },
+            "2x": {
+              "file": "mid@2x.webp",
+              "bytes": 53842
+            }
+          }
+        },
+        "foreground": {
+          "y": 560,
+          "height": 340,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "foreground@1x.webp",
+              "bytes": 27656
+            },
+            "2x": {
+              "file": "foreground@2x.webp",
+              "bytes": 61258
+            }
+          }
+        }
+      },
+      "bytes": {
+        "1x": 74404,
+        "2x": 158114
+      }
+    },
+    "w3": {
+      "layers": {
+        "far": {
+          "y": 250,
+          "height": 330,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "far@1x.webp",
+              "bytes": 16788
+            },
+            "2x": {
+              "file": "far@2x.webp",
+              "bytes": 43692
+            }
+          }
+        },
+        "mid": {
+          "y": 330,
+          "height": 300,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "mid@1x.webp",
+              "bytes": 21620
+            },
+            "2x": {
+              "file": "mid@2x.webp",
+              "bytes": 44702
+            }
+          }
+        },
+        "foreground": {
+          "y": 560,
+          "height": 340,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "foreground@1x.webp",
+              "bytes": 42686
+            },
+            "2x": {
+              "file": "foreground@2x.webp",
+              "bytes": 90626
+            }
+          }
+        }
+      },
+      "bytes": {
+        "1x": 81094,
+        "2x": 179020
+      }
+    },
+    "w4": {
+      "layers": {
+        "far": {
+          "y": 250,
+          "height": 330,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "far@1x.webp",
+              "bytes": 25558
+            },
+            "2x": {
+              "file": "far@2x.webp",
+              "bytes": 63974
+            }
+          }
+        },
+        "mid": {
+          "y": 330,
+          "height": 300,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "mid@1x.webp",
+              "bytes": 54156
+            },
+            "2x": {
+              "file": "mid@2x.webp",
+              "bytes": 103954
+            }
+          }
+        },
+        "foreground": {
+          "y": 560,
+          "height": 340,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "foreground@1x.webp",
+              "bytes": 17370
+            },
+            "2x": {
+              "file": "foreground@2x.webp",
+              "bytes": 35942
+            }
+          }
+        }
+      },
+      "bytes": {
+        "1x": 97084,
+        "2x": 203870
+      }
+    },
+    "w5": {
+      "layers": {
+        "far": {
+          "y": 250,
+          "height": 330,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "far@1x.webp",
+              "bytes": 12150
+            },
+            "2x": {
+              "file": "far@2x.webp",
+              "bytes": 30888
+            }
+          }
+        },
+        "mid": {
+          "y": 330,
+          "height": 300,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "mid@1x.webp",
+              "bytes": 31646
+            },
+            "2x": {
+              "file": "mid@2x.webp",
+              "bytes": 59814
+            }
+          }
+        },
+        "foreground": {
+          "y": 560,
+          "height": 340,
+          "width": 1700,
+          "files": {
+            "1x": {
+              "file": "foreground@1x.webp",
+              "bytes": 35646
+            },
+            "2x": {
+              "file": "foreground@2x.webp",
+              "bytes": 76350
+            }
+          }
+        }
+      },
+      "bytes": {
+        "1x": 79442,
+        "2x": 167052
+      }
+    }
+  }
+}
