@@ -1,0 +1,155 @@
+{
+  "id": "w3-l10",
+  "world": "w3",
+  "order": 10,
+  "cefr": "B1",
+  "title": "The New Bridge",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 9
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The new bridge is much {b1} than the old ferry.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s2",
+      "text": "Engineers {b2} building it after several years of work.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s3",
+      "text": "Now trucks can {b3} the river in a few minutes.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s4",
+      "text": "Before the bridge, people {b4} for hours at the ferry.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s5",
+      "text": "Long steel {b5} hold the road up from two tall towers.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s6",
+      "text": "It is going to make travel between the two countries {b6}.",
+      "bridge": "cable-stayed-city"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "wider",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "wider",
+        "wiser",
+        "water"
+      ],
+      "explain": {
+        "wiser": "Wise is for people who know a lot. A bridge cannot be wise.",
+        "water": "Water is not a size. Here we need \"wider\"."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "finished",
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "options": [
+        "finished",
+        "flourish",
+        "followed"
+      ],
+      "explain": {
+        "flourish": "To flourish is to grow well. Here we need \"finished\", the past of \"finish\".",
+        "followed": "To follow is to go after someone. Engineers finished the bridge."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "cross",
+      "dir": "down",
+      "row": 4,
+      "col": 4,
+      "options": [
+        "cross",
+        "close",
+        "chess"
+      ],
+      "explain": {
+        "close": "You close a door. Trucks cross a river.",
+        "chess": "Chess is a game. Here we need the verb \"cross\"."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "waited",
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "waited",
+        "waiter",
+        "writer"
+      ],
+      "explain": {
+        "waiter": "A waiter brings food. Here we need the verb \"waited\".",
+        "writer": "A writer writes books. Here we need the verb \"waited\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "cables",
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "options": [
+        "cables",
+        "cabins",
+        "camels"
+      ],
+      "explain": {
+        "cabins": "A cabin is a small house. Cables hold the road up.",
+        "camels": "Camels are animals. Steel cables hold the road up."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "faster",
+      "dir": "across",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "faster",
+        "filter",
+        "firmer"
+      ],
+      "explain": {
+        "filter": "A filter cleans water or air. Here we need \"faster\".",
+        "firmer": "Firmer means harder. A bridge makes travel faster."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Kazungula Bridge crosses the Zambezi River between Zambia and Botswana.",
+    "source": "Kazungula Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kazungula_Bridge",
+    "quote": "over the Zambezi River between the countries of Zambia and Botswana",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}
