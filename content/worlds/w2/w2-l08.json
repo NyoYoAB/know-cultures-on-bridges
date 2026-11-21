@@ -127,8 +127,8 @@
     "checked": "2026-11-20"
   },
   "review": {
-    "status": "draft",
-    "editor": null,
-    "date": null
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
   }
 }
