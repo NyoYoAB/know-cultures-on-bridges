@@ -28,6 +28,7 @@ import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
 import { DECK, toScreen } from './bridgeSlots.js'
+import { artNameFor, artScale, loadWorldArt, unloadWorldArt } from './art.js'
 import { buildLayer } from './layers.js'
 import { createBridge } from '../bridges/bridge.js'
 import { createCharacter } from '../character/character.js'
@@ -226,6 +227,7 @@ export async function createSceneEngine(container, options = {}) {
     w.character?.destroy?.()
     w.bridge?.destroy?.()
     w.root.destroy({ children: true })
+    unloadWorldArt(PIXI, w.art)
   }
 
   const api = {
@@ -236,13 +238,14 @@ export async function createSceneEngine(container, options = {}) {
       const root = new PIXI.Container()
       root.label = `world:${def.id}`
       root.alpha = 0
-      const layers = def.layers.map((l) => ({ def: l, container: buildLayer(PIXI, l, def.palette) }))
+      const art = await loadWorldArt(PIXI, def.id, artScale(dpr, TIERS[state.tierName]))
+      const layers = def.layers.map((l) => ({ def: l, container: buildLayer(PIXI, l, def.palette, art?.[artNameFor(l)] ?? null) }))
       for (const l of layers) root.addChild(l.container)
       stage.addChild(root)
 
       const slot = layers.find((l) => l.def.kind === 'bridge')?.container ?? root
       const ctx = makeCtx(slot, def.palette)
-      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
+      const next = { def, art, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
       const old = current
       current = next
       state.worldId = def.id
