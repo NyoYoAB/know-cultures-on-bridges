@@ -41,7 +41,17 @@ class Settings(BaseSettings):
     # Native apps: where a sign-in ends, e.g. "<app-scheme>://auth". Empty = native sign-in is off.
     app_deep_link_url: str = ""
 
-    # Other settings (Apple, email) are added by their stories.
+    # Email one-time code sign-in (S-31). Off by default; production keeps it off until the user has a
+    # sending domain (launch TODO, F-10). "console" logs the code and is refused in production.
+    email_signin_enabled: bool = False
+    email_provider: str = "console"  # console | resend
+    email_api_key: str = ""
+    email_from: str = ""
+
+    # Proxies in front of the app that append to X-Forwarded-For (Render: 1). 0 = ignore the header.
+    trusted_proxy_hops: int = 0
+
+    # Other settings (Apple) are added by their stories.
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -93,7 +103,14 @@ def validate_settings(settings: Settings) -> None:
         problems.append("GOOGLE_REDIRECT_URI must use https in production")
     if "{{" in settings.app_deep_link_url or "}}" in settings.app_deep_link_url:
         problems.append("APP_DEEP_LINK_URL still holds a {{placeholder}}")
-    # Later stories add their checks here (Apple, email keys).
+    if settings.email_provider not in ("console", "resend"):
+        problems.append("EMAIL_PROVIDER must be console or resend")
+    if in_production() and settings.email_signin_enabled:
+        if settings.email_provider == "console":
+            problems.append("EMAIL_PROVIDER=console logs sign-in codes and is not allowed in production")
+        if not settings.email_api_key or not settings.email_from:
+            problems.append("EMAIL_API_KEY and EMAIL_FROM must be set when EMAIL_SIGNIN_ENABLED=true in production")
+    # Later stories add their checks here (Apple keys).
     if problems:
         raise RuntimeError("Unsafe configuration: " + "; ".join(problems))
 
