@@ -78,7 +78,7 @@ export default function PuzzleDemo() {
 
   if (showResult) {
     return (
-      <main style={{ padding: 'var(--space-5)' }} data-testid="puzzle-demo">
+      <main style={{ padding: 'min(var(--space-5), 4vw)' }} data-testid="puzzle-demo">
         <ResultScreen
           title="World 1, level 3: The morning bridge"
           stars={2}
@@ -93,7 +93,7 @@ export default function PuzzleDemo() {
   }
 
   return (
-    <main style={{ padding: 'var(--space-5)', maxWidth: '60rem', margin: '0 auto', display: 'grid', gap: 'var(--space-5)' }} data-testid="puzzle-demo">
+    <main style={{ padding: 'min(var(--space-5), 4vw)', maxWidth: '60rem', margin: '0 auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--space-5)' }} data-testid="puzzle-demo">
       <h1>Puzzle components</h1>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }} role="group" aria-label="World palette">
         {WORLDS.map((w) => (
@@ -106,11 +106,11 @@ export default function PuzzleDemo() {
         <Button variant="ghost" onClick={() => setShowResult(true)}>Show result screen</Button>
       </div>
 
-      <section aria-label="Sentence" style={{ padding: 'var(--space-5)', background: 'var(--w-sky-top)', borderRadius: 'var(--radius-lg)' }}>
+      <section aria-label="Sentence" style={{ padding: 'min(var(--space-5), 4vw)', background: 'var(--w-sky-top)', borderRadius: 'var(--radius-lg)' }}>
         <SentenceBlanks sentence={SENTENCE} blanks={blanks} activeId={active} onSelect={setActive} />
       </section>
 
-      <section aria-label="Answer" style={{ display: 'grid', gap: 'var(--space-3)', padding: 'var(--space-5)', background: 'var(--w-mid)', borderRadius: 'var(--radius-lg)' }}>
+      <section aria-label="Answer" style={{ display: 'grid', gap: 'var(--space-3)', padding: 'min(var(--space-5), 4vw)', background: 'var(--w-mid)', borderRadius: 'var(--radius-lg)' }}>
         <ChoiceTray options={OPTIONS} value={chosen} result={result} removed={removed} onChoose={choose} />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)', alignItems: 'center' }}>
           <HintButton left={hints} onHint={hint} />
