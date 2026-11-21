@@ -32,7 +32,7 @@
       "answer": "tea",
       "dir": "down",
       "row": 0,
-      "col": 8,
+      "col": 5,
       "options": [
         "tea",
         "tie",
@@ -80,7 +80,8 @@
   ],
   "fact": {
     "text": "Some old bridges have lanterns.",
-    "source": "World bible, w1"
+    "source": "World bible, w1",
+    "status": "unverified"
   },
   "review": {
     "status": "draft",
