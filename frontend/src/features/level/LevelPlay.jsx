@@ -44,6 +44,12 @@ export default function LevelPlay({ level }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [level.world])
 
+  // When the player selects another blank, keep it (and the sentence) inside the view. engine.focus comes with the
+  // camera framing change (F-25); until then the call does nothing.
+  useEffect(() => {
+    if (engine && selected) engine.focus?.([selected])
+  }, [engine, selected])
+
   // Show the bridge of the current sentence; light the planks of blanks that are already filled.
   useEffect(() => {
     if (!engine || status === 'loading' || status === 'choose') return
