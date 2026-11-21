@@ -1,0 +1,153 @@
+{
+  "id": "w4-l04",
+  "world": "w4",
+  "order": 4,
+  "cefr": "B1",
+  "title": "The Steel Railway Bridge",
+  "hints": 1,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The train has just {b1} the bridge, so we can go now.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s2",
+      "text": "Engineers {b2} the steel every spring to look for cracks.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s3",
+      "text": "If the train is late again, I will {b3} my important meeting.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s4",
+      "text": "All passengers must {b4} behind the yellow line on the platform.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s5",
+      "text": "My uncle has {b5} on this railway for more than twenty years.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s6",
+      "text": "Thousands of steel pieces {b6} to form a giant puzzle in the sky.",
+      "bridge": "steel-truss-rail"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "crossed",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "crossed",
+        "climbed",
+        "covered"
+      ],
+      "explain": {
+        "climbed": "Trains do not climb bridges. They go over them.",
+        "covered": "A train does not cover a bridge. It goes over it."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "inspect",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "inspect",
+        "inspire",
+        "instead"
+      ],
+      "explain": {
+        "inspire": "To inspire is to give people ideas. Engineers look closely at the steel.",
+        "instead": "\"Instead\" is not a verb. The engineers do something to the steel."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "miss",
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "options": [
+        "miss",
+        "meet",
+        "mind"
+      ],
+      "explain": {
+        "meet": "If the train is late, you cannot get to your meeting on time.",
+        "mind": "\"Mind my meeting\" does not make sense here."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "stand",
+      "dir": "across",
+      "row": 6,
+      "col": 4,
+      "options": [
+        "stand",
+        "stays",
+        "stick"
+      ],
+      "explain": {
+        "stays": "After \"must\" we use the base form, with no -s.",
+        "stick": "We do not \"stick\" behind a line. People wait there on their feet."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "worked",
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "options": [
+        "worked",
+        "worker",
+        "worthy"
+      ],
+      "explain": {
+        "worker": "\"Worker\" is a noun. After \"has\" we need a verb.",
+        "worthy": "\"Worthy\" is an adjective. After \"has\" we need a verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "connect",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "connect",
+        "contain",
+        "compete"
+      ],
+      "explain": {
+        "contain": "To contain is to have something inside. The pieces join together.",
+        "compete": "To compete is to try to win. Steel pieces do not try to win."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Quebec Bridge in Canada has the longest cantilever bridge span in the world.",
+    "source": "Quebec Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

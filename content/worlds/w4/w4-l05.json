@@ -1,0 +1,153 @@
+{
+  "id": "w4-l05",
+  "world": "w4",
+  "order": 5,
+  "cefr": "B1",
+  "title": "Potatoes of the High Valleys",
+  "hints": 1,
+  "grid": {
+    "cols": 10,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Farmers in the Andes have {b1} potatoes for thousands of years.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s2",
+      "text": "If you visit the market, you will {b2} hundreds of kinds.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s3",
+      "text": "Naira is {b3} to sell her potatoes in town tomorrow.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s4",
+      "text": "You should {b4} the potatoes in a cool, dark place.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s5",
+      "text": "The farmers {b5} the potatoes to dry in the cold night air.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s6",
+      "text": "Have you ever {b6} the purple potatoes from this valley? They are delicious.",
+      "bridge": "grass-rope-andes"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "grown",
+      "dir": "down",
+      "row": 1,
+      "col": 7,
+      "options": [
+        "grown",
+        "grows",
+        "known"
+      ],
+      "explain": {
+        "grows": "After \"have\" we need the past participle, not \"grows\".",
+        "known": "Farmers knew potatoes, but the sentence is about planting and harvesting them."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "find",
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "options": [
+        "find",
+        "feel",
+        "meet"
+      ],
+      "explain": {
+        "feel": "You feel with your hands or heart. You see many kinds at a market.",
+        "meet": "You meet people, not kinds of potatoes."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "planning",
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "planning",
+        "planners",
+        "learning"
+      ],
+      "explain": {
+        "planners": "\"Planners\" is a noun. After \"is\" and before \"to\" we need a verb in -ing.",
+        "learning": "Learning takes a long time. \"Tomorrow\" shows a plan."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "store",
+      "dir": "across",
+      "row": 3,
+      "col": 5,
+      "options": [
+        "store",
+        "stare",
+        "story"
+      ],
+      "explain": {
+        "stare": "To stare is to look for a long time. You keep potatoes in a cool place.",
+        "story": "A story is a noun. After \"should\" we need a verb."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "leave",
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "leave",
+        "serve",
+        "water"
+      ],
+      "explain": {
+        "serve": "You serve food to people. Here the potatoes dry outside.",
+        "water": "Water makes things wet, not dry."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "tried",
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "options": [
+        "tried",
+        "taste",
+        "trade"
+      ],
+      "explain": {
+        "taste": "After \"Have you ever\" we need the past participle, not the base form.",
+        "trade": "To trade is to buy and sell. The question asks if you have eaten them."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Potatoes were first grown in what is now Peru and Bolivia.",
+    "source": "Potato, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Potato",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

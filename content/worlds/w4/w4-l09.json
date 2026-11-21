@@ -1,0 +1,174 @@
+{
+  "id": "w4-l09",
+  "world": "w4",
+  "order": 9,
+  "cefr": "B1",
+  "title": "Opinions on the Bay",
+  "hints": 1,
+  "grid": {
+    "cols": 11,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "I think they should {b1} a second bridge across the bay.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s2",
+      "text": "If the fog does not {b2} soon, the ferry will not leave.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s3",
+      "text": "Since the new bridge opened, traffic jams have {b3} less common.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s4",
+      "text": "Wayra has {b4} to move to the city after she finishes school.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s5",
+      "text": "You should not {b5} on the phone while you are driving.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s6",
+      "text": "The bridge {b6} slightly in strong winds, but it is safe.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s7",
+      "text": "Many people {b7} that the bridge is the symbol of the city.",
+      "bridge": "suspension-fog"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "construct",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "construct",
+        "conductor",
+        "contracts"
+      ],
+      "explain": {
+        "conductor": "\"Conductor\" is a person, a noun. After \"should\" we need a verb.",
+        "contracts": "After \"should\" we use a verb with no -s."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "clear",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "clear",
+        "clean",
+        "close"
+      ],
+      "explain": {
+        "clean": "You clean a room. Fog goes away, it is not cleaned.",
+        "close": "Fog does not close. It goes away or stays."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "become",
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "become",
+        "behave",
+        "before"
+      ],
+      "explain": {
+        "behave": "To behave is how a person acts. Traffic jams do not behave.",
+        "before": "\"Before\" is not a verb. After \"have\" we need a past participle."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "decided",
+      "dir": "across",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "decided",
+        "delayed",
+        "devised"
+      ],
+      "explain": {
+        "delayed": "We delay something, not \"delay to\" do something.",
+        "devised": "To devise is to invent a plan or machine. It is not used with \"to move\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "talk",
+      "dir": "down",
+      "row": 4,
+      "col": 4,
+      "options": [
+        "talk",
+        "walk",
+        "look"
+      ],
+      "explain": {
+        "walk": "You do not walk on a phone. This is about using it.",
+        "look": "We do not say \"look on the phone\". Use a different verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "swings",
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "options": [
+        "swings",
+        "sweeps",
+        "swirls"
+      ],
+      "explain": {
+        "sweeps": "To sweep is to clean with a brush. Bridges do not clean.",
+        "swirls": "Water or smoke swirls in circles. A bridge does not."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "believe",
+      "dir": "across",
+      "row": 2,
+      "col": 4,
+      "options": [
+        "believe",
+        "achieve",
+        "applaud"
+      ],
+      "explain": {
+        "achieve": "To achieve is to reach a goal. It does not fit \"that the bridge is\".",
+        "applaud": "To applaud is to clap. You cannot clap \"that\" something is true."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Lake Titicaca is a large lake in the Andes, on the border of Bolivia and Peru.",
+    "source": "Lake Titicaca, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lake_Titicaca",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}
