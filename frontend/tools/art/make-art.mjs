@@ -11,10 +11,13 @@ import sharp from 'sharp'
 import { TILE_W } from './svgkit.mjs'
 import * as w1 from './world1.mjs'
 import * as w2 from './world2.mjs'
+import * as w3 from './world3.mjs'
+import * as w4 from './world4.mjs'
+import * as w5 from './world5.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const outRoot = join(here, '..', '..', 'src', 'assets', 'worlds')
-const WORLDS = { w1, w2 }
+const WORLDS = { w1, w2, w3, w4, w5 }
 const QUALITY = { '1x': 78, '2x': 72 }
 
 const manifest = { version: 1, tileWidth: TILE_W, scales: ['1x', '2x'], worlds: {} }
