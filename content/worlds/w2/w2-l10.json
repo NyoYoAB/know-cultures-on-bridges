@@ -1,0 +1,134 @@
+{
+  "id": "w2-l10",
+  "world": "w2",
+  "order": 10,
+  "cefr": "A2",
+  "title": "Arches of Stone",
+  "hints": 2,
+  "grid": {
+    "cols": 10,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "This bridge has {b1} round stone arches.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s2",
+      "text": "The Romans {b2} many bridges and roads.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s3",
+      "text": "The stones in the bridge are very {b3}.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s4",
+      "text": "Cars cannot drive here, so people {b4} across.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s5",
+      "text": "The bridge is almost two {b5} years old.",
+      "bridge": "stone-arch-roman"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "seven",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "seven",
+        "never",
+        "raven"
+      ],
+      "explain": {
+        "never": "\"Never\" means not at any time. Here we need a number.",
+        "raven": "A raven is a black bird. Here we need a number."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "built",
+      "dir": "down",
+      "row": 3,
+      "col": 3,
+      "options": [
+        "built",
+        "slept",
+        "drank"
+      ],
+      "explain": {
+        "slept": "\"Slept\" is the past of \"sleep\". You cannot sleep a bridge.",
+        "drank": "\"Drank\" is the past of \"drink\". You cannot drink a bridge."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "heavy",
+      "dir": "across",
+      "row": 1,
+      "col": 5,
+      "options": [
+        "heavy",
+        "happy",
+        "hairy"
+      ],
+      "explain": {
+        "happy": "Stones cannot be happy. Only people and animals feel happy.",
+        "hairy": "Stones have no hair. Heavy is about weight."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "walk",
+      "dir": "across",
+      "row": 6,
+      "col": 1,
+      "options": [
+        "walk",
+        "wait",
+        "wake"
+      ],
+      "explain": {
+        "wait": "You wait for something. You walk across a bridge.",
+        "wake": "You wake up in the morning. You walk across a bridge."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "thousand",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "thousand",
+        "hundreds",
+        "thirteen"
+      ],
+      "explain": {
+        "hundreds": "After \"two\" we do not add -s: we say \"two thousand years\", not \"two hundreds years\".",
+        "thirteen": "\"Two thirteen\" is not a number. We say \"two thousand\"."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Roman aqueducts brought water into cities and towns.",
+    "source": "Roman aqueduct, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Roman_aqueduct",
+    "quote": "to bring water from outside sources into cities and towns",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

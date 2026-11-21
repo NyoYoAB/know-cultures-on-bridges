@@ -1,0 +1,113 @@
+{
+  "id": "w2-l04",
+  "world": "w2",
+  "order": 4,
+  "cefr": "A2",
+  "title": "The Bridge That Opens",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The bridge {b1} when a big ship comes.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s2",
+      "text": "Cars {b2} and wait for the ship.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s3",
+      "text": "The ship is very {b3}, so the bridge goes up.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s4",
+      "text": "A red {b4} means the cars cannot go.",
+      "bridge": "drawbridge"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "opens",
+      "dir": "across",
+      "row": 4,
+      "col": 3,
+      "options": [
+        "opens",
+        "sings",
+        "jumps"
+      ],
+      "explain": {
+        "sings": "A bridge cannot sing. People and birds sing.",
+        "jumps": "A bridge cannot jump. People and animals jump."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "stop",
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "stop",
+        "shop",
+        "spot"
+      ],
+      "explain": {
+        "shop": "Cars cannot shop. People shop in a store.",
+        "spot": "To spot means to see. Cars stop and wait."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "tall",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "tall",
+        "tame",
+        "tidy"
+      ],
+      "explain": {
+        "tame": "Tame is for animals that are not wild. A tall ship needs the bridge to open.",
+        "tidy": "Tidy means in order. A tall ship needs the bridge to open."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "light",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "light",
+        "night",
+        "sight"
+      ],
+      "explain": {
+        "night": "Night is a time of day. It does not tell cars to stop.",
+        "sight": "Sight is what your eyes do. It does not tell cars to stop."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Tower Bridge in London can open for ships.",
+    "source": "Tower Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tower_Bridge",
+    "quote": "a central pair of bascules that can open to allow shipping",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}
