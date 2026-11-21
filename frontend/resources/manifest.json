@@ -1,0 +1,61 @@
+{
+  "source": "public/icons/icon-source.svg",
+  "files": [
+    {
+      "name": "icon-only.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 30921
+    },
+    {
+      "name": "icon-background.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 16845
+    },
+    {
+      "name": "icon-foreground.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": true,
+      "bytes": 20720
+    },
+    {
+      "name": "splash.png",
+      "width": 2732,
+      "height": 2732,
+      "alpha": false,
+      "bytes": 81621
+    },
+    {
+      "name": "splash-dark.png",
+      "width": 2732,
+      "height": 2732,
+      "alpha": false,
+      "bytes": 92024
+    },
+    {
+      "name": "store/app-store-icon-1024.png",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false,
+      "bytes": 44933
+    },
+    {
+      "name": "store/play-icon-512.png",
+      "width": 512,
+      "height": 512,
+      "alpha": false,
+      "bytes": 33377
+    },
+    {
+      "name": "store/play-feature-graphic-1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "alpha": false,
+      "bytes": 20671
+    }
+  ]
+}
