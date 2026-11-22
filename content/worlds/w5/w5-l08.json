@@ -185,7 +185,9 @@
     "text": "The word \"algorithm\" comes from the name of the scholar al-Khwarizmi.",
     "source": "Algorithm, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Algorithm",
-    "status": "unverified"
+    "quote": "alghoarismi or algoritmi is the Latinization of Al-Khwarizmi's name",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

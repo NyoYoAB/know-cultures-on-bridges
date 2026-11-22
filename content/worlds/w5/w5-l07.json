@@ -182,10 +182,12 @@
     }
   ],
   "fact": {
-    "text": "Mawsynram in India is one of the wettest places on Earth.",
+    "text": "Mawsynram in India is said to be the wettest place on Earth, but a town in Colombia may be wetter.",
     "source": "Mawsynram, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Mawsynram",
-    "status": "unverified"
+    "quote": "It is reportedly the wettest place on Earth",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

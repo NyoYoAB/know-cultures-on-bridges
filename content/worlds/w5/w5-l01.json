@@ -164,7 +164,9 @@
     "text": "The Khaju Bridge in Isfahan, Iran, was built around 1650.",
     "source": "Khaju Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Khaju_Bridge",
-    "status": "unverified"
+    "quote": "The Khaju Bridge was built around 1650",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

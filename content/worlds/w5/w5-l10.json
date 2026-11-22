@@ -185,7 +185,9 @@
     "text": "A pontoon bridge uses boats or floats to hold up its road.",
     "source": "Pontoon bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Pontoon_bridge",
-    "status": "unverified"
+    "quote": "is a bridge that uses floats or shallow-draft boats to support a continuous deck",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

@@ -182,10 +182,12 @@
     }
   ],
   "fact": {
-    "text": "The digits 0 to 9 that we use today were first developed in India.",
+    "text": "The number system with the digits 0 to 9 was invented by Indian mathematicians between the 1st and 4th centuries.",
     "source": "Hindu–Arabic numeral system, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Hindu%E2%80%93Arabic_numeral_system",
-    "status": "unverified"
+    "quote": "The system was invented between the 1st and 4th centuries by Indian mathematicians.",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

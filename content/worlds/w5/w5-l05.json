@@ -164,7 +164,9 @@
     "text": "After water, tea is the drink that people drink most in the world.",
     "source": "Tea, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Tea",
-    "status": "unverified"
+    "quote": "After plain drinking water, tea is the most widely consumed beverage in the world.",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

@@ -182,10 +182,12 @@
     }
   ],
   "fact": {
-    "text": "The Howrah Bridge in Kolkata, India, is one of the busiest bridges in the world.",
+    "text": "The Howrah Bridge in Kolkata, India, is the busiest cantilever bridge in the world.",
     "source": "Howrah Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Howrah_Bridge",
-    "status": "unverified"
+    "quote": "easily making it the busiest cantilever bridge in the world",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

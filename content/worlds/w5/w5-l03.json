@@ -161,10 +161,12 @@
     }
   ],
   "fact": {
-    "text": "A monsoon is a seasonal change in the wind that brings a change in rain.",
+    "text": "Traditionally, a monsoon is a seasonal change in the wind that brings a change in rain.",
     "source": "Monsoon, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Monsoon",
-    "status": "unverified"
+    "quote": "traditionally a seasonal reversing wind accompanied by corresponding changes in precipitation",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",

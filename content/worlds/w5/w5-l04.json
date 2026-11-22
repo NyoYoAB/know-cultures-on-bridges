@@ -17,7 +17,7 @@
     },
     {
       "id": "s2",
-      "text": "If you counted all the arches, you would {b2} that there are thirty-three.",
+      "text": "If you counted the arches in one row, you would {b2} that there are thirty-three.",
       "bridge": "many-arch-stone"
     },
     {
@@ -161,10 +161,12 @@
     }
   ],
   "fact": {
-    "text": "The Si-o-se-pol bridge in Isfahan has 33 arches.",
+    "text": "The Si-o-se-pol bridge in Isfahan has two rows of 33 arches, one above the other.",
     "source": "Si-o-se-pol, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Si-o-se-pol",
-    "status": "unverified"
+    "quote": "consisting of two superimposed rows of 33 arches",
+    "status": "verified",
+    "checked": "2026-11-22"
   },
   "review": {
     "status": "draft",
