@@ -1,0 +1,195 @@
+{
+  "id": "w5-l10",
+  "world": "w5",
+  "order": 10,
+  "cefr": "B2",
+  "title": "The Bridge of Lanterns",
+  "hints": 1,
+  "grid": {
+    "cols": 10,
+    "rows": 10
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Tonight, hundreds of small boats are {b1} together to make a floating bridge.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s2",
+      "text": "If the river were calmer tonight, the boats would not {b2} so much.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s3",
+      "text": "Each lantern on the bridge is {b3} by hand from paper and thin bamboo.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s4",
+      "text": "Omar, who has {b4} every bridge on this journey, finally feels at home.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s5",
+      "text": "The warm light from the lanterns is {b5} in the dark water below.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s6",
+      "text": "As soon as the sun sets, the lanterns are {b6} one by one.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s7",
+      "text": "This long journey has {b7} me that every bridge has its own story.",
+      "bridge": "lantern-boat"
+    },
+    {
+      "id": "s8",
+      "text": "Whatever happens next, I will always {b8} the people I met on the way.",
+      "bridge": "lantern-boat"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "fastened",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "fastened",
+        "hastened",
+        "softened"
+      ],
+      "explain": {
+        "hastened": "To hasten is to hurry. Boats are joined with ropes.",
+        "softened": "To soften is to make softer. Boats are joined with ropes."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "wobble",
+      "dir": "down",
+      "row": 4,
+      "col": 5,
+      "options": [
+        "wobble",
+        "wobbly",
+        "wiggly"
+      ],
+      "explain": {
+        "wobbly": "\"Wobbly\" is an adjective. After \"would not\" we need a verb.",
+        "wiggly": "\"Wiggly\" is an adjective. After \"would not\" we need a verb."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "crafted",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "crafted",
+        "cracked",
+        "crashed"
+      ],
+      "explain": {
+        "cracked": "Cracked means broken. A new lantern is made with care.",
+        "crashed": "To crash is to hit something hard. Lanterns are made with care."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "crossed",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "crossed",
+        "created",
+        "covered"
+      ],
+      "explain": {
+        "created": "Omar did not make the bridges. He walked over them.",
+        "covered": "We do not say \"covered every bridge\" here. Omar walked over them."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "reflected",
+      "dir": "across",
+      "row": 9,
+      "col": 1,
+      "options": [
+        "reflected",
+        "reflector",
+        "deflected"
+      ],
+      "explain": {
+        "reflector": "\"Reflector\" is a thing, a noun. After \"is\" we need a past participle.",
+        "deflected": "To deflect is to send something away in a new direction. Water shows the light like a mirror."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "lit",
+      "dir": "down",
+      "row": 7,
+      "col": 7,
+      "options": [
+        "lit",
+        "led",
+        "lie"
+      ],
+      "explain": {
+        "led": "\"Led\" is the past of \"lead\". Lights and lanterns need fire or power.",
+        "lie": "\"Lie\" is not a past participle. We need one after \"is\" or \"are\"."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "reminded",
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "options": [
+        "reminded",
+        "reminder",
+        "resident"
+      ],
+      "explain": {
+        "reminder": "\"Reminder\" is a noun. After \"has\" we need a past participle.",
+        "resident": "A resident is a person who lives in a place. We need a verb."
+      }
+    },
+    {
+      "id": "b8",
+      "answer": "remember",
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "options": [
+        "remember",
+        "resemble",
+        "memorise"
+      ],
+      "explain": {
+        "resemble": "To resemble is to look like someone. That does not fit \"always\".",
+        "memorise": "We memorise facts or words. For people we meet, we use another verb."
+      }
+    }
+  ],
+  "fact": {
+    "text": "A pontoon bridge uses boats or floats to hold up its road.",
+    "source": "Pontoon bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pontoon_bridge",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

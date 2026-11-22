@@ -1,0 +1,174 @@
+{
+  "id": "w5-l01",
+  "world": "w5",
+  "order": 1,
+  "cefr": "B1",
+  "title": "Tea Rooms Under the Arches",
+  "hints": 1,
+  "grid": {
+    "cols": 13,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "If I lived in this city, I would {b1} tea under the arches every evening.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s2",
+      "text": "The bridge, which was {b2} almost four hundred years ago, is still used today.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s3",
+      "text": "People who {b3} the bridge at sunset can often hear musicians singing below.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s4",
+      "text": "The water level {b4} a lot between the dry season and the rainy season.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s5",
+      "text": "Leila took a photo of the arches {b5} the light was perfect in the evening.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s6",
+      "text": "The tea rooms are very popular, so you should {b6} a table in advance.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s7",
+      "text": "Although the bridge is old, it has been {b7} carefully over the centuries.",
+      "bridge": "many-arch-stone"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "drink",
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "drink",
+        "pours",
+        "think"
+      ],
+      "explain": {
+        "pours": "After \"would\" we use the base form, with no -s.",
+        "think": "You cannot think tea. You think about something."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "built",
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "options": [
+        "built",
+        "based",
+        "bound"
+      ],
+      "explain": {
+        "based": "\"Based\" needs \"on\", and it does not say how the bridge was made.",
+        "bound": "Bound means tied up. People make a bridge, they do not tie it."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "visit",
+      "dir": "across",
+      "row": 5,
+      "col": 8,
+      "options": [
+        "visit",
+        "avoid",
+        "ruins"
+      ],
+      "explain": {
+        "avoid": "People who avoid the bridge are not there, so they cannot hear the music.",
+        "ruins": "\"Ruins\" is a noun. After \"who\" we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "changes",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "changes",
+        "charges",
+        "chooses"
+      ],
+      "explain": {
+        "charges": "To charge is to ask for money. Water does not ask for money.",
+        "chooses": "Water cannot choose. It has no mind."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "because",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "because",
+        "despite",
+        "however"
+      ],
+      "explain": {
+        "despite": "\"Despite\" is followed by a noun, not by a full sentence.",
+        "however": "\"However\" shows contrast. Here the second part gives a reason."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "reserve",
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "options": [
+        "reserve",
+        "reverse",
+        "deserve"
+      ],
+      "explain": {
+        "reverse": "To reverse is to go backwards, like a car. You keep a table for later.",
+        "deserve": "You deserve a prize when you work hard. You keep a table for later."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "maintained",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "maintained",
+        "complained",
+        "restrained"
+      ],
+      "explain": {
+        "complained": "We complain about something. \"Has been complained\" is not correct English.",
+        "restrained": "To restrain is to stop someone moving. People look after an old bridge."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Khaju Bridge in Isfahan, Iran, was built around 1650.",
+    "source": "Khaju Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Khaju_Bridge",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}

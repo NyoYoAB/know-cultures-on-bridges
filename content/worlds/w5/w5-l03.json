@@ -1,0 +1,174 @@
+{
+  "id": "w5-l03",
+  "world": "w5",
+  "order": 3,
+  "cefr": "B1",
+  "title": "Waiting for the Monsoon",
+  "hints": 1,
+  "grid": {
+    "cols": 10,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "When the monsoon finally arrives, the river {b1} over the low stone causeway.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s2",
+      "text": "If it rained much less this year, farmers would {b2} a smaller harvest.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s3",
+      "text": "The causeway was {b3} so that flood water could pass over it safely.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s4",
+      "text": "Farah checks the forecast every morning, {b4} when she plans to cross.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s5",
+      "text": "During very heavy rain, the old causeway is {b5} to cars and bicycles.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s6",
+      "text": "The first rains {b6} the dry brown fields green again within a few days.",
+      "bridge": "monsoon-causeway"
+    },
+    {
+      "id": "s7",
+      "text": "People who live near the river have learned to {b7} with the floods.",
+      "bridge": "monsoon-causeway"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "flows",
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "options": [
+        "flows",
+        "grows",
+        "shows"
+      ],
+      "explain": {
+        "grows": "Plants grow. Water moves over the causeway.",
+        "shows": "To show is to let people see. Water does not show over a causeway."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "expect",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "expect",
+        "export",
+        "expand"
+      ],
+      "explain": {
+        "export": "To export is to sell to other countries. Farmers think about next year.",
+        "expand": "To expand is to get bigger. That does not fit \"a smaller harvest\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "designed",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "designed",
+        "designer",
+        "deserved"
+      ],
+      "explain": {
+        "designer": "\"Designer\" is a person, a noun. After \"was\" we need a past participle.",
+        "deserved": "You deserve something good or bad. A causeway is planned by engineers."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "especially",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "especially",
+        "eventually",
+        "apparently"
+      ],
+      "explain": {
+        "eventually": "\"Eventually\" means \"in the end\". It does not fit \"every morning\".",
+        "apparently": "\"Apparently\" means \"people say\". It does not fit here."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "closed",
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "options": [
+        "closed",
+        "closer",
+        "closes"
+      ],
+      "explain": {
+        "closer": "\"Closer\" means nearer. We need a past participle after \"is\".",
+        "closes": "After \"is\" we need a past participle, not \"closes\"."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "turn",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "turn",
+        "grow",
+        "burn"
+      ],
+      "explain": {
+        "grow": "We do not say \"grow the fields green\". Fields change colour.",
+        "burn": "Rain does not burn things. It makes the fields green."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "cope",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "cope",
+        "copy",
+        "coat"
+      ],
+      "explain": {
+        "copy": "To copy is to do the same as someone. We need \"deal with\".",
+        "coat": "A coat is clothes. We need a verb that works with \"with\"."
+      }
+    }
+  ],
+  "fact": {
+    "text": "A monsoon is a seasonal change in the wind that brings a change in rain.",
+    "source": "Monsoon, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Monsoon",
+    "status": "unverified"
+  },
+  "review": {
+    "status": "draft",
+    "editor": null,
+    "date": null
+  }
+}
