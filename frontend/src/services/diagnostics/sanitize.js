@@ -19,13 +19,21 @@ export function cleanText(value, max) {
   return stripTokens(stripUrls(String(value ?? ''))).slice(0, max)
 }
 
+/** The server accepts platform "web", "android" or "ios" only (S-34 contract). */
+const PLATFORMS = ['web', 'android', 'ios']
+
+/** The server allows letters, digits and . _ + - in appVersion (S-34 contract). */
+function cleanVersion(value) {
+  return String(value ?? '').replace(/[^A-Za-z0-9._+-]/g, '').slice(0, 32) || 'dev'
+}
+
 /** @param {{ message?: unknown, stack?: unknown }} err */
 export function buildErrorReport(err, { appVersion = 'dev', platform = 'web' } = {}) {
   return {
     message: cleanText(err?.message ?? err, MAX_MESSAGE),
     stack: cleanText(err?.stack ?? '', MAX_STACK),
-    appVersion: cleanText(appVersion, 32),
-    platform: cleanText(platform, 16),
+    appVersion: cleanVersion(appVersion),
+    platform: PLATFORMS.includes(platform) ? platform : 'web',
   }
 }
 

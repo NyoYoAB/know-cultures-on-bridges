@@ -23,6 +23,12 @@ describe('buildErrorReport', () => {
     expect(Object.keys(r).sort()).toEqual(['appVersion', 'message', 'platform', 'stack'])
     expect(r.message).toBe('boom https://a.example/p')
   })
+  it('keeps platform and appVersion inside what the server accepts', () => {
+    const r = buildErrorReport('x', { appVersion: '1.2 beta/#3', platform: 'desktop' })
+    expect(r.appVersion).toBe('1.2beta3')
+    expect(r.platform).toBe('web')
+    expect(buildErrorReport('x', { appVersion: '', platform: 'ios' })).toMatchObject({ appVersion: 'dev', platform: 'ios' })
+  })
   it('accepts a plain string', () => {
     expect(buildErrorReport('oops').message).toBe('oops')
   })
