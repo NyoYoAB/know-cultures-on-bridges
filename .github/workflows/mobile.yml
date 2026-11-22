@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SIGNED: ${{ github.ref_type == 'tag' || inputs.unsigned == false }}
+  SIGNED: ${{ github.ref_type == 'tag' || (github.event_name == 'workflow_dispatch' && inputs.unsigned == false) }}
   VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}
 
 jobs:
