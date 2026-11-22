@@ -13,12 +13,32 @@ export default function TutorialCallout({ step, onNext, onSkip }) {
   const boxRef = useRef(null)
 
   useEffect(() => {
-    const target = document.querySelector(`[data-testid="${TARGETS[step]}"]`)
-    if (target) target.setAttribute('data-tutorial-target', 'true')
-    // The crossing map is not a control, so the callout itself takes focus on that step.
-    const focusable = target?.matches('button, [tabindex]') ? target : target?.querySelector('[role="radio"][tabindex="0"], button')
-    ;(focusable ?? boxRef.current)?.focus()
-    return () => target?.removeAttribute('data-tutorial-target')
+    let target = null
+    let done = false
+    const apply = () => {
+      const el = document.querySelector(`[data-testid="${TARGETS[step]}"]`)
+      if (!el) return false
+      target = el
+      el.setAttribute('data-tutorial-target', 'true')
+      // The crossing map is not a control, so the callout itself takes focus on that step.
+      const focusable = el.matches('button, [tabindex]') ? el : el.querySelector('[role="radio"][tabindex="0"], button')
+      ;(focusable ?? boxRef.current)?.focus()
+      return true
+    }
+    // The sentence is drawn on the scene a moment after the page opens, so wait for the target when it is not there yet.
+    let observer = null
+    if (!apply()) {
+      boxRef.current?.focus()
+      observer = new MutationObserver(() => {
+        if (!done && apply()) observer.disconnect()
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+    }
+    return () => {
+      done = true
+      observer?.disconnect()
+      target?.removeAttribute('data-tutorial-target')
+    }
   }, [step])
 
   return (
