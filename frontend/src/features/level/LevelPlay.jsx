@@ -4,6 +4,7 @@ import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
 import { useSettings } from '../../hooks/useSettings.js'
+import { useCompactLayout } from '../../hooks/useCompactLayout.js'
 import { useAudio } from '../../hooks/useAudio.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
@@ -16,6 +17,7 @@ import './level.css'
 export default function LevelPlay({ level }) {
   const navigate = useNavigate()
   const audio = useAudio()
+  const compact = useCompactLayout()
   const { settings, update } = useSettings()
   const { status, state, select, choose, hint, resume, restart } = useLevel(level)
   const { session, selected, feedback, event } = state
@@ -165,7 +167,7 @@ export default function LevelPlay({ level }) {
   const sceneReady = engine && anchors.length > 0
 
   return (
-    <section className="kc-level" data-testid="level-page">
+    <section className={compact ? 'kc-level kc-compact' : 'kc-level'} data-testid="level-page">
       <div className="kc-level__stage">
         <div ref={sceneRef} className="kc-level__scene" role="group" aria-label={t('level.sceneLabel')}>
           {sceneReady && (
