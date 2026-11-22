@@ -10,7 +10,7 @@ import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
 import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
-import { blankViews, blanksLeft, bridgeSpec, mapView, sentenceOf, trayView } from './viewModel.js'
+import { blankViews, blanksLeft, bridgeSpec, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
 import './level.css'
 
 /** The level screen (FR-01 to FR-07, FR-16): scene, puzzle layer, HUD, feedback, result. */
@@ -53,7 +53,7 @@ export default function LevelPlay({ level }) {
   const sentence = useMemo(() => level.sentences.find((x) => x.id === displayId) ?? wanted, [level, displayId, wanted])
   const spec = useMemo(() => bridgeSpec(sentence), [sentence])
   // Is this blank on the bridge that is drawn now? (The scene knows only the planks of that bridge.)
-  const onBridge = useCallback((blankId) => blankId && sentenceOf(level, blankId).id === sentence.id, [level, sentence.id])
+  const onBridge = useCallback((blankId) => isOnSentence(level, blankId, sentence.id), [level, sentence.id])
 
   // Music of the world.
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function LevelPlay({ level }) {
       .then(() => {
         if (cancelled) return
         // Light the planks of this sentence that are already filled (not the planks of other sentences).
-        for (const id of Object.keys(session.filled)) if (onBridge(id)) engine.lightPlank(id).catch(() => {})
+        for (const id of filledOnSentence(level, session, sentence.id)) engine.lightPlank(id).catch(() => {})
         if (onBridge(selected)) engine.walkTo(selected).catch(() => {})
       })
       .catch(() => {})

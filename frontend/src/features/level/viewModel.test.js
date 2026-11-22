@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { answer, createSession } from '../../game/core/index.js'
 import { sampleLevel } from '../../game/core/fixtures.js'
-import { blankViews, bridgeSpec, mapView, sentenceOf, trayView } from './viewModel.js'
+import { blankViews, bridgeSpec, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
 
 const level = sampleLevel()
 const fresh = () => createSession(level, 3)
@@ -65,5 +65,22 @@ describe('bridge helpers', () => {
       type: 'stone-arch',
       slots: [{ id: 's2', kind: 'sentence', weight: 3 }, { id: 'b2', kind: 'blank', weight: 1 }],
     })
+  })
+})
+
+describe('planks of the bridge on screen', () => {
+  it('a blank belongs to the planks of its own sentence only', () => {
+    expect(isOnSentence(level, 'b1', 's1')).toBe(true)
+    // After a correct answer in s1 the work moves to s2. The scene then knows only the planks of s2.
+    expect(isOnSentence(level, 'b1', 's2')).toBe(false)
+    expect(isOnSentence(level, null, 's1')).toBe(false)
+  })
+
+  it('lights only the filled blanks of the shown sentence (no "Unknown plank" for other sentences)', () => {
+    let s = answer(fresh(), level, 'b1', 'tea').session
+    s = answer(s, level, 'b2', 'bridge').session
+    expect(filledOnSentence(level, s, 's1')).toEqual(['b1'])
+    expect(filledOnSentence(level, s, 's2')).toEqual(['b2'])
+    expect(filledOnSentence(level, s, 's3')).toEqual([])
   })
 })
