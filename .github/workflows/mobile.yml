@@ -8,7 +8,6 @@ name: Mobile
 on:
   push:
     tags: ["v*"]
-    branches: ["story/41-capacitor"] # TEMP dry run, remove after
   workflow_dispatch:
     inputs:
       unsigned:
