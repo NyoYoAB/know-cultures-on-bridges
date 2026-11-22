@@ -1,0 +1,134 @@
+{
+  "id": "w3-l05",
+  "world": "w3",
+  "order": 5,
+  "cefr": "A2",
+  "title": "Colours at the Market",
+  "hints": 2,
+  "grid": {
+    "cols": 7,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Zainab {b1} bright cloth at the market every Saturday.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s2",
+      "text": "This cloth is {b2} than the one in the shop.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s3",
+      "text": "How many {b3} of cloth do you want to buy?",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s4",
+      "text": "The {b4} makes every pattern by hand, thread by thread.",
+      "bridge": "cable-stayed-city"
+    },
+    {
+      "id": "s5",
+      "text": "Gold and green are the most {b5} colours this year.",
+      "bridge": "cable-stayed-city"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "sells",
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "options": [
+        "sells",
+        "sails",
+        "sings"
+      ],
+      "explain": {
+        "sails": "You sail a boat, not cloth. Zainab sells cloth.",
+        "sings": "You sing a song, not cloth. Zainab sells cloth."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "cheaper",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "cheaper",
+        "chapter",
+        "sharper"
+      ],
+      "explain": {
+        "chapter": "A chapter is part of a book. Here we need \"cheaper\".",
+        "sharper": "Cloth is not sharp. \"Cheaper\" is about the price."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "pieces",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "pieces",
+        "nieces",
+        "pizzas"
+      ],
+      "explain": {
+        "nieces": "A niece is the daughter of your brother or sister. You buy pieces of cloth.",
+        "pizzas": "A pizza is food. You buy pieces of cloth."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "weaver",
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "weaver",
+        "waiter",
+        "wonder"
+      ],
+      "explain": {
+        "waiter": "A waiter brings food in a café. A weaver makes cloth.",
+        "wonder": "A wonder is something amazing. It cannot make cloth."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "popular",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "popular",
+        "regular",
+        "careful"
+      ],
+      "explain": {
+        "regular": "\"Regular\" means usual. We need a word for colours that many people like.",
+        "careful": "Colours cannot be careful. \"Popular\" means many people like them."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Kente is a cloth from Ghana.",
+    "source": "Kente cloth, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Kente_cloth",
+    "quote": "Kente is a Ghanaian textile, officially recognised as a geographical indication of Ghana",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

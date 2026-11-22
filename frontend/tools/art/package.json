@@ -1,0 +1,12 @@
+{
+  "name": "kcb-art-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tools that make the world art (SVG drawn by code, rasterised to WebP). Not part of the app bundle.",
+  "scripts": {
+    "build": "node make-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

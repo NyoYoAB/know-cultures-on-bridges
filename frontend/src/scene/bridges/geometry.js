@@ -9,7 +9,9 @@ export const PLANK_HEIGHT = 54
 export const SENTENCE_HEIGHT = 80
 export const SENTENCE_GAP = 12
 
-export const BRIDGE_TYPES = ['stone-arch', 'wooden-zigzag', 'rope', 'suspension', 'covered-wooden', 'many-arched-stone']
+// The list of engine types lives in game/core/bridges.js, so the content validator and the strict core
+// typecheck can use it without importing scene code.
+export { BRIDGE_TYPES } from '../../game/core/bridges.js'
 
 const sq = (u) => 1 - (2 * u - 1) ** 2 // 0 at both ends, 1 in the middle
 

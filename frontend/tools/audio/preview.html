@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game audio preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1f2433; background: #fbf6ec; }
+  h1, h2 { font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .5rem 0; }
+  button { min-height: 2.75rem; padding: .25rem 1rem; border-radius: 999px; border: 2px solid #0b5d66; background: #fff; color: #0b5d66; font: inherit; font-weight: 600; cursor: pointer; }
+  button:focus-visible, audio:focus-visible { outline: 3px solid #1a47c9; outline-offset: 2px; }
+  small { color: #4a5167; }
+</style>
+</head>
+<body>
+<h1>Game audio preview</h1>
+<p>For review by a person. Open this file in a browser from <code>frontend/tools/audio/</code> after <code>npm run build</code>. Music loops are in the order of the worlds. Sound effects come from the one sprite file.</p>
+<h2>Music (loops)</h2>
+<div id="music"></div>
+<h2>Sound effects (one sprite)</h2>
+<div class="row" id="sfx"></div>
+<script src="preview-data.js"></script>
+<script>
+  const base = '../../src/assets/audio/'
+  const worlds = [
+    ['w1', 'World 1: dawn, calm and bright (plucked strings, wind chimes)'],
+    ['w2', 'World 2: golden afternoon (waltz, harp, music box)'],
+    ['w3', 'World 3: sunset (thumb piano, soft drum)'],
+    ['w4', 'World 4: blue hour and snow (glass bells, felt piano)'],
+    ['w5', 'World 5: monsoon night (drone, lute, frame drum)'],
+  ]
+  document.getElementById('music').innerHTML = worlds
+    .map(([id, label]) => `<div class="row"><span>${label}</span><audio controls loop preload="none" src="${base}music-${id}.mp3"></audio></div>`)
+    .join('')
+  const man = window.AUDIO_MANIFEST
+  const el = new Audio(base + man.sfx.file)
+  const sprite = man.sfx.sprite
+  let stopTimer
+  document.getElementById('sfx').innerHTML = Object.keys(sprite).map((id) => `<button type="button" data-id="${id}">${id}</button>`).join('')
+  document.getElementById('sfx').addEventListener('click', (e) => {
+    const id = e.target.dataset.id
+    if (!id) return
+    clearTimeout(stopTimer)
+    el.currentTime = sprite[id].startMs / 1000 + man.mp3DecoderDelaySamples / man.sampleRate
+    el.play()
+    stopTimer = setTimeout(() => el.pause(), sprite[id].durationMs + 120)
+  })
+</script>
+</body>
+</html>

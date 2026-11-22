@@ -1,0 +1,113 @@
+{
+  "id": "w1-l09",
+  "world": "w1",
+  "order": 9,
+  "cefr": "A1",
+  "title": "Letters and Words",
+  "hints": 3,
+  "grid": {
+    "cols": 5,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "I {b1} my friend a letter.",
+      "bridge": "lantern-wood"
+    },
+    {
+      "id": "s2",
+      "text": "This {b2} has many words.",
+      "bridge": "lantern-wood"
+    },
+    {
+      "id": "s3",
+      "text": "Can you {b3} English?",
+      "bridge": "lantern-wood"
+    },
+    {
+      "id": "s4",
+      "text": "Her {b4} is Mina.",
+      "bridge": "lantern-wood"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "send",
+      "dir": "down",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "send",
+        "blue",
+        "milk"
+      ],
+      "explain": {
+        "blue": "Blue is a colour. Here we need a verb.",
+        "milk": "Milk is a drink. Here we need a verb."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "book",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "book",
+        "swim",
+        "grey"
+      ],
+      "explain": {
+        "swim": "\"Swim\" is a verb. Here we need a thing.",
+        "grey": "Grey is a colour. Here we need a thing."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "speak",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "speak",
+        "spoke",
+        "river"
+      ],
+      "explain": {
+        "spoke": "After \"can\" we use the base verb: \"can speak\".",
+        "river": "A river is water. Here we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "name",
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "name",
+        "jump",
+        "milk"
+      ],
+      "explain": {
+        "jump": "\"Jump\" is a verb. Here we need a noun.",
+        "milk": "Milk is a drink. A name is what people call you."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Hangul was first shown to people in the 1440s.",
+    "source": "Hangul, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hangul",
+    "quote": "The script was announced around late 1443 to early 1444.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-20"
+  }
+}

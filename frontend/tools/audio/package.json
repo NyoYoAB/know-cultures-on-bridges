@@ -1,0 +1,12 @@
+{
+  "name": "kcb-audio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tools that make the game audio. Not part of the app bundle.",
+  "scripts": {
+    "build": "node make-audio.mjs"
+  },
+  "devDependencies": {
+    "lamejs": "^1.2.1"
+  }
+}

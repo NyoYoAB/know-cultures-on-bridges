@@ -4,6 +4,7 @@
 //   engine.loadWorld('w1')              // Promise: resolves when the cross-fade ends
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
+//   engine.playSignature() / engine.stopSignature()   // the end-of-world moment (lanterns, rainbow, ...)
 //   engine.lightPlank(blankId) / engine.resetPlanks()
 //   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
@@ -28,6 +29,7 @@ import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
 import { DECK, toScreen } from './bridgeSlots.js'
+import { artNameFor, artScale, loadWorldArt, unloadWorldArt } from './art.js'
 import { buildLayer } from './layers.js'
 import { createBridge } from '../bridges/bridge.js'
 import { createCharacter } from '../character/character.js'
@@ -58,6 +60,8 @@ export async function createSceneEngine(container, options = {}) {
   const dpr = env.devicePixelRatio ?? (typeof window !== 'undefined' ? window.devicePixelRatio : 1)
 
   // Pixi is a separate chunk: it is not part of the first JS budget.
+  // The production CSP has no unsafe-eval. This shim must load before Pixi compiles any shader.
+  await import('pixi.js/unsafe-eval')
   const PIXI = await import('pixi.js')
 
   const state = {
@@ -224,6 +228,7 @@ export async function createSceneEngine(container, options = {}) {
     w.character?.destroy?.()
     w.bridge?.destroy?.()
     w.root.destroy({ children: true })
+    unloadWorldArt(PIXI, w.art)
   }
 
   const api = {
@@ -234,13 +239,14 @@ export async function createSceneEngine(container, options = {}) {
       const root = new PIXI.Container()
       root.label = `world:${def.id}`
       root.alpha = 0
-      const layers = def.layers.map((l) => ({ def: l, container: buildLayer(PIXI, l, def.palette) }))
+      const art = await loadWorldArt(PIXI, def.id, artScale(dpr, TIERS[state.tierName]))
+      const layers = def.layers.map((l) => ({ def: l, container: buildLayer(PIXI, l, def.palette, art?.[artNameFor(l)] ?? null) }))
       for (const l of layers) root.addChild(l.container)
       stage.addChild(root)
 
       const slot = layers.find((l) => l.def.kind === 'bridge')?.container ?? root
       const ctx = makeCtx(slot, def.palette)
-      const next = { def, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
+      const next = { def, art, root, layers, palette: def.palette, bridge: bridgeFactory(ctx), character: characterFactory(ctx), effects: effectsFactory?.({ ...makeCtx(root, def.palette), world: def, app, root, layer: (kind) => layers.find((l) => l.def.kind === kind)?.container ?? null }) ?? null }
       const old = current
       current = next
       state.worldId = def.id
@@ -291,6 +297,10 @@ export async function createSceneEngine(container, options = {}) {
     lightPlank: (blankId) => current?.bridge.lightPlank?.(blankId) ?? Promise.resolve(),
     /** Empty all planks again (replay). */
     resetPlanks: () => current?.bridge.resetPlanks?.(),
+
+    /** Play the signature moment of the current world (end of level 10). Resolves when it ends. */
+    playSignature: () => current?.effects?.signature?.play() ?? Promise.resolve(),
+    stopSignature: () => current?.effects?.signature?.stop(),
 
     stumble: () => current?.character.stumble() ?? Promise.resolve(),
     celebrate: () => current?.character.celebrate() ?? Promise.resolve(),

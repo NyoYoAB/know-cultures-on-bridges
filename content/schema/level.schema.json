@@ -5,21 +5,70 @@
   "description": "One level file in content/worlds/<world>/<level-id>.json (ADR-0003). The validator adds the checks that a schema cannot express: crossings, distractor rules, difficulty and review status.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "world", "order", "cefr", "title", "hints", "grid", "sentences", "blanks", "fact", "review"],
+  "required": [
+    "id",
+    "world",
+    "order",
+    "cefr",
+    "title",
+    "hints",
+    "grid",
+    "sentences",
+    "blanks",
+    "fact",
+    "review"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^w[1-9]-l\\d{2}$", "description": "Stable ID; progress keys use it." },
-    "world": { "type": "string", "pattern": "^w[1-9]$" },
-    "order": { "type": "integer", "minimum": 1, "maximum": 99 },
-    "cefr": { "enum": ["A1", "A2", "B1", "B2"] },
-    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
-    "hints": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "id": {
+      "type": "string",
+      "pattern": "^w[1-9]-l\\d{2}$",
+      "description": "Stable ID; progress keys use it."
+    },
+    "world": {
+      "type": "string",
+      "pattern": "^w[1-9]$"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 99
+    },
+    "cefr": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "hints": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
     "grid": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["cols", "rows"],
+      "required": [
+        "cols",
+        "rows"
+      ],
       "properties": {
-        "cols": { "type": "integer", "minimum": 3, "maximum": 15 },
-        "rows": { "type": "integer", "minimum": 3, "maximum": 15 }
+        "cols": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 15
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 15
+        }
       }
     },
     "sentences": {
@@ -29,11 +78,26 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "text", "bridge"],
+        "required": [
+          "id",
+          "text",
+          "bridge"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^s\\d+$" },
-          "text": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "\\{b\\d+\\}" },
-          "bridge": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" }
+          "id": {
+            "type": "string",
+            "pattern": "^s\\d+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 160,
+            "pattern": "\\{b\\d+\\}"
+          },
+          "bridge": {
+            "type": "string",
+            "pattern": "^[a-z]+(-[a-z]+)*$"
+          }
         }
       }
     },
@@ -44,24 +108,56 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "answer", "dir", "row", "col", "options", "explain"],
+        "required": [
+          "id",
+          "answer",
+          "dir",
+          "row",
+          "col",
+          "options",
+          "explain"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^b\\d+$" },
-          "answer": { "type": "string", "pattern": "^[a-z]{2,15}$" },
-          "dir": { "enum": ["across", "down"] },
-          "row": { "type": "integer", "minimum": 0 },
-          "col": { "type": "integer", "minimum": 0 },
+          "id": {
+            "type": "string",
+            "pattern": "^b\\d+$"
+          },
+          "answer": {
+            "type": "string",
+            "pattern": "^[a-z]{2,15}$"
+          },
+          "dir": {
+            "enum": [
+              "across",
+              "down"
+            ]
+          },
+          "row": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "col": {
+            "type": "integer",
+            "minimum": 0
+          },
           "options": {
             "type": "array",
             "minItems": 3,
             "maxItems": 4,
             "uniqueItems": true,
-            "items": { "type": "string", "pattern": "^[a-z]{2,15}$" }
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z]{2,15}$"
+            }
           },
           "explain": {
             "type": "object",
             "description": "Short, kind explanation for each wrong option, keyed by the option.",
-            "additionalProperties": { "type": "string", "minLength": 3, "maxLength": 200 }
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 200
+            }
           }
         }
       }
@@ -69,20 +165,74 @@
     "fact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["text", "source"],
+      "required": [
+        "text",
+        "source",
+        "status"
+      ],
+      "description": "Cultural fact (FR-09). status=verified needs the URL that was actually checked and a short quote from it.",
       "properties": {
-        "text": { "type": "string", "minLength": 10, "maxLength": 280 },
-        "source": { "type": "string", "minLength": 3, "maxLength": 300 }
+        "text": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 280
+        },
+        "source": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "maxLength": 300
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        },
+        "checked": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
       }
     },
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "editor", "date"],
+      "required": [
+        "status",
+        "editor",
+        "date"
+      ],
       "properties": {
-        "status": { "enum": ["draft", "approved"] },
-        "editor": { "type": ["string", "null"], "maxLength": 80 },
-        "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+        "status": {
+          "enum": [
+            "draft",
+            "approved"
+          ]
+        },
+        "editor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
       }
     }
   }

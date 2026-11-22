@@ -1,0 +1,113 @@
+{
+  "id": "w2-l05",
+  "world": "w2",
+  "order": 5,
+  "cefr": "A2",
+  "title": "Market Day",
+  "hints": 2,
+  "grid": {
+    "cols": 10,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Priya is {b1} apples and cheese at the market.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s2",
+      "text": "The cheese is very {b2} today.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s3",
+      "text": "There is a {b3} of oranges on the table.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s4",
+      "text": "How much is this {b4}, please?",
+      "bridge": "stone-arch-roman"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "buying",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "buying",
+        "buyers",
+        "button"
+      ],
+      "explain": {
+        "buyers": "\"Buyers\" are people who buy. After \"Priya is\" we need \"buying\".",
+        "button": "A button is on a shirt. Here we need what Priya is doing."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "cheap",
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "cheap",
+        "angry",
+        "sorry"
+      ],
+      "explain": {
+        "angry": "Cheese cannot be angry. Only people and animals feel angry.",
+        "sorry": "Cheese cannot be sorry. Only people feel sorry."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "bag",
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "bag",
+        "bat",
+        "bed"
+      ],
+      "explain": {
+        "bat": "A bat is an animal or a stick for a game. It does not hold oranges.",
+        "bed": "A bed is for sleeping. It does not hold oranges."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "bread",
+      "dir": "across",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "bread",
+        "dream",
+        "storm"
+      ],
+      "explain": {
+        "dream": "You have a dream when you sleep. You cannot buy it.",
+        "storm": "A storm is bad weather. You cannot buy it."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Ponte Vecchio, an old bridge in Italy, has shops on it.",
+    "source": "Ponte Vecchio, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ponte_Vecchio",
+    "quote": "it is noted for the shops built along it",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
-import { blankCells, buildGrid, cellKey, crossingsOf, isConnected, readingOrder } from '../../frontend/src/game/core/index.js'
+import { blankCells, buildGrid, cellKey, crossingsOf, engineBridgeType, isConnected, readingOrder } from '../../frontend/src/game/core/index.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(here, '..', '..')
@@ -108,10 +108,9 @@ export function validateLevel(level, opts = {}) {
   }
 
   // Crossings and the distractor rule (FR-01, FR-02)
-  if (!isTutorial(level)) {
-    if (crossings.length === 0) err('crossing', 'a level after the tutorial needs at least one crossing')
-    else if (!isConnected(level, crossings)) err('crossing', 'all blanks must be linked into one crossing group')
-  }
+  // Every level has at least one crossing. Only the tutorial (w1, levels 1 to 3) may leave blanks unlinked.
+  if (crossings.length === 0) err('crossing', 'every level needs at least one crossing')
+  else if (!isTutorial(level) && !isConnected(level, crossings)) err('crossing', 'all blanks must be linked into one crossing group')
   for (const b of level.blanks) {
     const xs = crossingsOf(crossings, b.id)
     if (!xs.length) continue
@@ -123,6 +122,15 @@ export function validateLevel(level, opts = {}) {
     }
   }
 
+  // Bridge ids: the scene must know how to draw each one (game/core/bridges.js)
+  for (const x of level.sentences) if (engineBridgeType(x.bridge) === null) err('bridge', `${x.id}: bridge "${x.bridge}" is not in the bridge map (frontend/src/game/core/bridges.js)`)
+
+  // Answer leak: no answer may appear as a plain word in any sentence of the level
+  const plain = level.sentences.map((x) => ({ id: x.id, words: new Set(x.text.replace(/\{[^}]*\}/g, ' ').toLowerCase().match(/[a-z']+/g) ?? []) }))
+  for (const b of level.blanks) {
+    for (const p of plain) if (p.words.has(b.answer.toLowerCase())) err('answer-leak', `${b.id}: the answer "${b.answer}" is written in ${p.id}, so the sentence gives it away`)
+  }
+
   // CEFR band of the world
   const band = WORLD_BAND[level.world]
   if (band && (CEFR_RANK[level.cefr] < CEFR_RANK[band[0]] || CEFR_RANK[level.cefr] > CEFR_RANK[band[1]])) {
@@ -132,6 +140,11 @@ export function validateLevel(level, opts = {}) {
   // Soft guide checks (warnings)
   for (const s of level.sentences) if (words(s.text) > 16) warn('sentence-length', `${s.id} has ${words(s.text)} words (guide: at most 16)`)
 
+  // Facts (FR-09): a verified fact names the page that was checked and quotes it.
+  if (level.fact.status === 'verified' && (!level.fact.url || !level.fact.quote || !level.fact.checked)) {
+    err('fact', 'a verified fact needs url, quote and checked (date)')
+  }
+  if (opts.release && level.fact.status !== 'verified') err('fact', 'the fact is not verified against its source')
   if (opts.release && level.review.status !== 'approved') err('review', 'level is not approved for release (review.status must be "approved")')
   return { errors, warnings }
 }

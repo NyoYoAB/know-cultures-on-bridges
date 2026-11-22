@@ -34,7 +34,7 @@ People who learn English need practice that is fun, not a drill. Know Cultures o
 
 Each level shows several sentences with one or more blanks. Blanks from different sentences intersect and share letters or positions, as in a crossword.
 
-- Given a level, when it loads, then every sentence appears with its blanks and at least one pair of blanks intersects (levels 1 to 3 may have fewer; see FR-12).
+- Given a level, when it loads, then every sentence appears with its blanks, and every level has at least one crossing (at least one pair of blanks intersects), in every world.
 - Given two intersecting blanks, when the player fills one, then the shared letter or position appears in the other.
 - Given a level definition, when it is validated, then every crossing is consistent (the shared letter matches in both correct answers).
 
@@ -121,6 +121,7 @@ The first levels teach how to play.
 
 - Given a first-time player, when level 1 starts, then short guided steps show how to select a blank, choose a word, cross and use a hint.
 - Given the player has seen the tutorial, when they return, then it is skipped or can be skipped.
+- Given levels 1 to 3 of world 1, when they load, then every level has at least one crossing. Level 1 has one simple crossing; levels 2 and 3 build up gently to one or two crossings. Only these levels may have a blank that is not linked to the others (user decision, 2026-11-20).
 
 ### FR-13 Audio and pronunciation
 

@@ -99,7 +99,7 @@ Sprint 0 is sequential: S-01 first; S-02 and S-03 start when S-01 is merged. Aft
 Acceptance criteria:
 
 - [ ] Given a fresh clone, when I run `npm run setup` and `npm run dev`, then the backend answers `/health` and the Vite app opens, on Windows and on Linux.
-- [ ] Given production settings without `JWT_SECRET` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.
+- [ ] Given production settings without `JWT_SECRET_KEY` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.
 - [ ] Given the frontend, when I run `npm test`, then Vitest runs, and `npm run lint` and `npm run build` pass.
 - [ ] Given the repository, when I search it, then no secret is committed and `.env.example` files have placeholders only.
 
@@ -172,7 +172,7 @@ Acceptance criteria:
 - [ ] Given a level with two blanks that put different letters in one cell, when the validator runs, then it fails and names the level, the blanks and the cell.
 - [ ] Given a blank with 2 or 5 options, a duplicate option, an answer missing from the options, or a distractor of a different length, then the validator fails with a clear message.
 - [ ] Given a crossing blank whose distractor matches the answer at every crossing cell, then the validator fails (FR-02).
-- [ ] Given a level 4 or later with no crossing or a disconnected crossing graph, then the validator fails.
+- [ ] Given any level with no crossing, or a level 4 or later with a disconnected crossing graph, then the validator fails.
 - [ ] Given a missing CEFR tag, fact source or distractor explanation, then the validator fails.
 - [ ] Given the 5 worlds, when world averages of blanks, grid area, sentence length or CEFR rank fall from one world to the next, then the validator fails (FR-08).
 - [ ] Given `--release`, when any level has `review.status` other than `approved`, then the validator fails.
@@ -241,7 +241,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 1, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w1.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -259,7 +259,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 2, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w2.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -277,7 +277,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 3, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w3.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -295,7 +295,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 4, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w4.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -313,7 +313,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the 10 level files of world 5, when `npm run content:validate` runs, then it passes with no errors.
-- [ ] Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).
+- [ ] Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.
 - [ ] Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.
 - [ ] Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.
 - [ ] Given the review pack `content/review/w5.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`.
@@ -697,6 +697,8 @@ Acceptance criteria:
 - [ ] Given a body over 64 KB, then the API returns 413.
 - [ ] Given a request from an origin not in the allow list (web origin, `capacitor://localhost`, `https://localhost`), then CORS blocks it.
 - [ ] Given every request model, then all strings and lists have maximum lengths.
+- [ ] Given the sign-in routes (`/api/auth/google`, `/api/auth/google/callback`, and later Apple), when one IP calls them more than 30 times in 15 minutes, then the API returns 429 with Retry-After (uses `services/rate_limit.py` from S-31).
+- [ ] Given any log line (app, uvicorn, host), then it holds no OAuth code, state, nonce, token, or email address.
 
 ### S-36 Build the sign-in screens and the progress sync client
 
@@ -764,7 +766,7 @@ Acceptance criteria:
 Acceptance criteria:
 
 - [ ] Given the Blueprint, when it is applied, then the API starts on `$PORT`, the health check passes, and migrations run before start.
-- [ ] Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET` and `IDENTITY_PEPPER` are generated.
+- [ ] Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET_KEY` and `IDENTITY_PEPPER` are generated.
 - [ ] Given a bad deploy, when rollback is needed, then the runbook in the PR says how to roll back the service.
 
 ### S-40 Deploy the web app to Vercel with a strict CSP
