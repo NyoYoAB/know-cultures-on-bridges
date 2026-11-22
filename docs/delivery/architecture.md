@@ -198,7 +198,7 @@ The validator (`content/tools/validate.mjs`) uses the game core, so the app and 
 | Answer | Answer is not lower-case letters `a-z`; answer not in options |
 | Options | Fewer than 3 or more than 4; duplicates; exactly one option is the answer |
 | Grid | A blank runs outside the grid; two blanks put different letters in one cell; two parallel blanks touch and make an unintended word |
-| Crossing | Levels 4+: fewer than one crossing; the crossing graph is not connected (levels 4+) |
+| Crossing | Any level: no crossing (FR-01). Levels 4+: the crossing graph is not connected (only w1 levels 1 to 3 may have an unlinked blank) |
 | Distractors | A distractor has a different length from the answer; a distractor of a crossing blank matches the answer at every crossing cell (FR-02) |
 | Explanations | A distractor has no explanation |
 | CEFR | Tag missing; tag lower than the world minimum; tag decreases by more than one band inside a world |
@@ -403,7 +403,7 @@ flowchart LR
 | Preview | Vercel preview per PR (guest play only; sign-in off) | none | none |
 | Production | Vercel | Render web service | Managed Postgres (Neon or Render Postgres, see ADR-0006) |
 
-Secret names (values never in Git): `JWT_SECRET_KEY`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
+Secret names (values never in Git): `JWT_SECRET_KEY`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
 
 Rollback: Vercel instant rollback; Render "rollback to previous deploy"; Alembic migrations are additive in release 1 (no destructive change without a two-step migration); store apps use staged rollout (Play) and phased release (App Store). Because content ships in the app, a content fix needs a new web deploy and a new store build.
 

@@ -12,6 +12,7 @@ The user wants visual excellence. The source of art, music and sound is an open 
 - **Life comes from code**: water, sky gradients, light shafts, fog and weather are shaders and particles, so the scene moves without large frame-by-frame art.
 - **Character**: layered vector parts with a code rig (walk, idle, cheer, stumble, cross).
 - **Music and sound effects**: licensed from royalty-free or CC0 libraries, each with a row in `docs/assets-register.md` (source, licence, proof). No asset with "non-commercial" or unclear terms.
+  - *Update 2026-11-20 (S-22):* the team generates the music loops and the sound-effect sprite with its own deterministic code (`frontend/tools/audio`, no samples). This is team-made work, within the user's choice "Team-made + CC0 audio". Licensed CC0 or royalty-free audio stays allowed if the user asks for a swap after the audition. Each generated file still has a row in `docs/assets-register.md` (source: team code).
 - **Fonts**: SIL Open Font License, self-hosted.
 - If the user chooses to commission an illustrator or a composer, their files replace the team-made layers with the same layer names and atlas sizes; the engine does not change.
 

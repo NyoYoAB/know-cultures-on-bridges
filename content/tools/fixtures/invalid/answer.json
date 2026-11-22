@@ -81,7 +81,8 @@
   ],
   "fact": {
     "text": "Some old bridges have lanterns.",
-    "source": "World bible, w1"
+    "source": "World bible, w1",
+    "status": "unverified"
   },
   "review": {
     "status": "draft",

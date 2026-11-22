@@ -53,6 +53,11 @@ describe('trayView', () => {
 })
 
 describe('bridge helpers', () => {
+  it('maps a bible bridge id to an engine type', () => {
+    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'moon-arch' }).type).toBe('stone-arch')
+    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'rope' }).type).toBe('rope')
+  })
+
   it('finds the sentence and builds the plank slots', () => {
     const s = sentenceOf(level, 'b2')
     expect(s.id).toBe('s2')

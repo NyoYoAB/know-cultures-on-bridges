@@ -5,10 +5,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from . import log_filters
 from .config import get_settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+# uvicorn sets up its loggers before it imports the app, so the filter stays in place.
+log_filters.install()
 
 settings = get_settings()
 
@@ -16,6 +19,7 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Log the configuration at start. Flush in-memory state at stop."""
+    log_filters.install()  # again, in case logging was set up after import
     logger.info(f"Starting {settings.app_name}...")
     yield
     # Flush in-memory state here, for example: await usage.flush()
@@ -47,8 +51,11 @@ app.add_middleware(
 # so that it is the outermost and also covers CORS and error responses.
 
 # Routers: one per feature.
-from .routers import progress  # noqa: E402
+from .routers import auth_email, auth_google, me, progress  # noqa: E402
 
+app.include_router(auth_google.router)
+app.include_router(auth_email.router)
+app.include_router(me.router)
 app.include_router(progress.router)
 
 

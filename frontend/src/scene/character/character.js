@@ -160,8 +160,9 @@ export function createCharacter(ctx) {
   }
 
   let idleRunning = false
+  let dead = false
   function idleTick(dt) {
-    if (st.anim !== 'idle' || isReduced() || !tier().ambientDrift) {
+    if (dead || st.anim !== 'idle' || isReduced() || !tier().ambientDrift) {
       idleRunning = false
       return false
     }
@@ -295,6 +296,7 @@ export function createCharacter(ctx) {
       return st.anim
     },
     destroy() {
+      dead = true
       st.token++
       idleRunning = false
       scarfG.destroy()

@@ -1,0 +1,12 @@
+{
+  "name": "kcb-store-asset-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tool that makes the app icon, splash screen and store graphics from the SVG source. Not part of the app bundle.",
+  "scripts": {
+    "build": "node make-store-assets.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

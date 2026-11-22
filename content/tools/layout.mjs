@@ -113,8 +113,9 @@ function applyLayout(level, placed, minSize = 3) {
 }
 
 /**
- * Find a compact layout. All blanks are linked when possible. For tutorial levels (w1, levels 1 to
- * 3) blanks that cannot cross are put on their own rows below.
+ * Find a compact layout. All blanks are linked when possible. Tutorial levels (w1, levels 1 to 3)
+ * may leave blanks unlinked: the largest group of blanks that can be linked is placed, and the
+ * other blanks go on their own rows below. Every level still needs at least one crossing (FR-01).
  * @param {any} level  A level; row, col and dir of blanks are ignored.
  * @returns {{ level: any, problems: string[] }}
  */
@@ -125,21 +126,73 @@ export function layoutLevel(level) {
   const islands = blanks.map((b, i) => ({ id: b.id, answer: b.answer, dir: /** @type {'across'} */ ('across'), row: i * 2, col: 0 }))
   const contentErrors = validateLevel(applyLayout(level, islands)).errors.filter((e) => !LAYOUT_CODES.has(e.code))
   if (contentErrors.length) return { level, problems: contentErrors.map((e) => `[${e.code}] ${e.message}`) }
+
+  let nodes = 0
+  const linked = search(level, blanks, () => ++nodes > NODE_LIMIT)
+  if (linked) return { level: linked, problems: [] }
+
+  const tutorial = level.world === 'w1' && level.order <= 3
+  if (tutorial) {
+    // Largest linked group first; the rest become islands. At least two blanks must cross.
+    for (let size = blanks.length - 1; size >= 2; size--) {
+      let best = null
+      for (const group of combinations(blanks, size)) {
+        nodes = 0
+        const candidate = search(level, group, () => ++nodes > NODE_LIMIT)
+        if (candidate && (!best || area(candidate) < area(best))) best = candidate
+      }
+      if (best) return { level: best, problems: [] }
+    }
+  }
+  const hints = safeCrossingHints(level)
+  const why = nodes > NODE_LIMIT
+    ? `search stopped after ${NODE_LIMIT} steps; try fewer or shorter blanks`
+    : tutorial
+      ? 'no two blanks can cross with valid distractors; every level needs at least one crossing (FR-01)'
+      : 'no placement links every blank with valid crossings and distractors; change an answer so it shares letters with another, or change distractors that match the answer at the crossing letters'
+  return { level, problems: [why, ...hints] }
+}
+
+const area = (lv) => lv.grid.rows * lv.grid.cols + Math.abs(lv.grid.rows - lv.grid.cols)
+
+function* combinations(items, size, start = 0, acc = []) {
+  if (acc.length === size) { yield acc.slice(); return }
+  for (let i = start; i < items.length; i++) {
+    acc.push(items[i])
+    yield* combinations(items, size, i + 1, acc)
+    acc.pop()
+  }
+}
+
+/**
+ * Backtracking search that links the given blanks into one crossing group. Blanks of the level that
+ * are not in `group` are put below the group, one per row, two rows apart. Returns the most compact
+ * valid level, or null.
+ */
+function search(level, group, stop) {
   /** @type {Map<string, { ch: string, dirs: string[] }>} */
   const grid = new Map()
   /** @type {Placed[]} */
   const placed = []
   let best = null
-  let nodes = 0
-
+  const inGroup = new Set(group.map((b) => b.id))
+  const rest = level.blanks.filter((b) => !inGroup.has(b.id))
+  const withIslands = (ps) => {
+    if (!rest.length) return ps
+    const b = bounds(ps)
+    const below = b.r0 + b.rows + 1
+    return [...ps, ...rest.map((bl, i) => ({ id: bl.id, answer: bl.answer, dir: /** @type {'across'} */ ('across'), row: below + i * 2, col: b.c0 }))]
+  }
   const score = (ps) => { const b = bounds(ps); return b.rows * b.cols + Math.abs(b.rows - b.cols) }
-  const unplaced = new Set(blanks.slice(1).map((b) => b.id))
-  const byId = new Map(blanks.map((b) => [b.id, b]))
+  const unplaced = new Set(group.slice(1).map((b) => b.id))
+  const byId = new Map(group.map((b) => [b.id, b]))
+  const seen = new Set()
   const dfs = () => {
-    if (++nodes > NODE_LIMIT) return
+    if (stop()) return
     if (best && score(placed) >= best.score) return // a partial layout only grows
     if (unplaced.size === 0) {
-      const candidate = applyLayout(level, placed)
+      const all = withIslands(placed)
+      const candidate = applyLayout(level, all)
       if (!validateLevel(candidate).errors.length) best = { score: score(placed), level: candidate }
       return
     }
@@ -164,25 +217,10 @@ export function layoutLevel(level) {
       unplaced.add(id)
     }
   }
-  const seen = new Set()
-  const first = { id: blanks[0].id, answer: blanks[0].answer, dir: 'across', row: 0, col: 0 }
+  const first = { id: group[0].id, answer: group[0].answer, dir: /** @type {'across'} */ ('across'), row: 0, col: 0 }
   addTo(grid, first); placed.push(first)
   dfs()
-  if (best) return { level: best.level, problems: [] }
-
-  const tutorial = level.world === 'w1' && level.order <= 3
-  if (tutorial) {
-    // One blank per row, two rows apart: no crossings, nothing touches.
-    const candidate = applyLayout(level, islands)
-    const errs = validateLevel(candidate).errors
-    if (!errs.length) return { level: candidate, problems: [] }
-    return { level, problems: errs.map((e) => `[${e.code}] ${e.message}`) }
-  }
-  const hints = safeCrossingHints(level)
-  const why = nodes > NODE_LIMIT
-    ? `search stopped after ${NODE_LIMIT} steps; try fewer or shorter blanks`
-    : 'no placement links every blank with valid crossings and distractors; change an answer so it shares letters with another, or change distractors that match the answer at the crossing letters'
-  return { level, problems: [why, ...hints] }
+  return best ? best.level : null
 }
 
 /**
