@@ -28,7 +28,8 @@
         "fastapi-react-scaffold"
       ],
       "dependsOn": [],
-      "issue": null
+      "issue": 1,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/1"
     },
     {
       "id": "S-02",
@@ -54,7 +55,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 2,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/2"
     },
     {
       "id": "S-03",
@@ -84,7 +86,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 3,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/3"
     },
     {
       "id": "S-04",
@@ -120,7 +123,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 4,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/4"
     },
     {
       "id": "S-05",
@@ -156,7 +160,8 @@
       "dependsOn": [
         "S-04"
       ],
-      "issue": null
+      "issue": 5,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/5"
     },
     {
       "id": "S-06",
@@ -184,7 +189,8 @@
       "dependsOn": [
         "S-05"
       ],
-      "issue": null
+      "issue": 6,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/6"
     },
     {
       "id": "S-07",
@@ -210,7 +216,8 @@
         "S-02",
         "S-05"
       ],
-      "issue": null
+      "issue": 7,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/7"
     },
     {
       "id": "S-08",
@@ -237,7 +244,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 8,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/8"
     },
     {
       "id": "S-09",
@@ -270,7 +278,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 9,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/9"
     },
     {
       "id": "S-10",
@@ -303,7 +312,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 10,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/10"
     },
     {
       "id": "S-11",
@@ -336,7 +346,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 11,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/11"
     },
     {
       "id": "S-12",
@@ -369,7 +380,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 12,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/12"
     },
     {
       "id": "S-13",
@@ -402,7 +414,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 13,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/13"
     },
     {
       "id": "S-14",
@@ -437,7 +450,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 14,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/14"
     },
     {
       "id": "S-15",
@@ -468,7 +482,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 15,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/15"
     },
     {
       "id": "S-16",
@@ -495,7 +510,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 16,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/16"
     },
     {
       "id": "S-17",
@@ -523,7 +539,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 17,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/17"
     },
     {
       "id": "S-18",
@@ -550,7 +567,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 18,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/18"
     },
     {
       "id": "S-19",
@@ -583,7 +601,8 @@
         "S-17",
         "S-18"
       ],
-      "issue": null
+      "issue": 19,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/19"
     },
     {
       "id": "S-20",
@@ -613,7 +632,8 @@
       "dependsOn": [
         "S-19"
       ],
-      "issue": null
+      "issue": 20,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/20"
     },
     {
       "id": "S-21",
@@ -649,7 +669,8 @@
       "dependsOn": [
         "S-14"
       ],
-      "issue": null
+      "issue": 21,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/21"
     },
     {
       "id": "S-22",
@@ -676,7 +697,8 @@
       "dependsOn": [
         "S-08"
       ],
-      "issue": null
+      "issue": 22,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/22"
     },
     {
       "id": "S-23",
@@ -714,7 +736,8 @@
         "S-01",
         "S-14"
       ],
-      "issue": null
+      "issue": 23,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/23"
     },
     {
       "id": "S-24",
@@ -757,7 +780,8 @@
         "S-21",
         "S-23"
       ],
-      "issue": null
+      "issue": 24,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/24"
     },
     {
       "id": "S-25",
@@ -785,7 +809,8 @@
       "dependsOn": [
         "S-24"
       ],
-      "issue": null
+      "issue": 25,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/25"
     },
     {
       "id": "S-26",
@@ -812,7 +837,8 @@
         "S-24",
         "S-09"
       ],
-      "issue": null
+      "issue": 26,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/26"
     },
     {
       "id": "S-27",
@@ -840,7 +866,8 @@
         "S-22",
         "S-23"
       ],
-      "issue": null
+      "issue": 27,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/27"
     },
     {
       "id": "S-28",
@@ -868,7 +895,8 @@
       "dependsOn": [
         "S-23"
       ],
-      "issue": null
+      "issue": 28,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/28"
     },
     {
       "id": "S-29",
@@ -905,7 +933,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 29,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/29"
     },
     {
       "id": "S-30",
@@ -937,7 +966,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 30,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/30"
     },
     {
       "id": "S-31",
@@ -971,7 +1001,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 31,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/31"
     },
     {
       "id": "S-32",
@@ -1002,7 +1033,8 @@
       "dependsOn": [
         "S-30"
       ],
-      "issue": null
+      "issue": 32,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/32"
     },
     {
       "id": "S-33",
@@ -1030,7 +1062,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 33,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/33"
     },
     {
       "id": "S-34",
@@ -1061,7 +1094,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 34,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/34"
     },
     {
       "id": "S-35",
@@ -1096,7 +1130,8 @@
         "S-33",
         "S-34"
       ],
-      "issue": null
+      "issue": 35,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/35"
     },
     {
       "id": "S-36",
@@ -1135,7 +1170,8 @@
         "S-31",
         "S-32"
       ],
-      "issue": null
+      "issue": 36,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/36"
     },
     {
       "id": "S-37",
@@ -1171,7 +1207,8 @@
         "S-36",
         "S-38"
       ],
-      "issue": null
+      "issue": 38,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/38"
     },
     {
       "id": "S-38",
@@ -1202,7 +1239,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 37,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/37"
     },
     {
       "id": "S-39",
@@ -1231,7 +1269,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 39,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/39"
     },
     {
       "id": "S-40",
@@ -1262,7 +1301,8 @@
         "S-28",
         "S-35"
       ],
-      "issue": null
+      "issue": 40,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/40"
     },
     {
       "id": "S-41",
@@ -1294,7 +1334,8 @@
         "S-28",
         "S-36"
       ],
-      "issue": null
+      "issue": 41,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/41"
     },
     {
       "id": "S-42",
@@ -1326,7 +1367,8 @@
         "S-41",
         "S-38"
       ],
-      "issue": null
+      "issue": 42,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/42"
     },
     {
       "id": "S-43",
@@ -1363,7 +1405,8 @@
         "S-26",
         "S-36"
       ],
-      "issue": null
+      "issue": 43,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/43"
     },
     {
       "id": "S-44",
@@ -1397,7 +1440,8 @@
         "S-25",
         "S-37"
       ],
-      "issue": null
+      "issue": 44,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/44"
     },
     {
       "id": "S-45",
@@ -1427,7 +1471,8 @@
         "S-24",
         "S-41"
       ],
-      "issue": null
+      "issue": 45,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/45"
     },
     {
       "id": "S-46",
@@ -1457,7 +1502,8 @@
         "S-43",
         "S-44"
       ],
-      "issue": null
+      "issue": 46,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/46"
     },
     {
       "id": "S-47",
@@ -1486,7 +1532,8 @@
       "dependsOn": [
         "S-46"
       ],
-      "issue": null
+      "issue": 47,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/47"
     },
     {
       "id": "S-48",
@@ -1514,7 +1561,8 @@
         "S-47",
         "S-45"
       ],
-      "issue": null
+      "issue": 48,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/48"
     }
   ]
 }
