@@ -27,7 +27,7 @@ Difficulty must not fall from one world to the next. Inside a world it rises slo
 | w4 | B1 | present perfect, first conditional, *should/must/have to*, common phrasal verbs | environment, technology, work, plans, opinions | 6–7 | 12 x 12 | 10–14 | 1 |
 | w5 | B1–B2 | second conditional, passive, relative clauses, collocations, linking words | culture, science, history, media, describing change | 7–8 | 13 x 13 | 12–16 | 1 |
 
-Levels 1 to 3 of world 1 teach the game. They may have blanks with no crossing. From level 4, every level has at least one crossing, and all blanks are linked into one group.
+Every level in every world has at least one crossing. Levels 1 to 3 of world 1 teach the game: level 1 has one simple crossing, and levels 2 and 3 build up gently to one or two crossings. Only these three levels may have a blank that is not linked to the others. From level 4, all blanks are linked into one group.
 
 ## Sentences
 
@@ -43,6 +43,7 @@ Levels 1 to 3 of world 1 teach the game. They may have blanks with no crossing. 
 - 2 or 3 distractors per blank (3 or 4 options in total).
 - **Same length as the answer.** The slot boxes show the length, so a different length gives the answer away.
 - **Crossing rule:** if the blank crosses another blank, every distractor must have a different letter from the answer in at least one crossing cell. The validator checks this.
+- **No answer leak:** an answer must not appear as a plain word in any sentence of the same level. The validator checks this (`answer-leak`).
 - **Similarity rises with the world:**
   - w1: distractors are clearly wrong by meaning (*tea / tie / toy*).
   - w2–w3: some are the right word class but the wrong meaning (*bridge / bright*).
