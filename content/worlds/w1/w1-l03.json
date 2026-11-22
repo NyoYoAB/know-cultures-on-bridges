@@ -1,0 +1,92 @@
+{
+  "id": "w1-l03",
+  "world": "w1",
+  "order": 3,
+  "cefr": "A1",
+  "title": "The Tea House",
+  "hints": 3,
+  "grid": {
+    "cols": 6,
+    "rows": 4
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "My mother has a {b1} teapot.",
+      "bridge": "covered-wind-rain"
+    },
+    {
+      "id": "s2",
+      "text": "Be careful! The {b2} is hot.",
+      "bridge": "covered-wind-rain"
+    },
+    {
+      "id": "s3",
+      "text": "We eat {b3} with chopsticks.",
+      "bridge": "covered-wind-rain"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "blue",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "blue",
+        "jump",
+        "sing"
+      ],
+      "explain": {
+        "jump": "\"Jump\" is something you do. Here we need a colour.",
+        "sing": "\"Sing\" is something you do. Here we need a colour."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "cup",
+      "dir": "across",
+      "row": 2,
+      "col": 3,
+      "options": [
+        "cup",
+        "sit",
+        "eat"
+      ],
+      "explain": {
+        "sit": "\"Sit\" is something you do. Here we need a thing.",
+        "eat": "\"Eat\" is something you do. Here we need a thing."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "rice",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "rice",
+        "book",
+        "song"
+      ],
+      "explain": {
+        "book": "You read a book. You cannot eat it.",
+        "song": "A song is music. You cannot eat it."
+      }
+    }
+  ],
+  "fact": {
+    "text": "People use chopsticks in China, Japan, Korea and Vietnam.",
+    "source": "Chopsticks, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chopsticks",
+    "quote": "the \"chopsticks cultural sphere\", consisting of China, Japan, Korea, and Vietnam.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-20"
+  }
+}

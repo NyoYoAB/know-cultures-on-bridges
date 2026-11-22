@@ -10,7 +10,7 @@ import { findLevelFiles, pathProblems, validateFiles, validateLevel } from './va
 const fx = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures')
 const codes = (r) => new Set(r.errors.map((e) => e.code))
 
-test('valid fixtures pass, including a tutorial level with no crossing', () => {
+test('valid fixtures pass, including a tutorial level with an unlinked blank', () => {
   const r = validateFiles(findLevelFiles([path.join(fx, 'valid')]))
   assert.equal(r.count, 2)
   assert.deepEqual(r.errors, [])
@@ -20,6 +20,7 @@ const cases = {
   schema: 'schema', id: 'id', answer: 'answer', 'distractor-length': 'distractor-length', explain: 'explain',
   grid: 'grid', 'crossing-letter': 'crossing-letter', 'grid-touch': 'grid', crossing: 'crossing',
   'distractor-crossing': 'distractor-crossing', cefr: 'cefr',
+  'tutorial-no-crossing': 'crossing', 'answer-leak': 'answer-leak', bridge: 'bridge',
 }
 for (const [file, code] of Object.entries(cases)) {
   test(`invalid/${file}.json fails with [${code}]`, () => {
@@ -80,4 +81,16 @@ test('release mode fails when it checks 0 files; normal mode only warns', () => 
 test('the CLI exits 0 for valid fixtures and 1 for an invalid one', () => {
   assert.equal(run(path.join(fx, 'valid')).status, 0)
   assert.equal(run(path.join(fx, 'invalid', 'cefr.json')).status, 1)
+})
+
+test('facts: verified needs url, quote and date; release needs verified facts', () => {
+  const base = JSON.parse(fs.readFileSync(path.join(fx, 'valid', 'w1-l04.json'), 'utf8'))
+  const approved = { ...base, review: { status: 'approved', editor: 'user', date: '2026-11-20' } }
+  assert.ok(codes({ errors: validateLevel(approved, { release: true }).errors }).has('fact'))
+  const halfVerified = { ...approved, fact: { ...base.fact, status: 'verified' } }
+  assert.ok(validateLevel(halfVerified).errors.some((e) => e.code === 'fact'))
+  const verified = { ...approved, fact: { ...base.fact, status: 'verified', url: 'https://en.wikipedia.org/wiki/Bridge', quote: 'A bridge is a structure built to span a gap.', checked: '2026-11-20' } }
+  assert.deepEqual(validateLevel(verified, { release: true }).errors, [])
+  const noStatus = { ...base, fact: { text: base.fact.text, source: base.fact.source } }
+  assert.ok(validateLevel(noStatus).errors.some((e) => e.code === 'schema'))
 })

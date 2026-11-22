@@ -1,0 +1,113 @@
+{
+  "id": "w1-l08",
+  "world": "w1",
+  "order": 8,
+  "cefr": "A1",
+  "title": "Under the Covered Bridge",
+  "hints": 3,
+  "grid": {
+    "cols": 7,
+    "rows": 5
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The bridge has a {b1}.",
+      "bridge": "covered-wind-rain"
+    },
+    {
+      "id": "s2",
+      "text": "It is {b2} and dry inside.",
+      "bridge": "covered-wind-rain"
+    },
+    {
+      "id": "s3",
+      "text": "People {b3} here when it rains.",
+      "bridge": "covered-wind-rain"
+    },
+    {
+      "id": "s4",
+      "text": "The {b4} is sunny today.",
+      "bridge": "covered-wind-rain"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "roof",
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "options": [
+        "roof",
+        "sing",
+        "slow"
+      ],
+      "explain": {
+        "sing": "\"Sing\" is a verb. Here we need a thing.",
+        "slow": "\"Slow\" is an adjective. Here we need a thing."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "warm",
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "warm",
+        "jump",
+        "milk"
+      ],
+      "explain": {
+        "jump": "\"Jump\" is a verb. Here we need an adjective.",
+        "milk": "Milk is a drink. Here we need an adjective."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "wait",
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "wait",
+        "blue",
+        "cold"
+      ],
+      "explain": {
+        "blue": "Blue is a colour. Here we need a verb.",
+        "cold": "\"Cold\" is an adjective. Here we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "weather",
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "weather",
+        "quickly",
+        "sixteen"
+      ],
+      "explain": {
+        "quickly": "\"Quickly\" tells us how. Here we need a thing.",
+        "sixteen": "Sixteen is a number. Here we need a thing."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The word origami is Japanese, but people all over the world fold paper.",
+    "source": "Origami, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Origami",
+    "quote": "Although the word origami has Japanese roots, the practice itself is universal and its origin remains unknown.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-20"
+  }
+}

@@ -82,7 +82,72 @@ Previews: a preview URL is not in `CORS_ORIGINS`. Preview deploys give guest pla
 
 ## Mobile builds (S-41, S-42)
 
-Not written yet. The signing secret names are in `architecture.md`, section Deployment. They live in GitHub, never in Git.
+Workflow: `.github/workflows/mobile.yml`. Store text and forms: `docs/store/`.
+
+### How it runs
+
+| Trigger | Result |
+| :--- | :--- |
+| Push a tag `v*` | Builds a signed Android AAB and an iOS archive. Uploads to the Play internal track (draft) and to TestFlight. |
+| Run by hand with **unsigned** on (default) | Builds both projects with no signing and no upload. Use it to check the build. No secret is needed. |
+| Run by hand with **unsigned** off | Same as a tag run. |
+
+A signed run first checks that every secret below exists. It fails and lists the missing names. Nobody has run the signed path on a real account yet. Run the unsigned build first, then a tag on a test version.
+
+Recommended: create the GitHub environment `mobile-release` with a required reviewer, and use it for tag runs. The user decides.
+
+### Secrets (GitHub, Settings, Secrets and variables, Actions)
+
+| Name | Content |
+| :--- | :--- |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore file, base64 |
+| `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` | Keystore password, key alias, key password |
+| `PLAY_SERVICE_ACCOUNT_JSON` | Google Play API service account key (JSON text) |
+| `IOS_CERTIFICATE_P12` | Apple Distribution certificate, base64 |
+| `IOS_CERTIFICATE_PASSWORD` | Password of the .p12 file |
+| `IOS_PROFILE` | App Store provisioning profile, base64 |
+| `IOS_TEAM_ID` | Apple team ID |
+| `APPSTORE_CONNECT_API_KEY` | App Store Connect API key (.p8 file), base64 |
+| `APPSTORE_CONNECT_KEY_ID`, `APPSTORE_CONNECT_ISSUER_ID` | Key ID and issuer ID of that API key |
+
+### Variables (not secret)
+
+| Name | Content |
+| :--- | :--- |
+| `VITE_API_URL` | Full Render API origin. The apps have no web host rewrite. |
+| `ANDROID_PACKAGE_NAME` | Final Android application ID |
+| `IOS_BUNDLE_ID` | Final iOS bundle ID |
+
+### The sign-in URL scheme
+
+After sign-in, the browser returns the player to the app with a link `<scheme>://auth/...`. The app accepts only links that start with `<scheme>://auth/`. The scheme must be the same in four places. Change all four together when the user picks the final scheme. Today the value is the placeholder `com.example.knowcultures`.
+
+| Place | Setting |
+| :--- | :--- |
+| Render | `APP_DEEP_LINK_URL` = `<scheme>://auth` |
+| Frontend build | `VITE_APP_SCHEME` = `<scheme>` (overrides `appScheme` in `frontend/src/config/config.js`). Set it as a GitHub variable for the store builds. |
+| Android | `android:scheme` in the intent filter of `frontend/android/app/src/main/AndroidManifest.xml` |
+| iOS | `CFBundleURLSchemes` in `frontend/ios/App/App/Info.plist` |
+
+The app ID (`appId` in `frontend/capacitor.config.json`, `ANDROID_PACKAGE_NAME`, `IOS_BUNDLE_ID`) is a separate choice and also changes before the first upload. A scheme that equals the app ID is unique, so use that.
+
+### User tasks before the first store build
+
+| Task | Where |
+| :--- | :--- |
+| Choose the final app ID and the sign-in URL scheme. Today both are the placeholder `com.example.knowcultures` in `frontend/capacitor.config.json`, `AndroidManifest.xml` and `Info.plist`. The scheme goes in the four places in the table above. | Repository (one PR) and Render |
+| Create the Apple Developer and Google Play developer accounts. | Apple, Google |
+| Create the app records in App Store Connect and Play Console. | Apple, Google |
+| Create the upload keystore. Keep a backup. Never commit it. | User machine |
+| Add the secrets and variables above. | GitHub |
+| Add `https://localhost` and `capacitor://localhost` to `CORS_ORIGINS` on Render. | Render dashboard |
+| Fill every `[OWNER TO CONFIRM: ...]` in `docs/store/`: legal name, support contact, policy and deletion URLs, copyright. | `docs/store/` |
+| Add icons, splash screen and screenshots (UI developer). | `frontend/`, `docs/store/` |
+| Test on a real Android phone and a real iPhone (S-45). | Devices |
+
+### Rollback
+
+Play: halt the staged rollout, then release the previous build. App Store: remove the new version from sale or stop the phased release, then submit the previous build. A content fix needs a new web deploy and a new store build.
 
 ## User tasks before sign-in works
 

@@ -4,6 +4,7 @@
 //   engine.loadWorld('w1')              // Promise: resolves when the cross-fade ends
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
+//   engine.playSignature() / engine.stopSignature()   // the end-of-world moment (lanterns, rainbow, ...)
 //   engine.lightPlank(blankId) / engine.resetPlanks()
 //   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
@@ -296,6 +297,10 @@ export async function createSceneEngine(container, options = {}) {
     lightPlank: (blankId) => current?.bridge.lightPlank?.(blankId) ?? Promise.resolve(),
     /** Empty all planks again (replay). */
     resetPlanks: () => current?.bridge.resetPlanks?.(),
+
+    /** Play the signature moment of the current world (end of level 10). Resolves when it ends. */
+    playSignature: () => current?.effects?.signature?.play() ?? Promise.resolve(),
+    stopSignature: () => current?.effects?.signature?.stop(),
 
     stumble: () => current?.character.stumble() ?? Promise.resolve(),
     celebrate: () => current?.character.celebrate() ?? Promise.resolve(),

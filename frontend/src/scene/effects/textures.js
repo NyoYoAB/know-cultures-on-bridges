@@ -26,6 +26,15 @@ export function makeParticleTextures(PIXI, renderer) {
   out.drop = renderer.generateTexture({ target: drop, resolution: 1, antialias: true })
   drop.destroy()
 
+  // Paper lantern: a rounded body with a bright core and dark caps.
+  const lan = new PIXI.Graphics()
+  lan.roundRect(-15, -20, 30, 40, 11).fill(0xffffff).stroke({ width: 2, color: 0x8a5a2a, alpha: 0.5 })
+  lan.rect(-9, -24, 18, 5).fill(0x6b4423)
+  lan.rect(-9, 19, 18, 5).fill(0x6b4423)
+  lan.ellipse(0, 0, 6, 11).fill({ color: 0xfff1b0, alpha: 0.85 })
+  out.lantern = renderer.generateTexture({ target: lan, resolution: 1, antialias: true })
+  lan.destroy()
+
   out.mote = softDisc(PIXI, renderer, 9, 5)
   out.flake = softDisc(PIXI, renderer, 8, 4)
   out.glow = softDisc(PIXI, renderer, 22, 9)

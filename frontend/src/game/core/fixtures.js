@@ -30,7 +30,7 @@ export function sampleLevel() {
       { id: 'b3', answer: 'boat', dir: 'down', row: 1, col: 0, options: ['boat', 'coat', 'goat', 'moat'],
         explain: { coat: 'A coat is clothes.', goat: 'A goat is an animal.', moat: 'A moat is water around a castle.' } },
     ],
-    fact: { text: 'Some old bridges have lanterns.', source: 'World bible, w1' },
+    fact: { text: 'Some old bridges have lanterns.', source: 'World bible, w1', status: 'unverified' },
     review: { status: 'draft', editor: null, date: null },
   }
 }
