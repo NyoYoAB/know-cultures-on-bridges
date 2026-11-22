@@ -23,7 +23,7 @@ export function BlankButton({ blank, active = false, disabled = false, onSelect 
       disabled={disabled}
       onClick={() => onSelect?.(id)}
     >
-      <span className="kc-blank__slots" aria-hidden="true">
+      <span className="kc-blank__slots" aria-hidden="true" style={{ '--kc-len': length }}>
         {Array.from({ length }, (_, i) => (
           <span key={i} className="kc-slot" data-known={shown[i] ? 'true' : undefined} data-crossing={crossings.includes(i) || undefined}>
             {shown[i] ?? ''}

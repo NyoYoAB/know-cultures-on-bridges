@@ -1,0 +1,113 @@
+{
+  "id": "w2-l02",
+  "world": "w2",
+  "order": 2,
+  "cefr": "A1",
+  "title": "At the Café",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Omar {b1} coffee every morning at the café.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s2",
+      "text": "The waiter is {b2} three cups on a tray.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s3",
+      "text": "Can I have a {b3} of water, please?",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s4",
+      "text": "The café is {b4} the bridge.",
+      "bridge": "canal-step"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "drinks",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "drinks",
+        "thinks",
+        "drives"
+      ],
+      "explain": {
+        "thinks": "You think about things. You cannot think coffee.",
+        "drives": "You drive a car, not coffee."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "carrying",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "carrying",
+        "climbing",
+        "worrying"
+      ],
+      "explain": {
+        "climbing": "You climb a tree or stairs, not cups.",
+        "worrying": "You worry about things. You cannot worry cups on a tray."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "glass",
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "glass",
+        "globe",
+        "glove"
+      ],
+      "explain": {
+        "globe": "A globe is a round map of the world. You do not drink from it.",
+        "glove": "A glove is for your hand. You do not drink from it."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "near",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "near",
+        "neat",
+        "next"
+      ],
+      "explain": {
+        "neat": "\"Neat\" means tidy. \"Near\" tells us where.",
+        "next": "We say \"next to the bridge\". Without \"to\", we say \"near\"."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Modern pizza comes from Naples, a city in Italy.",
+    "source": "Pizza, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pizza",
+    "quote": "Modern pizza evolved from similar flatbread dishes in Naples, Italy, in the 18th or early 19th century.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

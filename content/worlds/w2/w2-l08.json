@@ -1,0 +1,134 @@
+{
+  "id": "w2-l08",
+  "world": "w2",
+  "order": 8,
+  "cefr": "A2",
+  "title": "Lost in the City",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "I need a train. Where is the {b1}?",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s2",
+      "text": "Turn {b2} at the big tower.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s3",
+      "text": "The museum is {b3} the bank and the park.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s4",
+      "text": "I am {b4} and I cannot find my hotel.",
+      "bridge": "stone-arch-roman"
+    },
+    {
+      "id": "s5",
+      "text": "The hotel is {b5} the old bridge.",
+      "bridge": "stone-arch-roman"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "station",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "station",
+        "holiday",
+        "sweater"
+      ],
+      "explain": {
+        "holiday": "A holiday is a time with no work. It is not a place.",
+        "sweater": "A sweater is warm clothes. It is not a place."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "left",
+      "dir": "down",
+      "row": 2,
+      "col": 6,
+      "options": [
+        "left",
+        "lift",
+        "blue"
+      ],
+      "explain": {
+        "lift": "A lift carries people up and down. You turn left or right.",
+        "blue": "Blue is a colour. You turn left or right."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "between",
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "options": [
+        "between",
+        "beneath",
+        "because"
+      ],
+      "explain": {
+        "beneath": "\"Beneath\" means under one thing. With two places, we say \"between\".",
+        "because": "\"Because\" gives a reason. \"Between\" tells us where."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "lost",
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "lost",
+        "loud",
+        "lazy"
+      ],
+      "explain": {
+        "loud": "Loud is about noise. It does not explain why you cannot find the hotel.",
+        "lazy": "Lazy means you do not want to work. It does not explain why you cannot find the hotel."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "opposite",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "opposite",
+        "upstairs",
+        "downhill"
+      ],
+      "explain": {
+        "upstairs": "\"Upstairs\" means on a higher floor. It does not tell us where the hotel is next to the bridge.",
+        "downhill": "We say \"downhill from\" a place. \"Opposite\" tells us the hotel is across from the bridge."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Work on Charles Bridge started in 1357.",
+    "source": "Charles Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Charles_Bridge",
+    "quote": "Its construction started in 1357 under the auspices of King Charles IV",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

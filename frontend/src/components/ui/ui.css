@@ -31,7 +31,7 @@
 .kc-btn:hover:not(:disabled) { background: var(--btn-hover, var(--btn-bg)); transform: translateY(-1px); }
 .kc-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.22); }
 .kc-btn:focus-visible { border-radius: var(--radius-pill); }
-.kc-btn__label { overflow-wrap: anywhere; }
+.kc-btn__label { overflow-wrap: break-word; }
 
 .kc-btn--primary { --btn-hover: var(--c-primary-hover); }
 .kc-btn--lantern { --btn-bg: var(--c-lantern); --btn-fg: var(--c-on-lantern); --btn-hover: #8a3109; }

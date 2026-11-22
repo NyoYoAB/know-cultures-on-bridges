@@ -23,7 +23,7 @@ function gradient(PIXI, top, bottom) {
   })
 }
 
-export function buildLayer(PIXI, def, palette) {
+export function buildLayer(PIXI, def, palette, art = null) {
   const c = new PIXI.Container()
   c.label = `layer:${def.kind}`
   const g = new PIXI.Graphics()
@@ -32,6 +32,11 @@ export function buildLayer(PIXI, def, palette) {
   if (def.kind === 'sky') {
     g.rect(LAYER_X0, 0, LAYER_WIDTH, DESIGN.height).fill(gradient(PIXI, palette.skyTop, palette.skyBottom))
     // Sun, moon, clouds and stars are added by the effects module (S-16).
+  } else if (def.kind === 'ridge' && art) {
+    // Art tile (WebP): repeats across the layer. Its size on screen is the design size.
+    const tile = new PIXI.TilingSprite({ texture: art.texture, width: LAYER_WIDTH, height: art.height })
+    tile.position.set(LAYER_X0, art.y)
+    c.addChild(tile)
   } else if (def.kind === 'ridge') {
     const pts = 56
     const ys = ridgeline(def.seed, pts, def.base, def.amp)

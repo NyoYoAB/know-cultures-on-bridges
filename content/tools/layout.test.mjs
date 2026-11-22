@@ -54,12 +54,22 @@ test('explains why no placement exists when words share no letters', () => {
   assert.ok(problems.some((p) => /"gift" can cross only at/.test(p)))
 })
 
-test('puts tutorial blanks on separate rows when they cannot cross', () => {
+test('tutorial: links the blanks that can cross and puts the others on their own rows', () => {
   const base = load('valid/w1-l01.json')
-  const lvl = draft({ ...base, blanks: base.blanks.map((b, i) => (i === 0 ? { ...b, answer: 'cup', options: ['cup', 'cap', 'cop'], explain: { cap: 'x x x', cop: 'x x x' } } : b)) })
+  const lvl = draft({ ...base, blanks: base.blanks.map((b, i) => (i === 2 ? { ...b, answer: 'cup', options: ['cup', 'cap', 'cop'], explain: { cap: 'x x x', cop: 'x x x' } } : b)) })
   const { level, problems } = layoutLevel(lvl)
   assert.deepEqual(problems, [])
   assert.deepEqual(validateLevel(level).errors, [])
+  const cup = level.blanks.find((b) => b.answer === 'cup')
+  const others = level.blanks.filter((b) => b.answer !== 'cup')
+  assert.ok(others.every((b) => cup.row > (b.dir === 'down' ? b.row + b.answer.length - 1 : b.row)), 'the unlinked blank is below the group')
+})
+
+test('tutorial: reports FR-01 when no two blanks can cross', () => {
+  const base = load('valid/w1-l01.json')
+  const lvl = draft({ ...base, blanks: base.blanks.map((b, i) => (i === 0 ? { ...b, answer: 'cup', options: ['cup', 'cap', 'cop'], explain: { cap: 'x x x', cop: 'x x x' } } : i === 2 ? { ...b, answer: 'sofa', options: ['sofa', 'soft', 'sora'], explain: { soft: 'x x x', sora: 'x x x' } } : b)) })
+  const { problems } = layoutLevel(lvl)
+  assert.match(problems[0], /at least one crossing/)
 })
 
 test('reports content errors instead of a layout failure', () => {

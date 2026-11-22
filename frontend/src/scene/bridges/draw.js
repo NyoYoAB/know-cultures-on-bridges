@@ -42,13 +42,18 @@ function stroke(g, line, width, color) {
   g.stroke({ width, color, cap: 'round', join: 'round' })
 }
 
-function archHole(cx, baseY, rx, ry, n = 28) {
+/** Arch opening: a half ellipse on top, straight sides down to `down` (the opening is open to the water). */
+function archHole(cx, baseY, rx, ry, down, n = 28) {
   const poly = []
   for (let i = 0; i <= n; i++) {
     const a = Math.PI - (i / n) * Math.PI
     poly.push(cx + Math.cos(a) * rx, baseY - Math.sin(a) * ry)
   }
-  return poly
+  poly.push(cx + rx, down, cx - rx, down)
+  // Opposite winding to the outer shape, so the triangulation cuts a clean hole.
+  const rev = []
+  for (let i = poly.length - 2; i >= 0; i -= 2) rev.push(poly[i], poly[i + 1])
+  return rev
 }
 
 export function drawBridge(PIXI, type, palette, layers) {
@@ -65,7 +70,7 @@ export function drawBridge(PIXI, type, palette, layers) {
   if (type === 'stone-arch') {
     const top = pts(type).map(([x, y]) => [x, y + 24])
     const poly = [...top.flatMap(([x, y]) => [x, y]), X1 + 40, BOTTOM, X0 - 40, BOTTOM]
-    const hole = archHole((X0 + X1) / 2, WATERLINE + 60, DECK.width * 0.36, 230)
+    const hole = archHole((X0 + X1) / 2, WATERLINE + 60, DECK.width * 0.36, 230, BOTTOM - 20)
     supports.poly(poly).fill(c.main)
     supports.poly(hole).cut()
     supports.poly(poly).stroke({ width: 3, color: c.ink })
@@ -80,7 +85,7 @@ export function drawBridge(PIXI, type, palette, layers) {
     const poly = [...top.flatMap(([x, y]) => [x, y]), X1 + 40, BOTTOM, X0 - 40, BOTTOM]
     const n = 5
     const span = DECK.width / n
-    const holes = Array.from({ length: n }, (_, i) => archHole(X0 + span * (i + 0.5), WATERLINE + 70, span * 0.36, 150))
+    const holes = Array.from({ length: n }, (_, i) => archHole(X0 + span * (i + 0.5), WATERLINE + 70, span * 0.36, 150, BOTTOM - 20))
     supports.poly(poly).fill(c.main)
     for (const h of holes) supports.poly(h).cut()
     supports.poly(poly).stroke({ width: 3, color: c.ink })

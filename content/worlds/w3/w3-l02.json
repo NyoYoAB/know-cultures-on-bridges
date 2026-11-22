@@ -1,0 +1,134 @@
+{
+  "id": "w3-l02",
+  "world": "w3",
+  "order": 2,
+  "cefr": "A2",
+  "title": "Down the Long River",
+  "hints": 2,
+  "grid": {
+    "cols": 8,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Kofi is going to {b1} down the river by boat.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s2",
+      "text": "The boat left the {b2} early in the morning.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s3",
+      "text": "This river is {b3} than any other river in Africa.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s4",
+      "text": "We saw crocodiles {b4} in the sun on the bank.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s5",
+      "text": "How much {b5} do we need for the boat ticket?",
+      "bridge": "ferry-dock"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "travel",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "travel",
+        "marvel",
+        "shovel"
+      ],
+      "explain": {
+        "marvel": "To marvel is to feel surprise at something great. You travel by boat.",
+        "shovel": "To shovel is to move earth with a tool. You travel by boat."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "port",
+      "dir": "across",
+      "row": 3,
+      "col": 3,
+      "options": [
+        "port",
+        "part",
+        "plan"
+      ],
+      "explain": {
+        "part": "A part is a piece of something. A boat leaves a port.",
+        "plan": "A plan is an idea for the future. A boat leaves a port."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "longer",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "longer",
+        "longed",
+        "lounge"
+      ],
+      "explain": {
+        "longed": "\"Longed\" is a verb, from \"long for\". Here we need \"longer\".",
+        "lounge": "A lounge is a room in a house. Here we need \"longer\"."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "sleeping",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "sleeping",
+        "sweeping",
+        "speaking"
+      ],
+      "explain": {
+        "sweeping": "You sweep a floor with a brush. Crocodiles do not sweep.",
+        "speaking": "Crocodiles cannot speak. They were resting in the sun."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "money",
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "options": [
+        "money",
+        "music",
+        "magic"
+      ],
+      "explain": {
+        "music": "You cannot pay with music. A ticket costs money.",
+        "magic": "Magic is in stories. A ticket costs money."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Many people say the Nile is the longest river in the world.",
+    "source": "Nile, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nile",
+    "quote": "At 7,088 kilometers (4,404 mi) long, it is the longest river in the world",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}
