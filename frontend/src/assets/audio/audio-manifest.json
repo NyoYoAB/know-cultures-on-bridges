@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "sampleRate": 44100,
+  "mp3DecoderDelaySamples": 1105,
+  "music": {
+    "w1": {
+      "file": "music-w1.mp3",
+      "title": "Dawn bridge",
+      "mood": "calm and bright, plucked strings and wind chimes",
+      "bpm": 60,
+      "key": "D major pentatonic",
+      "seconds": 32,
+      "loop": {
+        "startSec": 0.02506,
+        "durationSec": 32
+      },
+      "lufs": -23,
+      "peakDb": -2.8,
+      "bytes": 224280
+    },
+    "w2": {
+      "file": "music-w2.mp3",
+      "title": "Golden afternoon",
+      "mood": "warm, a gentle waltz with harp and music box",
+      "bpm": 96,
+      "key": "C major",
+      "seconds": 22.5,
+      "loop": {
+        "startSec": 0.02506,
+        "durationSec": 22.5
+      },
+      "lufs": -23,
+      "peakDb": -2.2,
+      "bytes": 158004
+    },
+    "w3": {
+      "file": "music-w3.mp3",
+      "title": "Sunset crossing",
+      "mood": "warm and rhythmic, thumb-piano patterns",
+      "bpm": 100,
+      "key": "A minor pentatonic",
+      "seconds": 28.8,
+      "loop": {
+        "startSec": 0.02506,
+        "durationSec": 28.8
+      },
+      "lufs": -23,
+      "peakDb": -4.4,
+      "bytes": 202104
+    },
+    "w4": {
+      "file": "music-w4.mp3",
+      "title": "Blue hour snow",
+      "mood": "quiet and wide, glass bells and felt piano",
+      "bpm": 56,
+      "key": "D Dorian",
+      "seconds": 34.286,
+      "loop": {
+        "startSec": 0.02506,
+        "durationSec": 34.28571
+      },
+      "lufs": -23,
+      "peakDb": -2.5,
+      "bytes": 240408
+    },
+    "w5": {
+      "file": "music-w5.mp3",
+      "title": "Monsoon night",
+      "mood": "deep and glowing, drone, lute and frame drum",
+      "bpm": 72,
+      "key": "D Hijaz",
+      "seconds": 33.333,
+      "loop": {
+        "startSec": 0.02506,
+        "durationSec": 33.33333
+      },
+      "lufs": -23,
+      "peakDb": -1.7,
+      "bytes": 233604
+    }
+  },
+  "sfx": {
+    "file": "sfx.mp3",
+    "sprite": {
+      "button": {
+        "startMs": 250,
+        "durationMs": 140,
+        "lufs": -21,
+        "peakDb": -3.7
+      },
+      "select": {
+        "startMs": 640,
+        "durationMs": 220,
+        "lufs": -20,
+        "peakDb": -3.6
+      },
+      "correct": {
+        "startMs": 1110,
+        "durationMs": 1000,
+        "lufs": -17,
+        "peakDb": -3.2
+      },
+      "wrong": {
+        "startMs": 2360,
+        "durationMs": 500,
+        "lufs": -20,
+        "peakDb": -8.3
+      },
+      "hint": {
+        "startMs": 3110,
+        "durationMs": 950,
+        "lufs": -19,
+        "peakDb": -7
+      },
+      "step": {
+        "startMs": 4310,
+        "durationMs": 160,
+        "lufs": -24,
+        "peakDb": -7.9
+      },
+      "sting": {
+        "startMs": 4720,
+        "durationMs": 2600,
+        "lufs": -16,
+        "peakDb": -1.7
+      },
+      "star": {
+        "startMs": 7570,
+        "durationMs": 1200,
+        "lufs": -18,
+        "peakDb": -6.1
+      },
+      "unlock": {
+        "startMs": 9020,
+        "durationMs": 1100,
+        "lufs": -18,
+        "peakDb": -3.4
+      }
+    },
+    "seconds": 10.37,
+    "bytes": 103968
+  }
+}
