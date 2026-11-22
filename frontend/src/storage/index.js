@@ -1,4 +1,4 @@
-import { kvGet, kvSet } from './kv.js'
+import { kvDel, kvGet, kvSet } from './kv.js'
 import { normalizeSettings, firstRunSettings } from './settings.js'
 import { EMPTY_PROGRESS } from './progress.js'
 
@@ -18,3 +18,8 @@ export async function hasSeenAgeNotice() {
   return (await kvGet('ageNoticeSeen')) === true
 }
 export const markAgeNoticeSeen = () => kvSet('ageNoticeSeen', true)
+
+// Mid-level state for resume (FR-16): saved after each answer, removed on completion.
+export const saveSession = (session) => kvSet('session:' + session.levelId, session)
+export const loadSession = (levelId) => kvGet('session:' + levelId)
+export const clearSession = (levelId) => kvDel('session:' + levelId)
