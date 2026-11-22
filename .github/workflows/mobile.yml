@@ -8,6 +8,7 @@ name: Mobile
 on:
   push:
     tags: ["v*"]
+    branches: ["story/41-capacitor"] # TEMP dry run, remove after
   workflow_dispatch:
     inputs:
       unsigned:
@@ -23,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SIGNED: ${{ github.event_name == 'push' || inputs.unsigned == false }}
+  SIGNED: ${{ github.ref_type == 'tag' || inputs.unsigned == false }}
   VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0-dev' }}
 
 jobs:
