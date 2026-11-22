@@ -15,6 +15,21 @@ export { BRIDGE_TYPES } from '../../game/core/bridges.js'
 
 const sq = (u) => 1 - (2 * u - 1) ** 2 // 0 at both ends, 1 in the middle
 
+// Canal steps: 3 levels up and 3 down, each rise happens over a short ramp (a smooth step) so the slope stays gentle.
+export const STEP = { height: 22, count: 3, ramp: 0.07 }
+const smoothstep = (a, b, t) => {
+  const x = Math.min(1, Math.max(0, (t - a) / (b - a)))
+  return x * x * (3 - 2 * x)
+}
+/** Number of steps climbed at u (0 at the ends, STEP.count on the top). */
+export function stepLevel(u) {
+  const half = u < 0.5 ? u : 1 - u
+  const span = 0.5 / (STEP.count + 0.5)
+  let level = 0
+  for (let i = 0; i < STEP.count; i++) level += smoothstep(span * (i + 0.5) - STEP.ramp / 2, span * (i + 0.5) + STEP.ramp / 2, half)
+  return level
+}
+
 /** Walking line offset at u in 0..1 along the deck. 0 at both ends: the bridge joins level ground. */
 export function profile(type, u) {
   const x = Math.min(1, Math.max(0, u))
@@ -28,9 +43,31 @@ export function profile(type, u) {
     case 'suspension':
       return -12 * sq(x)
     case 'wooden-zigzag':
-      return 0
     case 'covered-wooden':
+    case 'lantern-wood':
+    case 'covered-wood-alpine':
+    case 'drawbridge':
+    case 'ferry-dock':
+    case 'cable-stayed-city':
+    case 'steel-truss-rail':
+    case 'monsoon-causeway':
       return 0
+    case 'moon-arch':
+      return -120 * sq(x) // a high round arch
+    case 'canal-step':
+      return -STEP.height * stepLevel(x) // three steps up and three down, with short ramps so the character can walk
+    case 'steel-arch-falls':
+      return -10 * sq(x)
+    case 'grass-rope-andes':
+      return 74 * sq(x)
+    case 'log-forest':
+      return -10 * sq(x)
+    case 'many-arch-stone':
+      return -14 * sq(x)
+    case 'living-root':
+      return -30 * sq(x) + 5 * Math.sin(x * Math.PI * 6) * sq(x)
+    case 'lantern-boat':
+      return 6 * Math.sin(x * Math.PI * 8) * sq(x) ** 0.5 // boats bob a little
     default:
       throw new Error(`Unknown bridge type: ${type}`)
   }

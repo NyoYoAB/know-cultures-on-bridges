@@ -5,6 +5,7 @@
 //   engine.showBridge({ type, slots })  // Promise: resolves with anchor rectangles in CSS px
 //   engine.walkTo(anchorId)             // Promise: resolves on arrival
 //   engine.playSignature() / engine.stopSignature()   // the end-of-world moment (lanterns, rainbow, ...)
+//   engine.openBridge() / engine.closeBridge()   // drawbridge only
 //   engine.lightPlank(blankId) / engine.resetPlanks()
 //   engine.runTo(anchorId)              // the crossing run at the end of a level
 //   engine.stumble() / engine.celebrate()
@@ -295,6 +296,9 @@ export async function createSceneEngine(container, options = {}) {
 
     /** Light the plank of a filled blank (glow, bounce, check mark). Resolves when the effect ends. */
     lightPlank: (blankId) => current?.bridge.lightPlank?.(blankId) ?? Promise.resolve(),
+    /** Open or close the bridge if it moves (the drawbridge). Resolves when done. Other bridges ignore it. */
+    openBridge: () => current?.bridge.open?.() ?? Promise.resolve(),
+    closeBridge: () => current?.bridge.close?.() ?? Promise.resolve(),
     /** Empty all planks again (replay). */
     resetPlanks: () => current?.bridge.resetPlanks?.(),
 
