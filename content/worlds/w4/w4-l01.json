@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "The Q'eswachaka rope bridge in Peru is rebuilt every year.",
-    "source": "Q'eswachaka, English Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Q%27eswachaka",
-    "status": "unverified"
+    "text": "The Q'eswachaka rope bridge in Peru is renewed every year.",
+    "source": "Queshuachaca, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Queshuachaca",
+    "quote": "renewing the bridge annually, during the second week of June",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

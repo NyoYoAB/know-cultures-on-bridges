@@ -140,10 +140,12 @@
     }
   ],
   "fact": {
-    "text": "Potatoes were first grown in what is now Peru and Bolivia.",
+    "text": "People first grew potatoes as a crop in southern Peru and north-west Bolivia.",
     "source": "Potato, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Potato",
-    "status": "unverified"
+    "quote": "The potato was first domesticated in southern Peru and northwestern Bolivia",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

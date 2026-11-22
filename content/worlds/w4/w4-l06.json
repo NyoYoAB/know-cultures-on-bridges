@@ -164,7 +164,9 @@
     "text": "The Brooklyn Bridge in New York opened in 1883.",
     "source": "Brooklyn Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
-    "status": "unverified"
+    "quote": "Opened on May 24, 1883, the Brooklyn Bridge was the first fixed crossing of the East River",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

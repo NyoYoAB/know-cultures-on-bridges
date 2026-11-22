@@ -164,7 +164,9 @@
     "text": "The Amazon River carries more water than any other river in the world.",
     "source": "Amazon River, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Amazon_River",
-    "status": "unverified"
+    "quote": "largest river in the world by discharge volume of water",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

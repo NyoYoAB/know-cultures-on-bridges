@@ -164,7 +164,9 @@
     "text": "Lake Titicaca is a large lake in the Andes, on the border of Bolivia and Peru.",
     "source": "Lake Titicaca, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Lake_Titicaca",
-    "status": "unverified"
+    "quote": "is a large lake in the Andes mountains on the border of Bolivia and Peru",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

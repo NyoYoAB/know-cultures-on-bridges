@@ -143,7 +143,9 @@
     "text": "Coast redwoods are the tallest living trees on Earth.",
     "source": "Sequoia sempervirens, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
-    "status": "unverified"
+    "quote": "The species has produced the tallest living trees on Earth, reaching up to 116.22 m (381.3 ft) in height",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

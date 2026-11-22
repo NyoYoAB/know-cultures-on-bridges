@@ -161,10 +161,12 @@
     }
   ],
   "fact": {
-    "text": "The Inca road system in South America was about 40,000 kilometres long.",
+    "text": "The Inca road system was very long, perhaps about 40,000 kilometres.",
     "source": "Inca road system, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Inca_road_system",
-    "status": "unverified"
+    "quote": "It was about 40,000 kilometres (25,000 mi) long in total.",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

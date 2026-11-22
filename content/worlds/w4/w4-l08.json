@@ -164,7 +164,9 @@
     "text": "The Panama Canal links the Atlantic Ocean and the Pacific Ocean.",
     "source": "Panama Canal, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Panama_Canal",
-    "status": "unverified"
+    "quote": "is a conduit for maritime trade between the Atlantic Ocean and the Pacific Ocean",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

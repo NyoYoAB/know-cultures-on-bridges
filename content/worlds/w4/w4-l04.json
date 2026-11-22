@@ -143,7 +143,9 @@
     "text": "The Quebec Bridge in Canada has the longest cantilever bridge span in the world.",
     "source": "Quebec Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Quebec_Bridge",
-    "status": "unverified"
+    "quote": "still the longest cantilever bridge span in the world",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",

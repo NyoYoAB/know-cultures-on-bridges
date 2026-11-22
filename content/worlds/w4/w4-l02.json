@@ -143,7 +143,9 @@
     "text": "The Golden Gate Bridge in San Francisco opened in 1937.",
     "source": "Golden Gate Bridge, English Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
-    "status": "unverified"
+    "quote": "The bridge opened to the public on May 27, 1937",
+    "status": "verified",
+    "checked": "2026-11-21"
   },
   "review": {
     "status": "draft",
