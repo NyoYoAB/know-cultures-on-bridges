@@ -53,8 +53,8 @@ describe('trayView', () => {
 })
 
 describe('bridge helpers', () => {
-  it('maps a bible bridge id to an engine type', () => {
-    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'moon-arch' }).type).toBe('stone-arch')
+  it('passes a bridge id the engine knows through (F-23 made moon-arch its own type)', () => {
+    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'moon-arch' }).type).toBe('moon-arch')
     expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'rope' }).type).toBe('rope')
   })
 
