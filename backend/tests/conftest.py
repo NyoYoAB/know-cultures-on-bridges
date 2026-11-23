@@ -81,3 +81,15 @@ def fake_apple():
 @pytest.fixture
 def fake_mailer():
     return FakeMailer()
+
+
+@pytest.fixture(autouse=True)
+def fresh_signin_limits():
+    """The sign-in rate limiters live for the whole process. Each test starts with empty counters."""
+    from app.routers import auth_email, auth_google
+
+    auth_google.signin_per_ip.reset()
+    auth_email.reset_limits()
+    yield
+    auth_google.signin_per_ip.reset()
+    auth_email.reset_limits()
