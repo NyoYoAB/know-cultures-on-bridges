@@ -30,7 +30,8 @@
     "worlds2and3": "approved by user 2026-11-21 (all 20 levels)",
     "worktrees": "all git worktrees live in .worktrees/<name> inside the repo",
     "appleRevocation": "2026-11-23 user: re-confirm at deletion. No Apple token stored; delete flow takes a fresh Apple authorization code, exchanges it, revokes, then deletes. Revocation failure never blocks deletion (PII-free warning).",
-    "ciBilling": "2026-11-23: GitHub Actions blocked by billing. No merges until Organiser confirms CI runs; local test passes do not replace CI."
+    "ciBilling": "2026-11-23: GitHub Actions blocked by billing. No merges until Organiser confirms CI runs; local test passes do not replace CI.",
+    "moonArchOverlap": "2026-11-23: #105 merges first; then react rebases #101 and #106 and drops their copy of the moon-arch assertion in viewModel.test.js"
   },
   "prelaunchUserTodos": [
     "Buy a domain and set up an email sender, then set EMAIL_SIGNIN_ENABLED=true",
@@ -125,11 +126,10 @@
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "user: fix Actions billing; then merge in mergeOrder",
-    "test: queue done (all PASS); #106 after rebase; S-43 draft PR #110 needs #78 #82 #85 #89 merged first",
-    "architect: DONE S-32 revocation on #108 (b050767, 203 backend tests pass locally), privacy draft #109 (1be81f2), contract sent to react for #89; next: review PRs as test verdicts arrive, merge when CI runs",
-    "react: #106 rebase after #105; #89 Apple re-confirm step (409 apple_reconfirm_required, POST /api/me/delete/apple, /auth/deleted, /auth/delete-error, appleRevocation=skipped)",
-    "user: review #100, #102"
+    "Organiser: tell architect when CI runs, or relay approval of #100/#102",
+    "then architect merges in mergeOrder (green CI + test pass each)",
+    "after #105: react rebases #101 and #106 (drop duplicate moon-arch assertion), test re-checks",
+    "#110 (S-43) after #78 #82 #85 #89"
   ],
   "owners": {
     "react": "#106 drawbridge, #89 deletion screen (Apple re-confirm), rebases",
@@ -152,5 +152,6 @@
     "107": "PASS",
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
-  }
+  },
+  "status": "IDLE since 2026-11-23 ~17:00 UTC: CI blocked by billing (re-run of #105 at 16:53 UTC did not start). No new stories, no review cycles, no workflow triggers until the Organiser says CI runs or relays approval of worlds 4/5 (#100, #102)."
 }
