@@ -117,7 +117,8 @@
     109,
     103,
     100,
-    102
+    102,
+    110
   ],
   "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
   "releaseRisks": [
@@ -125,7 +126,7 @@
   ],
   "next": [
     "user: fix Actions billing; then merge in mergeOrder",
-    "test: local reviews #105 #101 #106 #78 #82 #85 #89 #104 #107 #108 #109 #103; finish and push S-43 (.worktrees/test-s43)",
+    "test: queue done (all PASS); #106 after rebase; S-43 draft PR #110 needs #78 #82 #85 #89 merged first",
     "architect: DONE S-32 revocation on #108 (b050767, 203 backend tests pass locally), privacy draft #109 (1be81f2), contract sent to react for #89; next: review PRs as test verdicts arrive, merge when CI runs",
     "react: #106 rebase after #105; #89 Apple re-confirm step (409 apple_reconfirm_required, POST /api/me/delete/apple, /auth/deleted, /auth/delete-error, appleRevocation=skipped)",
     "user: review #100, #102"
@@ -139,7 +140,16 @@
   "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval.",
   "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)",
   "testVerdicts": {
-    "89": "PASS 1a4a617; re-review pending for c34d717 (Apple step)",
+    "78": "PASS",
+    "82": "PASS",
+    "85": "PASS",
+    "89": "PASS c34d717 (Apple step)",
+    "101": "PASS (conflicts with #105 in viewModel.test.js; react updates #101 after #105 merges)",
+    "103": "PASS",
+    "104": "PASS",
+    "105": "PASS",
+    "106": "pending: react rebase after #105",
+    "107": "PASS",
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   }
