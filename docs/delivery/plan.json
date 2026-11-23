@@ -1014,7 +1014,9 @@
       "acceptance": [
         "Given the Apple flow with `form_post`, when the callback arrives, then the state and nonce are checked and the `id_token` is verified against Apple public keys (cached).",
         "Given a successful sign-in, then the identity is stored only as an HMAC of the Apple subject and a JWT returns as in the Google flow.",
-        "Given a forged or expired `id_token`, then sign-in fails with fixed text."
+        "Given a forged or expired `id_token`, then sign-in fails with fixed text.",
+        "Given a user with an Apple identity deletes the account, then the app asks for a fresh Sign in with Apple; the server exchanges that authorization code (ES256 client secret), revokes the refresh token (or access token) at Apple, and deletes the account in the same request. No Apple token is stored.",
+        "Given the Apple revocation fails, then the account is still deleted and a PII-free warning is logged. Users without an Apple identity see no change."
       ],
       "requirements": [
         "FR-10",
@@ -1025,7 +1027,9 @@
       "files": [
         "backend/app/routers/auth_apple.py",
         "backend/app/services/apple_auth.py",
-        "backend/tests/test_auth_apple.py"
+        "backend/tests/test_auth_apple.py",
+        "backend/app/routers/me.py",
+        "backend/tests/test_me_delete_apple.py"
       ],
       "skills": [
         "google-oauth-jwt-auth"
