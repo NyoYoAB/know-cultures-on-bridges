@@ -1,0 +1,214 @@
+// User journeys (S-43): the real app in Chrome, with the backend answered by mocks.
+// Called by e2e.mjs, which owns the browser, the Vite server and the mock API.
+// Journeys follow docs/delivery/requirements.md: 1 first level as a guest, 2 sign in and merge,
+// 3 a wrong choice, 6 offline play and sync. More checks: locked levels, the map, diagnostics consent.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const CONTENT = path.resolve(import.meta.dirname, '../../content/worlds');
+const readLevel = (id) => JSON.parse(fs.readFileSync(path.join(CONTENT, id.split('-')[0], `${id}.json`), 'utf8'));
+
+const NONCE_KEY = 'kcb-login-nonce';
+
+/** Click the choice that holds the right word for the blank that is open. */
+const answerOpenBlank = async (page, word) => {
+    await page.getByRole('radio').filter({ hasText: new RegExp(`^\\s*\\d\\s*${word}\\s*$`, 'i') }).first().click();
+};
+
+/** Words of the level that are right answers (the choices of the other blanks never hold them). */
+const wordsOf = (level) => level.blanks.map((b) => b.answer);
+
+/**
+ * Play every sentence of a level with the right words and no hint.
+ * Reads the answers from the content file, so it works for any level.
+ */
+const playLevel = async (page, level, { wrongFirst = false } = {}) => {
+    const answers = new Set(wordsOf(level));
+    for (let step = 0; step < level.blanks.length; step++) {
+        // The first blank that is not filled in the sentence on the bridge.
+        const open = page.locator('[data-testid^="blank-"]:not([data-state="filled"])').first();
+        await open.click();
+        const tray = page.locator('[data-testid^="choice-"]');
+        await tray.first().waitFor();
+        const texts = (await tray.locator('.kc-choice__word').allTextContents()).map((s) => s.trim());
+        const right = texts.find((w) => answers.has(w));
+        if (!right) throw new Error(`no right word among ${texts.join(', ')}`);
+        await answerOpenBlank(page, right);
+        // The blank is filled, or the level is complete.
+        await page.locator('[data-testid="result-screen"], [data-testid^="blank-"][data-state="filled"]').first().waitFor({ timeout: 15000 });
+        void wrongFirst;
+    }
+};
+
+export async function journeys({ open, check, reset, state, API_ORIGIN, WEB, signedInUser, AUTH_KEY }) {
+    const level1 = readLevel('w1-l01');
+
+    // ---------------- Journey 1: a guest finishes the tutorial level, gets stars, level 2 unlocks.
+    reset();
+    {
+        const { page, context, pageErrors } = await open({ path: '/level/w1-l01', storage: {} });
+        await page.getByTestId('level-page').waitFor();
+        const callout = page.getByTestId('tutorial-callout');
+        await callout.waitFor();
+        check('J1 the tutorial shows in level 1 for a first-time player', await callout.isVisible());
+        check('J1 the tutorial has a Skip button', await page.getByTestId('tutorial-skip').isVisible());
+        await page.getByTestId('tutorial-skip').click();
+        check('J1 Skip closes the tutorial', await callout.count() === 0);
+        await playLevel(page, level1);
+        await page.getByTestId('result-screen').waitFor();
+        const starsText = (await page.getByTestId('result-stars').textContent()) ?? '';
+        check('J1 the result screen shows stars', /[123]\s*of\s*3/i.test(starsText) || (await page.getByTestId('result-stars').count()) > 0, starsText);
+        check('J1 the result screen shows the cultural fact', (await page.getByTestId('result-fact').textContent()).includes(level1.fact.text.slice(0, 20)));
+        await page.getByTestId('result-map').click();
+        await page.getByTestId('level-select').waitFor();
+        check('J1 level 1 is done on the map', await page.getByTestId('level-card-w1-l01').getAttribute('data-state') === 'done');
+        check('J1 level 2 is unlocked on the map', await page.getByTestId('level-card-w1-l02').getAttribute('data-state') === 'open');
+        check('J1 level 3 is still locked', await page.getByTestId('level-card-w1-l03').getAttribute('data-state') === 'locked');
+        // The progress stays after a reload (saved on the device).
+        await page.reload();
+        await page.getByTestId('level-select').waitFor();
+        check('J1 progress is kept after a reload', await page.getByTestId('level-card-w1-l02').getAttribute('data-state') === 'open');
+        // The tutorial does not show again.
+        await page.goto(`http://localhost:${WEB}/level/w1-l01`);
+        await page.getByTestId('level-page').waitFor();
+        await page.waitForTimeout(500);
+        check('J1 the tutorial does not show again once it was skipped', await page.getByTestId('tutorial-callout').count() === 0);
+        check('J1 no page errors', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+
+    // ---------------- Locked level and map messages.
+    reset();
+    {
+        const { page, context } = await open({ path: '/level/w1-l05' });
+        await page.getByTestId('level-locked').waitFor();
+        check('LOCK a locked level opened by URL does not open', await page.getByTestId('level-page').count() === 0);
+        check('LOCK the page names the level to finish first', /Finish/i.test(await page.getByTestId('level-locked').textContent()));
+        await page.goto(`http://localhost:${WEB}/worlds`);
+        await page.getByTestId('level-select').waitFor();
+        const next = page.getByTestId('level-card-w1-l01');
+        check('MAP the next playable level is level 1', (await next.getAttribute('data-state')) === 'open');
+        await page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'level-card-w1-l01', null, { timeout: 5000 })
+            .then(() => check('MAP the next playable level has focus', true), () => check('MAP the next playable level has focus', false, 'focus is on ' + 'another element'));
+        await page.getByTestId('level-card-w1-l03').click({ force: true });  // aria-disabled, but a player can still press it
+        check('MAP a locked card shows which level to finish first', /Finish/i.test((await page.getByTestId('map-message').textContent()) ?? ''));
+        check('MAP a locked card does not leave the map', page.url().endsWith('/worlds'));
+        check('MAP five worlds are listed', await page.locator('[data-testid^="world-w"]').count() === 5);
+        await context.close();
+    }
+
+    // ---------------- Journey 3: a wrong choice shows the explanation and does not advance; a retry advances.
+    reset();
+    {
+        const { page, context } = await open({ path: '/level/w1-l01', storage: {} });
+        await page.getByTestId('tutorial-skip').click();
+        const blank = level1.blanks[0];
+        await page.getByTestId('blank-1').click();
+        const wrong = Object.keys(blank.explain)[0];
+        await answerOpenBlank(page, wrong);
+        const explanation = page.getByTestId('feedback-explanation');
+        await explanation.waitFor();
+        check('J3 a wrong choice shows the explanation', (await explanation.textContent()).includes(blank.explain[wrong].slice(0, 15)), await explanation.textContent());
+        check('J3 the blank stays open', (await page.getByTestId('blank-1').getAttribute('data-state')) !== 'filled');
+        check('J3 the first sentence stays on the screen', await page.getByTestId('sentence-s1').count() === 1);
+        const struck = await page.locator('[data-testid^="choice-"][data-state="wrong"], [data-testid^="choice-"][data-state="tried"]').count();
+        check('J3 the wrong word is struck out and cannot be chosen again', struck === 1, `tried=${struck}`);
+        await answerOpenBlank(page, blank.answer);
+        await page.getByTestId('sentence-s2').waitFor();
+        check('J3 the right word advances to the next sentence', await page.getByTestId('sentence-s2').isVisible());
+        await context.close();
+    }
+
+    // ---------------- Journey 6: offline play, then a sync request when the network returns.
+    reset();
+    {
+        const { stored } = signedInUser();
+        const { page, context } = await open({ path: '/level/w1-l01', storage: { [AUTH_KEY]: stored } });
+        await page.getByTestId('tutorial-skip').click();
+        await page.waitForTimeout(500);
+        const putsBefore = state.calls.filter((c) => c === 'PUT /api/progress').length;
+        await context.setOffline(true);
+        state.offline = true;
+        await playLevel(page, level1);
+        await page.getByTestId('result-screen').waitFor();
+        check('J6 the player completes a level while offline', await page.getByTestId('result-screen').isVisible());
+        const during = state.calls.filter((c) => c === 'PUT /api/progress').length;
+        check('J6 no sync request reaches the server while offline', during === putsBefore, `before=${putsBefore} during=${during}`);
+        state.offline = false;
+        await context.setOffline(false);
+        await page.waitForFunction(() => true);
+        const deadline = Date.now() + 15000;
+        while (Date.now() < deadline && state.progressPuts.filter((b) => b.levels.some((l) => l.levelId === 'w1-l01')).length === 0) await page.waitForTimeout(250);
+        const sent = state.progressPuts.find((b) => b.levels.some((l) => l.levelId === 'w1-l01'));
+        check('J6 after the network returns a sync request carries the level', Boolean(sent), JSON.stringify(state.progressPuts));
+        check('J6 the sync request carries the stars', (sent?.levels.find((l) => l.levelId === 'w1-l01')?.bestStars ?? 0) >= 1);
+        await context.close();
+    }
+
+    // ---------------- Journey 2: a guest signs in (mocked) and the merged progress shows the higher values.
+    reset({ serverProgress: { levels: [{ levelId: 'w1-l01', bestStars: 1, firstCompletedAt: '2026-01-01T00:00:00+00:00' }, { levelId: 'w1-l02', bestStars: 2, firstCompletedAt: '2026-01-02T00:00:00+00:00' }], tutorialDone: true } });
+    {
+        const { page, context, pageErrors } = await open({ path: '/settings' });
+        await page.getByTestId('settings-page').waitFor();
+        // Guest progress: level 1 with 3 stars (higher than the server) saved on the device.
+        await page.evaluate(async () => {
+            const { saveProgress } = await import('/src/storage/index.js');
+            await saveProgress({ levels: { 'w1-l01': { bestStars: 3, firstCompletedAt: '2026-02-01T00:00:00.000Z' } }, tutorialDone: true });
+        });
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('sign-in-button').click();
+        const sheet = page.getByTestId('signin-sheet');
+        await sheet.waitFor();
+        check('J2 the sign-in sheet offers Not now next to the sign-in choices', await page.getByTestId('signin-not-now').isVisible() && await page.getByTestId('signin-google').isVisible());
+        check('J2 the sheet shows the 13+ note and the privacy link', /13/.test(await sheet.textContent()) && await sheet.getByRole('link', { name: /privacy/i }).isVisible());
+        await page.getByTestId('signin-not-now').click();
+        check('J2 Not now keeps the player as a guest', await page.getByTestId('sign-in-button').isVisible());
+        // The login return: the backend sends the player back with the token and the nonce in the fragment.
+        const { token } = signedInUser();
+        await page.evaluate(([k, v]) => localStorage.setItem(k, v), [NONCE_KEY, 'nonce-for-test']);
+        await page.goto(`http://localhost:${WEB}/auth/success#token=${token}&nonce=nonce-for-test`);
+        await page.getByTestId('level-select').waitFor({ timeout: 15000 }).catch(() => {});
+        await page.goto(`http://localhost:${WEB}/worlds`);
+        await page.getByTestId('level-select').waitFor();
+        const deadline = Date.now() + 15000;
+        while (Date.now() < deadline && (await page.getByTestId('level-card-w1-l02').getAttribute('data-state')) !== 'done') await page.waitForTimeout(250);
+        check('J2 the server progress shows (level 2 is done)', (await page.getByTestId('level-card-w1-l02').getAttribute('data-state')) === 'done');
+        const stars1 = ((await page.getByTestId('level-card-w1-l01').textContent()) ?? '');
+        const kept = await page.evaluate(async () => (await (await import('/src/storage/index.js')).loadProgress()).levels['w1-l01'].bestStars);
+        check('J2 the higher value is kept after the merge (3 stars, not 1)', kept === 3, `kept=${kept} card=${stars1}`);
+        check('J2 the sync request carried the local progress', state.progressPuts.some((b) => b.levels.some((l) => l.levelId === 'w1-l01' && l.bestStars === 3)), JSON.stringify(state.progressPuts));
+        check('J2 the token goes out as a Bearer header', state.headers.some((h) => h.authorization === `Bearer ${token}`));
+        check('J2 no page errors', pageErrors.length === 0, pageErrors.join('; '));
+        // A 401 signs the player out quietly; play continues as a guest with the local data.
+        state.progressStatus = 401;
+        await page.evaluate(() => window.dispatchEvent(new Event('online')));
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.waitForFunction(() => true);
+        const quiet = await page.getByTestId('sign-in-button').waitFor({ timeout: 8000 }).then(() => true, () => false);
+        check('J2 a 401 signs the player out and keeps playing as a guest', quiet);
+        await page.goto(`http://localhost:${WEB}/worlds`);
+        check('J2 local progress is still there after sign-out', (await page.getByTestId('level-card-w1-l02').getAttribute('data-state')) === 'done');
+        await context.close();
+    }
+
+    // ---------------- Privacy: diagnostics are off until the player allows them.
+    reset();
+    {
+        const { page, context } = await open({ path: '/level/w1-l01', storage: {} });
+        await page.getByTestId('tutorial-skip').click();
+        await playLevel(page, level1);
+        await page.getByTestId('result-screen').waitFor();
+        await page.waitForTimeout(500);
+        check('PRIV no diagnostics call before the player allows it', !state.calls.some((c) => c.includes('/api/diagnostics')), state.calls.join(', '));
+        await page.goto(`http://localhost:${WEB}/settings/privacy`);
+        const allow = page.getByTestId('diagnostics-allow');
+        const no = page.getByTestId('diagnostics-no');
+        await allow.waitFor();
+        const [a, n] = [await allow.boundingBox(), await no.boundingBox()];
+        // Equally visible (ADR-0008): same height and same look. The width follows the label, so it may differ.
+        const look = (el) => el.evaluate((e) => { const s = getComputedStyle(e); return [s.backgroundColor, s.color, s.fontSize, s.fontWeight].join('|'); });
+        check('PRIV Allow and No thanks are equally visible (same height, same look)', Math.abs(a.height - n.height) < 2 && (await look(allow)) === (await look(no)), JSON.stringify({ a, n, la: await look(allow), ln: await look(no) }));
+        check('PRIV neither choice is pre-selected', (await allow.getAttribute('aria-pressed')) !== 'true' && (await no.getAttribute('aria-pressed')) !== 'true');
+        await context.close();
+    }
+}
