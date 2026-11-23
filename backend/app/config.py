@@ -51,7 +51,10 @@ class Settings(BaseSettings):
     # Proxies in front of the app that append to X-Forwarded-For (Render: 1). 0 = ignore the header.
     trusted_proxy_hops: int = 0
 
-    # Other settings (Apple) are added by their stories.
+    # Sign in with Apple (S-32). The Services ID is the OAuth client_id and the id_token audience.
+    # Apple accepts only https redirect URIs (no localhost): local tests need a tunnel.
+    apple_services_id: str = ""
+    apple_redirect_uri: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -69,6 +72,17 @@ class Settings(BaseSettings):
 def in_production() -> bool:
     """True on Render, which sets RENDER, or when ENVIRONMENT=production."""
     return bool(os.environ.get("RENDER")) or os.environ.get("ENVIRONMENT", "").lower() == "production"
+
+
+def _redirect_uri_problems(settings: Settings) -> list[str]:
+    """OAuth redirect URIs of configured providers must use https in production."""
+    if not in_production():
+        return []
+    pairs = (
+        ("GOOGLE_REDIRECT_URI", settings.google_client_id, settings.google_redirect_uri),
+        ("APPLE_REDIRECT_URI", settings.apple_services_id, settings.apple_redirect_uri),
+    )
+    return [f"{name} must use https in production" for name, on, uri in pairs if on and not uri.startswith("https://")]
 
 
 def validate_settings(settings: Settings) -> None:
@@ -99,8 +113,7 @@ def validate_settings(settings: Settings) -> None:
         problems.append("CORS_ORIGINS must list origins; '*' is not allowed")
     if in_production() and not settings.database_url:
         problems.append("DATABASE_URL must be set in production (Postgres)")
-    if in_production() and settings.google_client_id and not settings.google_redirect_uri.startswith("https://"):
-        problems.append("GOOGLE_REDIRECT_URI must use https in production")
+    problems += _redirect_uri_problems(settings)
     if "{{" in settings.app_deep_link_url or "}}" in settings.app_deep_link_url:
         problems.append("APP_DEEP_LINK_URL still holds a {{placeholder}}")
     if settings.email_provider not in ("console", "resend"):
@@ -110,7 +123,6 @@ def validate_settings(settings: Settings) -> None:
             problems.append("EMAIL_PROVIDER=console logs sign-in codes and is not allowed in production")
         if not settings.email_api_key or not settings.email_from:
             problems.append("EMAIL_API_KEY and EMAIL_FROM must be set when EMAIL_SIGNIN_ENABLED=true in production")
-    # Later stories add their checks here (Apple keys).
     if problems:
         raise RuntimeError("Unsafe configuration: " + "; ".join(problems))
 

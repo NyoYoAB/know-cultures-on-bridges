@@ -64,9 +64,10 @@ app.add_middleware(
 )
 
 # Routers: one per feature.
-from .routers import auth_email, auth_google, me, progress  # noqa: E402
+from .routers import auth_apple, auth_email, auth_google, me, progress  # noqa: E402
 
 app.include_router(auth_google.router)
+app.include_router(auth_apple.router)
 app.include_router(auth_email.router)
 app.include_router(me.router)
 app.include_router(progress.router)
