@@ -137,5 +137,10 @@
     "notSpawned": "ui, cicd (ask Organiser)"
   },
   "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval.",
-  "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)"
+  "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)",
+  "testVerdicts": {
+    "89": "PASS 1a4a617; re-review pending for c34d717 (Apple step)",
+    "108": "PASS b050767 with #107",
+    "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
+  }
 }
