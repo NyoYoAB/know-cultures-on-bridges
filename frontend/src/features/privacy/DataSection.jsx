@@ -3,6 +3,7 @@ import { t } from '../../i18n/index.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { deleteMyAccount, eraseLocalData, exportMyData, saveBlobAsFile } from '../../services/privacy/dataRights.js'
+import AppleDeleteStep from './AppleDeleteStep.jsx'
 import { saveOrShareFile } from '../../utils/native.js'
 
 /** What the game keeps, with download, erase on this device, and account deletion. No dark patterns: every dialog has two plain, equal buttons. */
@@ -10,7 +11,7 @@ export default function DataSection() {
   const { signedIn, signOut } = useAuth()
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
-  const [dialog, setDialog] = useState(null) // 'erase' | 'delete' | null
+  const [dialog, setDialog] = useState(null) // 'erase' | 'delete' | 'apple' | null
 
   async function download() {
     setBusy(true)
@@ -39,6 +40,7 @@ export default function DataSection() {
     setBusy(true)
     const r = await deleteMyAccount()
     setBusy(false)
+    if (r.reason === 'apple') return setDialog('apple') // an Apple player signs in with Apple again first
     setDialog(null)
     if (r.ok || r.reason === 'auth') {
       signOut()
@@ -102,6 +104,18 @@ export default function DataSection() {
         }
       >
         <p>{t('delete.confirmBody')}</p>
+      </Dialog>
+
+      <Dialog
+        open={dialog === 'apple'}
+        onClose={() => setDialog(null)}
+        title={t('delete.confirmTitle')}
+        footer={<Button variant="secondary" onClick={() => setDialog(null)} data-testid="apple-cancel">{t('delete.cancel')}</Button>}
+      >
+        <AppleDeleteStep onDone={() => {
+          setDialog(null)
+          setMessage(t('delete.done') + ' ' + t('delete.apple.skipNote'))
+        }} />
       </Dialog>
     </section>
   )

@@ -4,7 +4,7 @@ import { AUTH_EXPIRED_EVENT, apiFetch, apiUrl } from '../utils/api.js'
 import { closeLoginPage, isNativeApp, onDeepLink, openLoginPage } from '../utils/native.js'
 import { clearToken, newLoginNonce, readToken, saveToken, takeLoginNonce } from '../services/auth/authStorage.js'
 import { config } from '../config/config.js'
-import { checkLogin, isOwnAuthLink, loginResultOf } from '../services/auth/fragment.js'
+import { AUTH_NAV_EVENT, checkLogin, isOwnAuthLink, loginResultOf } from '../services/auth/fragment.js'
 
 // A login result is handled once per fragment, so a second render (StrictMode) does not use the nonce twice.
 const handled = new Map()
@@ -48,7 +48,10 @@ export function AuthProvider({ children }) {
       if (!result) return
       closeLoginPage()
       if (result === 'success') completeLogin(url)
-      else setLoginError(true)
+      else if (result === 'deleted' || result === 'delete-error') {
+        // No token comes back. The router shows the result page, which checks the server.
+        window.dispatchEvent(new CustomEvent(AUTH_NAV_EVENT, { detail: '/auth/' + result }))
+      } else setLoginError(true)
     })
   }, [completeLogin])
 

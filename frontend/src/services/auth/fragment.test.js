@@ -37,3 +37,17 @@ describe('isOwnAuthLink', () => {
     expect(isOwnAuthLink('com.example.knowcultures://level/1', 'com.example.knowcultures')).toBe(false)
   })
 })
+
+describe('deletion results', () => {
+  it('reads deleted and delete-error from a path or a deep link', () => {
+    expect(loginResultOf('/auth/deleted')).toBe('deleted')
+    expect(loginResultOf('kcb://auth/deleted')).toBe('deleted')
+    expect(loginResultOf('/auth/delete-error')).toBe('delete-error')
+    expect(loginResultOf('kcb://auth/delete-error?x=1')).toBe('delete-error')
+    expect(loginResultOf('/auth/error')).toBe('error')
+  })
+  it('accepts the deletion deep links of the own scheme only', () => {
+    expect(isOwnAuthLink('kcb://auth/deleted', 'kcb')).toBe(true)
+    expect(isOwnAuthLink('evil://auth/deleted', 'kcb')).toBe(false)
+  })
+})
