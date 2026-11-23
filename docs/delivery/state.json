@@ -126,8 +126,8 @@
   "next": [
     "user: fix Actions billing; then merge in mergeOrder",
     "test: local reviews #105 #101 #106 #78 #82 #85 #89 #104 #107 #108 #109 #103; finish and push S-43 (.worktrees/test-s43)",
-    "architect: S-32 re-confirm-at-deletion Apple revocation on #108; privacy draft #109; API contract to react for #89",
-    "react: #106 rebase after #105; #89 Apple re-confirm step",
+    "architect: DONE S-32 revocation on #108 (b050767, 203 backend tests pass locally), privacy draft #109 (1be81f2), contract sent to react for #89; next: review PRs as test verdicts arrive, merge when CI runs",
+    "react: #106 rebase after #105; #89 Apple re-confirm step (409 apple_reconfirm_required, POST /api/me/delete/apple, /auth/deleted, /auth/delete-error, appleRevocation=skipped)",
     "user: review #100, #102"
   ],
   "owners": {
