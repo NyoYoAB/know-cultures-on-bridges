@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { t } from '../i18n/index.js'
 import { useSettings } from '../hooks/useSettings.js'
 import AccountSection from '../features/account/AccountSection.jsx'
