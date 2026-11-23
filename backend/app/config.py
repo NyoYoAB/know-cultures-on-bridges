@@ -55,6 +55,11 @@ class Settings(BaseSettings):
     # Apple accepts only https redirect URIs (no localhost): local tests need a tunnel.
     apple_services_id: str = ""
     apple_redirect_uri: str = ""
+    # Apple token revocation at account deletion (App Store rule 5.1.1(v)). The server signs an ES256
+    # client secret with the Sign in with Apple key (.p8) only for that one call; no Apple token is kept.
+    apple_team_id: str = ""
+    apple_key_id: str = ""
+    apple_private_key: str = ""  # the .p8 PEM text; '\n' escapes are read as line breaks
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -114,6 +119,9 @@ def validate_settings(settings: Settings) -> None:
     if in_production() and not settings.database_url:
         problems.append("DATABASE_URL must be set in production (Postgres)")
     problems += _redirect_uri_problems(settings)
+    apple_keys = (settings.apple_team_id, settings.apple_key_id, settings.apple_private_key)
+    if in_production() and settings.apple_services_id and not all(apple_keys):
+        problems.append("APPLE_TEAM_ID, APPLE_KEY_ID and APPLE_PRIVATE_KEY must be set with APPLE_SERVICES_ID in production")
     if "{{" in settings.app_deep_link_url or "}}" in settings.app_deep_link_url:
         problems.append("APP_DEEP_LINK_URL still holds a {{placeholder}}")
     if settings.email_provider not in ("console", "resend"):

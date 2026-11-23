@@ -55,6 +55,13 @@ services:
         sync: false
       - key: APPLE_REDIRECT_URI
         sync: false
+      # Apple token revocation at account deletion: the Sign in with Apple key (.p8) and its IDs.
+      - key: APPLE_TEAM_ID
+        sync: false
+      - key: APPLE_KEY_ID
+        sync: false
+      - key: APPLE_PRIVATE_KEY
+        sync: false
       # Email one-time code sign-in (S-31). Off until the user has a sending domain.
       - key: EMAIL_SIGNIN_ENABLED
         value: "false"

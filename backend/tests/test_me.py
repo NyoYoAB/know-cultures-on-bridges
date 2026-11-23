@@ -135,7 +135,7 @@ def test_delete_needs_the_exact_confirmation(client, db_factory, body):
 def test_delete_is_one_transaction(client, db_factory, monkeypatch):
     """If a step fails, nothing is removed."""
     me = player(db_factory, "me")
-    from app.routers import me as me_router
+    from app.services import account as me_router
 
     real_delete = me_router.delete
 

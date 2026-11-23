@@ -128,7 +128,7 @@ def test_start_sets_cross_site_cookies_and_asks_apple_for_form_post(client, appl
     cookies = response.headers.get_list("set-cookie")
     state_cookie = next(c for c in cookies if c.startswith(f"{auth_apple.STATE_COOKIE}="))
     assert f"={query['state']};" in state_cookie
-    assert len(cookies) == 3
+    assert len(cookies) == 4  # state, nonce, platform, and the cleared deletion ticket
     for cookie in cookies:
         lowered = cookie.lower()
         assert "httponly" in lowered and "secure" in lowered and "samesite=none" in lowered
