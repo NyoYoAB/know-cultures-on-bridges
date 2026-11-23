@@ -14,7 +14,8 @@
         "content:validate": "node content/tools/validate.mjs",
         "test:content": "node --test \"content/tools/*.test.mjs\"",
         "content:layout": "node content/tools/layout.mjs",
-        "content:review": "node content/tools/review-pack.mjs"
+        "content:review": "node content/tools/review-pack.mjs",
+        "legal:check": "node scripts/check-legal.mjs"
     },
     "engines": {
         "node": ">=22"
