@@ -85,7 +85,7 @@ We share data only with service providers that process it for us, under contract
 
 [TODO(owner): if the database moves from Render Postgres to another provider (for example Neon), name it here before the move.]
 
-When you choose Google or Apple sign-in, you use your account with Google LLC or Apple Inc. They handle that sign-in under their own privacy policies. They send us only the account identifier described in section 2.
+When you choose Google or Apple sign-in, you use your account with Google LLC or Apple Inc. They handle that sign-in under their own privacy policies. They send us only the account identifier described in section 2. When you delete an account that uses Apple sign-in, we send Apple a request to revoke our access (section 7).
 
 We may disclose data when the law requires it, or to protect the rights and safety of players or others.
 
@@ -104,7 +104,7 @@ California and other US state residents have similar rights: to know, delete, an
 **How to use your rights:**
 
 - **Download your data:** the **Download my data** button in the app settings gives you a file with everything we keep about your account.
-- **Delete your account:** the **Delete my account** button in the app settings removes your account, your identity hashes, and your progress from our database at once. The data on your device stays until you clear it or uninstall the app.
+- **Delete your account:** the **Delete my account** button in the app settings removes your account, your identity hashes, and your progress from our database at once. The data on your device stays until you clear it or uninstall the app. If you signed in with Apple, the app asks you to sign in with Apple once more: we then tell Apple to revoke our access to your Apple sign-in, and delete the account in the same step. We do not keep any Apple token. If you skip this step, or Apple does not answer, we still delete the account; you can then remove the app yourself at appleid.apple.com under Sign in with Apple.
 - **Anything else:** email [TODO(owner): privacy contact email]. We may ask you to sign in, to confirm that the account is yours. We answer within one month (GDPR) or 45 days (US state laws); we tell you if we need more time.
 
 Diagnostics data has no link to you, so we cannot find, export, or delete the reports of one person.
@@ -123,7 +123,7 @@ Diagnostics data has no link to you, so we cannot find, export, or delete the re
 
 We do not use advertising or analytics cookies.
 
-During Google or Apple sign-in, our server sets three cookies (`kcb_oauth_state`, `kcb_oauth_nonce`, `kcb_oauth_platform` for Google; `kcb_apple_state`, `kcb_apple_nonce`, `kcb_apple_platform` for Apple). They protect the sign-in against forgery, last at most 10 minutes, and are deleted when the sign-in ends. They are strictly necessary, so they need no consent.
+During Google or Apple sign-in, our server sets three cookies (`kcb_oauth_state`, `kcb_oauth_nonce`, `kcb_oauth_platform` for Google; `kcb_apple_state`, `kcb_apple_nonce`, `kcb_apple_platform` for Apple). When you confirm an account deletion with Apple, a fourth cookie (`kcb_apple_delete`) holds a signed deletion request for the same 10 minutes. They protect the sign-in against forgery, last at most 10 minutes, and are deleted when the sign-in ends. They are strictly necessary, so they need no consent.
 
 The app keeps your progress, settings, consent choices, and (when signed in) your sign-in token on your device. This storage is necessary for the game to work. You can delete it by clearing the site data in your browser or by uninstalling the app.
 
