@@ -1,5 +1,6 @@
 @import './fonts.css';
 @import './tokens.css';
+@import './shell.css';
 
 *,
 *::before,
@@ -69,6 +70,9 @@ img, svg, canvas { max-width: 100%; }
   left: var(--space-3);
   top: -4rem;
   z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
   padding: var(--space-2) var(--space-4);
   background: var(--c-ink);
   color: var(--c-paper);

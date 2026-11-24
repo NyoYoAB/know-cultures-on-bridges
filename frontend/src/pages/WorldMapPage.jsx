@@ -5,7 +5,7 @@ import { useProgress } from '../hooks/useProgress.js'
 import { allLevels } from '../services/content/levels.js'
 import { buildMap } from '../features/map/mapModel.js'
 import { loadSeenWorlds, saveSeenWorlds } from '../storage/index.js'
-import { Stars } from '../components/ui/index.js'
+import { Icon, Stars } from '../components/ui/index.js'
 import '../features/map/map.css'
 
 const STATE_LABEL = { done: 'worlds.stateDone', open: 'worlds.stateOpen', locked: 'worlds.stateLocked' }
@@ -64,10 +64,16 @@ export default function WorldMapPage() {
                 {world.levels.map((lv) => {
                   const content = (
                     <>
-                      <span>{t('worlds.levelLabel', { n: lv.order, title: lv.title })}</span>{' '}
-                      <span>({t(STATE_LABEL[lv.state])})</span>
-                      {lv.state === 'done' && <Stars value={lv.stars} />}
-                      {lv.id === map.next && <strong> {t('worlds.next')}</strong>}
+                      <span className="kc-map-card__title">{t('worlds.levelLabel', { n: lv.order, title: lv.title })}</span>
+                      <span className="kc-map-card__meta">
+                        <span className="kc-map-card__state">
+                          {lv.state === 'locked' && <Icon name="lock" size="1em" />}
+                          {lv.state === 'done' && <Icon name="check" size="1em" />}
+                          <span>{t(STATE_LABEL[lv.state])}</span>
+                        </span>
+                        {lv.state === 'done' && <Stars value={lv.stars} />}
+                        {lv.id === map.next && <span className="kc-map-card__next">{t('worlds.next')}</span>}
+                      </span>
                     </>
                   )
                   return (

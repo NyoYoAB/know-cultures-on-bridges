@@ -44,6 +44,7 @@ export const en = {
   'level.hudHints': '{n} hints left',
   'level.sceneUnavailable': 'The picture could not load on this device. You can still play.',
   'level.sceneLabel': 'Bridge scene',
+  'level.sceneLoading': 'Loading the scene',
   'level.tray': 'Choose the missing word',
   'level.chooseBlank': 'Select a blank to see the words.',
   'feedback.hint': 'Hint used. {n} left.',
