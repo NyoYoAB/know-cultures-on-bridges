@@ -1,0 +1,33 @@
+{
+  "skill": "color-contrast",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:04.871Z",
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "total": 1,
+    "needsHumanReview": 0
+  },
+  "findings": [
+    {
+      "skill": "color-contrast",
+      "rule": "CC-002",
+      "title": "Inline style fails WCAG AA contrast",
+      "severity": "high",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 100,
+      "evidence": "#fff on rgb(0 0 0 / 0.35) over #fbf6ec = 2.61:1, needs 4.5:1",
+      "message": "Inline style fails WCAG AA contrast",
+      "fix": "Move the colors to design tokens that pass, or change them to reach 4.5:1 (3:1 for large text).",
+      "refs": [
+        "WCAG 2.2 SC 1.4.3"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    }
+  ]
+}

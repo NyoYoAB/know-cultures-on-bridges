@@ -1,0 +1,724 @@
+{
+  "skill": "claims-verification",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:04.394Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 41,
+    "low": 0,
+    "info": 0,
+    "total": 41,
+    "needsHumanReview": 41
+  },
+  "findings": [
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "content/bible/worlds.md",
+      "line": 73,
+      "evidence": "3. **Small and kind.** One or two short sentences at the level's CEFR. No ranking of cultures (\"the best\", \"the most primitive\"), no \"all people in X do Y\".",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/adr/0007-audio-and-on-device-tts.md",
+      "line": 13,
+      "evidence": "- Web and iOS: Web Speech API (`speechSynthesis`) with the best available `en-*` voice (prefer enhanced `en-GB` or `en-US` voices).",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/adr/0008-first-party-opt-in-diagnostics.md",
+      "line": 7,
+      "evidence": "Analytics must be anonymous and opt-in (NFR-03). Crash and error reporting is needed (NFR-08). Players are 13+.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 386,
+      "evidence": "- Consent: diagnostics are off by default; the player opts in on a settings screen with \"Allow\" and \"No thanks\" equally visible (`cookie-consent`, `form-consent`). The app sets no ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 387,
+      "evidence": "- Age: 13+ stated at first launch and in the terms (`childrens-privacy-age-consent`); no ads, no behavioural tracking, no social features.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 487,
+      "evidence": "| On-device TTS voice quality varies | Weak pronunciation on some devices | Pick the best English voice available; show the sentence text always; test on reference devices |",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 104,
+      "evidence": "\"Given 0 mistakes and 0 hints, then 3 stars; 1 or 2 (mistakes + hints), then 2 stars; more, then 1 star; and a replay keeps the best stars.\",",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 853,
+      "evidence": "\"Given a completed sentence, when the player taps the speak control, then the sentence is spoken with the best English voice on the device (Web Speech on web and iOS, the TTS plugi",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1053,
+      "evidence": "\"Given deletion, when the logs are checked, then a deletion record has no personal data.\"",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1077,
+      "evidence": "\"iWant\": \"anonymous daily counts and scrubbed error reports from players who opt in\",",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1226,
+      "evidence": "\"Given the terms, then they state the 13+ age rule, free use with no ads, and the content licence.\",",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 156,
+      "evidence": "- [ ] Given 0 mistakes and 0 hints, then 3 stars; 1 or 2 (mistakes + hints), then 2 stars; more, then 1 star; and a replay keeps the best stars.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 561,
+      "evidence": "- [ ] Given a completed sentence, when the player taps the speak control, then the sentence is spoken with the best English voice on the device (Web Speech on web and iOS, the TTS ",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 665,
+      "evidence": "- [ ] Given deletion, when the logs are checked, then a deletion record has no personal data.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 669,
+      "evidence": "**As a** product team, **I want** anonymous daily counts and scrubbed error reports from players who opt in, **so that** we find hard levels and bugs without tracking anyone.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 751,
+      "evidence": "- [ ] Given the terms, then they state the 13+ age rule, free use with no ads, and the content licence.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 78,
+      "evidence": "- Given a replay with a better result, when the level completes, then the best star count is kept.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 161,
+      "evidence": "| NFR-03 | Privacy | Minimum data: only optional sign-in identity and progress. Analytics are anonymous and opt-in with consent (GDPR-style). Account deletion removes server data. ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 173,
+      "evidence": "- In: FR-01 to FR-17, about 5 worlds and about 50 levels, A1 to B2, web plus iOS and Android, 2.5D visuals, music, effects and pronunciation, guest play with optional sign-in, free",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 176,
+      "evidence": "- Payments, subscriptions, ads (user chose free, no ads).",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 198,
+      "evidence": "| A10 Analytics are anonymous and opt-in, GDPR-style consent. | User |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 231,
+      "evidence": "- Q7 Business: \"Free, no ads (Recommended)\"",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/test-plan.md",
+      "line": 108,
+      "evidence": "| NFR-03 | Diagnostics off by default and sent only after consent; export returns all user data; delete removes all rows; no email stored; no cookies except OAuth state | A, E |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/age-notice.md",
+      "line": 18,
+      "evidence": "Guest play collects no personal data, has no ads, no chat, and no user-generated content. Sign-in is optional and keeps only a keyed hash of the identity and level stars. The game ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 12,
+      "evidence": "- **What we collect:** nothing, if you play as a guest. If you sign in: a keyed hash of your sign-in identity and your level stars. If you allow diagnostics: anonymous daily counts",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 14,
+      "evidence": "- **Who we share it with:** only service providers that run the game for us (hosting, database, sign-in email). We do not sell your data. The game shows no ads and does not track y",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 40,
+      "evidence": "| Game progress | When the app syncs | The best stars for each level, the date you first completed it, and whether you finished the tutorial. |",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 92,
+      "evidence": "We do not sell personal information, and we do not share it for cross-context behavioural advertising.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 102,
+      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information, and not to be treated differently for using these rights. We do not ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 140,
+      "evidence": "Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 15,
+      "evidence": "## 2. Free to play, no ads",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 17,
+      "evidence": "The game is free. It has no ads, no in-app purchases, and no paid features. If this ever changes, we will tell you in the game and update these terms before the change applies.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/age-rating.md",
+      "line": 3,
+      "evidence": "The product is for ages 13 and up (NFR-03). The content has no violence, no gambling, no user-generated content, and no ads. Check each answer against the final content before subm",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/age-rating.md",
+      "line": 26,
+      "evidence": "| Google Play | Target audience: 13 and over (not \"for children\"). Complete the IARC questionnaire with the table above. Declare no ads. |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 16,
+      "evidence": "| C10 | Free to play, with no ads | No ad SDK in [sdk-audit.md](sdk-audit.md), no purchase code in the app | at release |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 18,
+      "evidence": "| C12 | Sends no data unless you sign in or share anonymous diagnostics | Data inventory and diagnostics API (S-29, S-34), [privacy-labels.md](privacy-labels.md) | at release |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 23,
+      "evidence": "- \"Fluent in X days\", test scores, \"proven\", \"best\", \"number one\", or any result promise.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 24,
+      "evidence": "- \"Fully private\" or \"no tracking\" without the exact condition in C12.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/listing.md",
+      "line": 28,
+      "evidence": "- Free to play, with no ads.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/listing.md",
+      "line": 30,
+      "evidence": "Know Cultures on Bridges is for ages 13 and up. It sends no data about you unless you sign in or choose to share anonymous diagnostics. See the privacy policy for details.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/README.md",
+      "line": 19,
+      "evidence": "- No price, no purchase button, no ads, and no privacy claim beyond what the register proves.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    }
+  ]
+}

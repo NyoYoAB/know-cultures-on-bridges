@@ -1,0 +1,33 @@
+{
+  "skill": "keyboard-navigation",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:04.895Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1,
+    "info": 0,
+    "total": 1,
+    "needsHumanReview": 1
+  },
+  "findings": [
+    {
+      "skill": "keyboard-navigation",
+      "rule": "KB-012",
+      "title": "Sticky or fixed element may hide the focused element",
+      "severity": "low",
+      "file": "frontend/src/components/ui/ui.css",
+      "line": 263,
+      "evidence": "position: fixed;",
+      "message": "Sticky or fixed element may hide the focused element",
+      "fix": "Add scroll-padding-top (equal to the sticky header height) on html, and check that focused items are not fully covered (SC 2.4.11).",
+      "refs": [
+        "WCAG 2.2 SC 2.4.11"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

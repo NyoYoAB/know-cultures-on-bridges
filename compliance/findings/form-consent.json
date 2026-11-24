@@ -1,0 +1,81 @@
+{
+  "skill": "form-consent",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:04.427Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0,
+    "info": 0,
+    "total": 4,
+    "needsHumanReview": 4
+  },
+  "findings": [
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/features/account/SignInSheet.jsx",
+      "line": 96,
+      "evidence": "<input type=\"email\" name=\"email\" autoComplete=\"email\" inputMode=\"email\" required value={email} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/features/account/SignInSheet.jsx",
+      "line": 122,
+      "evidence": "<input type=\"text\" name=\"code\" autoComplete=\"one-time-code\" inputMode=\"numeric\" pattern=\"[0-9]{6}\" maxLength={6} required value={code} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/pages/SettingsPage.jsx",
+      "line": 44,
+      "evidence": "<input type=\"checkbox\" checked={settings[key]} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 89,
+      "evidence": "<input type=\"checkbox\" checked={reduced} onChange={(ev) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

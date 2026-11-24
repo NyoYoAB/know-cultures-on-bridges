@@ -1,0 +1,663 @@
+{
+  "skill": "privacy-policy",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:05.159Z",
+  "summary": {
+    "critical": 0,
+    "high": 20,
+    "medium": 18,
+    "low": 0,
+    "info": 0,
+    "total": 38,
+    "needsHumanReview": 20
+  },
+  "findings": [
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-005",
+      "title": "Code processes data the privacy policy does not mention",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "SMS / phone: code evidence frontend/ios/App/App/AppDelegate.swift:15",
+      "message": "Code processes data the privacy policy does not mention",
+      "fix": "Describe the processing (purpose, data, recipients, legal basis) in the policy, or stop the processing. Check the vendor inventory for names.",
+      "refs": [
+        "GDPR Art. 5(1)(a)",
+        "GDPR Art. 13(1)(c),(e)",
+        "FTC Act Section 5 (privacy promises must be true)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-005",
+      "title": "Code processes data the privacy policy does not mention",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "AI providers / automated processing: code evidence docs/delivery/state.json:13",
+      "message": "Code processes data the privacy policy does not mention",
+      "fix": "Describe the processing (purpose, data, recipients, legal basis) in the policy, or stop the processing. Check the vendor inventory for names.",
+      "refs": [
+        "GDPR Art. 5(1)(a)",
+        "GDPR Art. 13(1)(c),(e)",
+        "FTC Act Section 5 (privacy promises must be true)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 3,
+      "evidence": "**DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 6,
+      "evidence": "ADR-0008 (diagnostics), backend/app (code), docs/store/privacy-labels.md. Every \"TODO(owner)\" marker blocks",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 11,
+      "evidence": "- **Who we are:** [TODO(owner): legal name of the person or company that runs the game], [TODO(owner): postal address].",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 15,
+      "evidence": "- **Your choices:** play without an account; use **Download my data** or **Delete my account** in the app settings; turn diagnostics on or off in the privacy settings. Contact: [TO",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 19,
+      "evidence": "[TODO(owner): legal name] (\"we\", \"us\") is responsible for your personal data when you use Know Cultures on Bridges on the web ([TODO(owner): web address]), on iOS, and on Android.",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 21,
+      "evidence": "Contact: [TODO(owner): privacy contact email], [TODO(owner): postal address].",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 56,
+      "evidence": "- Our hosting providers (section 5) keep their own technical request logs to run and protect their service, for the period set by each provider. [TODO(owner): confirm the log reten",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 84,
+      "evidence": "| [TODO(owner): email provider, planned Resend, Inc.] (email delivery) | Sends the sign-in code email. Only used when email sign-in is turned on. | [TODO(owner): location of the em",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 86,
+      "evidence": "[TODO(owner): if the database moves from Render Postgres to another provider (for example Neon), name it here before the move.]",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 96,
+      "evidence": "Some service providers in section 5 are companies in the USA. Data can therefore be processed outside the EEA and the UK. We protect these transfers with [TODO(owner): transfer mec",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 100,
+      "evidence": "You can ask to access, correct, export, or delete your data, to restrict its use, and to object to processing based on legitimate interests. Where we use consent (diagnostics), you",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 108,
+      "evidence": "- **Anything else:** email [TODO(owner): privacy contact email]. We may ask you to sign in, to confirm that the account is yours. We answer within one month (GDPR) or 45 days (US s",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 116,
+      "evidence": "| Account, identity hashes, progress | Until you delete your account. [TODO(owner): decide if accounts with no sign-in for 24 months are deleted automatically] |",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 120,
+      "evidence": "| Database backups | Deleted data can stay in the hosting provider's backups until they expire. [TODO(owner): backup period of the chosen database plan] |",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 136,
+      "evidence": "All connections use HTTPS. We store sign-in identities only as keyed hashes. Sign-in tokens expire after 30 days. Our API limits repeated tries and keeps sign-in codes, tokens, and",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 140,
+      "evidence": "Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. ",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 142,
+      "evidence": "[TODO(owner): legal review - confirm the approach for countries where the age of digital consent is above 13 (up to 16 in some EU countries). Sign-in uses contract, not consent, as",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 150,
+      "evidence": "[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): privacy contact email]",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "missing: how to exercise rights",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "missing: sensitive personal information (CPRA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "missing: non-discrimination (CCPA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: controller identity and contact",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: categories of personal data",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: legal bases (GDPR)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: international transfers",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: retention periods",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: data subject rights",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: how to exercise rights",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: right to complain to an authority",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: children",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: changes to the policy",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: effective / last updated date",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: sensitive personal information (CPRA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: \"Do Not Sell or Share\" / opt-out method (CCPA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: non-discrimination (CCPA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-006",
+      "title": "Privacy policy last-updated date is older than 12 months or missing",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "no last-updated date found",
+      "message": "Privacy policy last-updated date is older than 12 months or missing",
+      "fix": "Review the policy against the current product and update the date. CCPA requires an update at least every 12 months.",
+      "refs": [
+        "CCPA, Cal. Civ. Code 1798.130(a)(5)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    }
+  ]
+}

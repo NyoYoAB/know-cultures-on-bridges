@@ -1,0 +1,34 @@
+{
+  "skill": "business-information",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:03.617Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1,
+    "info": 0,
+    "total": 1,
+    "needsHumanReview": 1
+  },
+  "findings": [
+    {
+      "skill": "business-information",
+      "rule": "BI-007",
+      "title": "Accessibility statement missing for a consumer product",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "no accessibility statement found",
+      "message": "Accessibility statement missing for a consumer product",
+      "fix": "Publish an accessibility statement (standard used, known limitations, contact for problems, enforcement procedure where required). The European Accessibility Act requires service providers to publish information on how services meet accessibility requirements.",
+      "refs": [
+        "European Accessibility Act, Directive (EU) 2019/882 Annex V (applies from 28 June 2025)",
+        "EU Web Accessibility Directive (EU) 2016/2102 (public sector)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "skill": "terms-of-service",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:05.181Z",
+  "summary": {
+    "critical": 0,
+    "high": 10,
+    "medium": 4,
+    "low": 1,
+    "info": 0,
+    "total": 15,
+    "needsHumanReview": 5
+  },
+  "findings": [
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 3,
+      "evidence": "**DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 5,
+      "evidence": "<!-- Every \"TODO(owner)\" marker blocks the release check (npm run legal:check). -->",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 7,
+      "evidence": "These terms apply when you play Know Cultures on Bridges (\"the game\") on the web, on iOS, or on Android. The game is run by [TODO(owner): legal name] (\"we\", \"us\"), [TODO(owner): po",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 31,
+      "evidence": "The game teaches English with sentences, word lists, facts about cultures and bridges, pictures, music, and sounds. Each level names the source of its cultural fact. We check the f",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 33,
+      "evidence": "**Licence to you:** [TODO(owner): choose the licence for the game content. Proposal: we give you a personal, non-exclusive, non-transferable licence to use the game and its content",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 35,
+      "evidence": "Some pictures, sounds, music, and fonts come from other creators under their own licences (for example CC0 or the SIL Open Font License). [TODO(owner): decide where players can see",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 51,
+      "evidence": "We work to keep the game available, but we do not promise that it is always available or free of errors. Guest progress is stored only on your device; clearing your browser data or",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 55,
+      "evidence": "The game is free and provided \"as is\", to the extent the law permits. Nothing in these terms limits rights that you have under the consumer law of your country and that cannot be e",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 63,
+      "evidence": "[TODO(owner): governing law and courts, for example the law of the country where the operator lives. Consumers keep the protection of the mandatory law of their country of residenc",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 71,
+      "evidence": "[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): contact email]",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "missing: who the operator is (legal entity, contact)",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "missing: limitation of liability",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "product has subscriptions; missing: subscription renewal and cancellation",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "product has ai; missing: AI features and outputs",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-007",
+      "title": "Terms acceptance not recorded with a version",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "accounts exist; no stored terms acceptance found",
+      "message": "Terms acceptance not recorded with a version",
+      "fix": "Store the accepted terms version and timestamp per user (terms_version, terms_accepted_at), and ask again when material changes take effect.",
+      "refs": [
+        "Evidence of assent (contract formation)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

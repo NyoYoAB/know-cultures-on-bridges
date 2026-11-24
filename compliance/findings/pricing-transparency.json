@@ -1,0 +1,52 @@
+{
+  "skill": "pricing-transparency",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:36:04.719Z",
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "info": 0,
+    "total": 2,
+    "needsHumanReview": 2
+  },
+  "findings": [
+    {
+      "skill": "pricing-transparency",
+      "rule": "PT-001",
+      "title": "Free trial without renewal price and timing nearby (if it converts to paid automatically)",
+      "severity": "high",
+      "file": "docs/delivery/skills-catalog.md",
+      "line": 42,
+      "evidence": "| `stripe-subscription-billing` | user | Add a Stripe subscription to a FastAPI and React app, with a free trial that needs no card, Stripe Checkout, the Customer Portal, a signed ",
+      "message": "Free trial without renewal price and timing nearby (if it converts to paid automatically)",
+      "fix": "First confirm whether the trial converts to a paid plan automatically. If it does, next to the trial offer state the price after the trial, the billing interval, when the first charge happens, and how to cancel.",
+      "refs": [
+        "US ROSCA 15 U.S.C. 8403",
+        "California Automatic Renewal Law (Bus. & Prof. Code 17600 ff.)",
+        "EU Consumer Rights Directive 2011/83/EU Art. 6(1)(e),(o)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "pricing-transparency",
+      "rule": "PT-007",
+      "title": "Subscriptions found but no \"cancel anytime\"/how-to-cancel text near pricing",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "subscription signals at frontend/src/utils/api.js:7, frontend/src/utils/api.js:42",
+      "message": "Subscriptions found but no \"cancel anytime\"/how-to-cancel text near pricing",
+      "fix": "On the pricing and checkout pages, state the renewal terms and exactly how to cancel.",
+      "refs": [
+        "US ROSCA 15 U.S.C. 8403",
+        "California Automatic Renewal Law (Bus. & Prof. Code 17600 ff.)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}
