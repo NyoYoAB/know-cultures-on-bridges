@@ -1677,7 +1677,9 @@
       "dependsOn": [
         "S-38",
         "S-50"
-      ]
+      ],
+      "issue": 118,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/118"
     }
   ]
 }
