@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.knowcultures",
+  "appName": "Know Cultures on Bridges",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

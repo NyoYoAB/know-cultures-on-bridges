@@ -1,16 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
+import { diagnostics } from '../../services/diagnostics/instance.js'
 import { useSettings } from '../../hooks/useSettings.js'
 import { useCompactLayout } from '../../hooks/useCompactLayout.js'
 import { useAudio } from '../../hooks/useAudio.js'
+import { useProgress } from '../../hooks/useProgress.js'
+import { hasTutorialReplay, setTutorialReplay } from '../../storage/index.js'
+import TutorialCallout from '../tutorial/TutorialCallout.jsx'
+import { initialTutorial, shouldRunTutorial, tutorialReducer } from '../tutorial/tutorialMachine.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
 import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
-import { blankViews, blanksLeft, bridgeSpec, drawbridgeDone, mapView, sentenceOf, trayView } from './viewModel.js'
+import { blankViews, blanksLeft, bridgeSpec, drawbridgeDone, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
 import './level.css'
 
 /** The level screen (FR-01 to FR-07, FR-16): scene, puzzle layer, HUD, feedback, result. */
@@ -21,6 +26,24 @@ export default function LevelPlay({ level }) {
   const { settings, update } = useSettings()
   const { status, state, select, choose, hint, resume, restart } = useLevel(level)
   const { session, selected, feedback, event } = state
+  const { progress, markTutorialDone } = useProgress()
+
+  // Tutorial (FR-12): first level only, until it was finished or skipped. "Replay tutorial" in the settings sets a device flag.
+  const [replay, setReplay] = useState(null)
+  const [tutorial, tutorialDispatch] = useReducer(tutorialReducer, initialTutorial)
+  useEffect(() => {
+    hasTutorialReplay().then(setReplay)
+  }, [])
+  const tutorialOn =
+    replay !== null &&
+    status === 'playing' &&
+    !tutorial.finished &&
+    shouldRunTutorial({ isFirstLevel: allLevels[0]?.id === level.id, tutorialDone: progress.tutorialDone, replay })
+  useEffect(() => {
+    if (!tutorial.finished || replay === null) return
+    markTutorialDone()
+    setTutorialReplay(false)
+  }, [tutorial.finished, replay, markTutorialDone])
 
   const sceneRef = useRef(null)
   const trayRef = useRef(null)
@@ -56,7 +79,7 @@ export default function LevelPlay({ level }) {
   const sentence = useMemo(() => level.sentences.find((x) => x.id === displayId) ?? wanted, [level, displayId, wanted])
   const spec = useMemo(() => bridgeSpec(sentence), [sentence])
   // Is this blank on the bridge that is drawn now? (The scene knows only the planks of that bridge.)
-  const onBridge = useCallback((blankId) => blankId && sentenceOf(level, blankId).id === sentence.id, [level, sentence.id])
+  const onBridge = useCallback((blankId) => isOnSentence(level, blankId, sentence.id), [level, sentence.id])
 
   // Music of the world.
   useEffect(() => {
@@ -80,7 +103,7 @@ export default function LevelPlay({ level }) {
       .then(() => {
         if (cancelled) return
         // Light the planks of this sentence that are already filled (not the planks of other sentences).
-        for (const id of Object.keys(session.filled)) if (onBridge(id)) engine.lightPlank(id).catch(() => {})
+        for (const id of filledOnSentence(level, session, sentence.id)) engine.lightPlank(id).catch(() => {})
         if (onBridge(selected)) engine.walkTo(selected).catch(() => {})
       })
       .catch(() => {})
@@ -90,6 +113,20 @@ export default function LevelPlay({ level }) {
     // The bridge changes with the sentence only; fills and selection are handled by the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine, spec, status === 'loading' || status === 'choose'])
+
+  // The tutorial follows the answers.
+  useEffect(() => {
+    if (event?.type === 'correct' || event?.type === 'complete') tutorialDispatch({ type: 'answered', outcome: 'correct' })
+    else if (event?.type === 'wrong') tutorialDispatch({ type: 'answered', outcome: 'wrong' })
+  }, [event])
+  // Diagnostics (only when the player allowed it): which level started, which hints, which level ended.
+  useEffect(() => {
+    if (status === 'playing') diagnostics.track('level_start', level.id)
+  }, [status, level.id])
+  useEffect(() => {
+    if (event?.type === 'hint') diagnostics.track('hint_used', level.id)
+    if (event?.type === 'complete') diagnostics.track('level_complete', level.id)
+  }, [event, level.id])
 
   // Scene, sound and haptics follow the events of the state machine (one run per event id).
   const lastEvent = useRef(0)
@@ -171,7 +208,10 @@ export default function LevelPlay({ level }) {
   const index = allLevels.findIndex((l) => l.id === level.id)
   const nextLevel = allLevels[index + 1] ?? null
   const sentenceNode = (
-    <SentenceBlanks sentence={sentence} blanks={blanks} activeId={selected} onSelect={select} disabled={status !== 'playing' || session.complete} />
+    <SentenceBlanks sentence={sentence} blanks={blanks} activeId={selected} onSelect={(id) => {
+      tutorialDispatch({ type: 'selected' })
+      select(id)
+    }} disabled={status !== 'playing' || session.complete} />
   )
   const sceneReady = engine && anchors.length > 0
 
@@ -202,6 +242,9 @@ export default function LevelPlay({ level }) {
         <CrossingMap {...map} activeBlankId={selected} glow={session.complete ? map.cells.map((c) => `${c.row},${c.col}`) : []} />
       </PuzzleHud>
       <p>{t('level.hudBlanks', { n: left })}</p>
+      {tutorialOn && (
+        <TutorialCallout step={tutorial.step} onNext={() => tutorialDispatch({ type: 'next' })} onSkip={() => tutorialDispatch({ type: 'skip' })} />
+      )}
 
       <Feedback {...feedbackProps} />
 

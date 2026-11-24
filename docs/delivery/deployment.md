@@ -94,6 +94,8 @@ Workflow: `.github/workflows/mobile.yml`. Store text and forms: `docs/store/`.
 
 A signed run first checks that every secret below exists. It fails and lists the missing names. Nobody has run the signed path on a real account yet. Run the unsigned build first, then a tag on a test version.
 
+The unsigned build ran green on 2026-11-22 (Android AAB and iOS simulator build). The signed path, the Play upload, and the TestFlight upload are not proven. They stay unproven until the user sets the secrets and runs a tag on a test version.
+
 Recommended: create the GitHub environment `mobile-release` with a required reviewer, and use it for tag runs. The user decides.
 
 ### Secrets (GitHub, Settings, Secrets and variables, Actions)
