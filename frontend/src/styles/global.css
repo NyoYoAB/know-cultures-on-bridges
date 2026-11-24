@@ -14,12 +14,14 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* The fixed toast region sits at the bottom. A focused element scrolls clear of it (WCAG 2.4.11). */
-  scroll-padding-block-end: 8rem;
+  scroll-padding-block-end: var(--kc-toast-clearance, 0px);
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
+  /* Room at the end of the page for the toast region (set by ToastRegion). */
+  padding-block-end: var(--kc-toast-clearance, 0px);
   background: var(--c-paper);
   color: var(--c-ink);
   font-family: var(--font-text);

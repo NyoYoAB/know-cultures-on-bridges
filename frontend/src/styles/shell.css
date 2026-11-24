@@ -33,8 +33,7 @@
   .kc-nav__link[aria-current='page'] { border-block-end: 4px solid Highlight; }
 }
 
-/* Extra space at the end, so the last control can scroll above a toast. */
-main { padding: var(--space-4) var(--space-4) 6rem; }
+main { padding: var(--space-4); }
 @media (min-width: 48rem) {
-  main { padding: var(--space-5) var(--space-6) 6rem; }
+  main { padding: var(--space-5) var(--space-6); }
 }
