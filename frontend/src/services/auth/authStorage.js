@@ -35,16 +35,30 @@ export function takeLoginNonce() {
 }
 
 // After a sign-in the player normally lands on /settings. A page can ask for another place from a short allow-list.
+// The wish expires, and a page clears it when the player gives up, so a later sign-in is not sent there by mistake.
+// It stays in localStorage because the native app returns from the system browser into a fresh web view.
 const RETURN_KEY = 'kcb-return-to'
 const RETURN_PATHS = ['/settings/privacy']
+export const RETURN_TTL_MS = 10 * 60 * 1000
 
-export function setReturnTo(path) {
-  if (RETURN_PATHS.includes(path)) localStorage.setItem(RETURN_KEY, path)
+export function setReturnTo(path, now = Date.now()) {
+  if (RETURN_PATHS.includes(path)) localStorage.setItem(RETURN_KEY, JSON.stringify({ path, at: now }))
 }
 
-/** Read the wanted place once and remove it. Anything outside the allow-list is ignored. */
-export function takeReturnTo() {
-  const path = localStorage.getItem(RETURN_KEY)
+export function clearReturnTo() {
   localStorage.removeItem(RETURN_KEY)
-  return RETURN_PATHS.includes(path) ? path : null
+}
+
+/** Read the wanted place once and remove it. Anything outside the allow-list, or older than 10 minutes, is ignored. */
+export function takeReturnTo(now = Date.now()) {
+  let wish = null
+  try {
+    wish = JSON.parse(localStorage.getItem(RETURN_KEY))
+  } catch {
+    // a broken value is the same as no wish
+  }
+  clearReturnTo()
+  if (!wish || !RETURN_PATHS.includes(wish.path)) return null
+  if (typeof wish.at !== 'number' || now - wish.at > RETURN_TTL_MS || wish.at > now + 1000) return null
+  return wish.path
 }

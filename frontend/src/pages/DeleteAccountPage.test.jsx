@@ -1,11 +1,22 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import DeleteAccountPage from './DeleteAccountPage.jsx'
 import { AuthContext } from '../context/authContext.js'
 
-afterEach(cleanup)
+// jsdom has no modal <dialog> support.
+HTMLDialogElement.prototype.showModal ??= function showModal() {
+  this.setAttribute('open', '')
+}
+HTMLDialogElement.prototype.close ??= function close() {
+  this.removeAttribute('open')
+}
+
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 const show = (signedIn) =>
   render(
@@ -31,5 +42,13 @@ describe('DeleteAccountPage', () => {
     show(true)
     expect(screen.queryByTestId('delpage-sign-in')).toBeNull()
     expect(screen.getByTestId('delpage-to-delete').getAttribute('href')).toBe('/settings/privacy')
+  })
+
+  it('forgets the return wish when the player closes the sign-in sheet (Not now)', () => {
+    show(false)
+    fireEvent.click(screen.getByTestId('delpage-sign-in'))
+    expect(localStorage.getItem('kcb-return-to')).not.toBeNull()
+    fireEvent.click(screen.getByTestId('signin-not-now'))
+    expect(localStorage.getItem('kcb-return-to')).toBeNull()
   })
 })

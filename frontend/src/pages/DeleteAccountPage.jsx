@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { t } from '../i18n/index.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { Button } from '../components/ui/index.js'
-import { setReturnTo, takeReturnTo } from '../services/auth/authStorage.js'
+import { clearReturnTo, readToken, setReturnTo, takeReturnTo } from '../services/auth/authStorage.js'
 import SignInSheet from '../features/account/SignInSheet.jsx'
 
 /**
@@ -23,6 +23,16 @@ export default function DeleteAccountPage() {
       navigate('/settings/privacy', { replace: true })
     }
   }, [signedIn, navigate])
+
+  // The player closed the sheet: a later sign-in from another page must not come back here.
+  // The token is saved before the sheet closes, so a finished email sign-in is not mistaken for giving up.
+  function closeSheet() {
+    if (!readToken()) {
+      asked.current = false
+      clearReturnTo()
+    }
+    setOpen(false)
+  }
 
   function startSignIn() {
     asked.current = true
@@ -52,7 +62,7 @@ export default function DeleteAccountPage() {
           <Button variant="primary" onClick={startSignIn} data-testid="delpage-sign-in">
             {t('delpage.signIn')}
           </Button>
-          <SignInSheet open={open} onClose={() => setOpen(false)} />
+          <SignInSheet open={open} onClose={closeSheet} />
         </>
       )}
 
