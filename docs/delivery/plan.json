@@ -1643,6 +1643,41 @@
       ],
       "issue": 114,
       "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/114"
+    },
+    {
+      "id": "S-51",
+      "title": "Show the privacy policy and terms in the app from docs/legal",
+      "role": "react",
+      "asA": "player or store reviewer",
+      "iWant": "to read the real privacy policy and terms in the app and on the web",
+      "soThat": "the store listing has a working privacy policy URL and players know their rights",
+      "acceptance": [
+        "Given /privacy and /legal (terms), when they open, then they show the text of docs/legal/privacy-policy.md and docs/legal/terms.md, bundled at build time (no runtime fetch to another site), with headings, lists, tables and links readable at 200 % text size.",
+        "Given the policy markdown has HTML comments (source notes), then they are not shown.",
+        "Given the pages, then they link to /delete-account and /accessibility, and the settings and sign-in sheet links reach them.",
+        "Given the text changes in docs/legal, when the app is built again, then the pages show the new text with no code change.",
+        "Given a markdown renderer, then it is a small allow-listed renderer or a build-time conversion with no raw HTML injection (no dangerouslySetInnerHTML of unsanitised input), and the CSP needs no change."
+      ],
+      "requirements": [
+        "NFR-03",
+        "NFR-11"
+      ],
+      "files": [
+        "frontend/src/pages/PrivacyPage.jsx",
+        "frontend/src/pages/LegalPage.jsx",
+        "frontend/src/features/legal/",
+        "frontend/vite.config.js",
+        "frontend/src/i18n/en.js"
+      ],
+      "skills": [
+        "privacy-policy",
+        "terms-of-service",
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-38",
+        "S-50"
+      ]
     }
   ]
 }

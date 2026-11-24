@@ -132,6 +132,7 @@
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
+    "Organiser: create issue for S-51 (in-app privacy policy and terms pages; react after #116)",
     "Organiser: create the issue for S-49 and spawn ui",
     "test: final report #115 done",
     "architect: compliance audit done (#113); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
