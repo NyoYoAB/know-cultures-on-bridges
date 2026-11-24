@@ -54,7 +54,9 @@ describe('trayView', () => {
 
 describe('bridge helpers', () => {
   it('maps a bible bridge id to an engine type', () => {
-    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'moon-arch' }).type).toBe('stone-arch')
+    // Since F-23 (#97) moon-arch is its own engine type; mapped ids such as covered-wind-rain still map.
+    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'moon-arch' }).type).toBe('moon-arch')
+    expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'covered-wind-rain' }).type).toBe('covered-wooden')
     expect(bridgeSpec({ id: 's1', text: 'A {b1}.', bridge: 'rope' }).type).toBe('rope')
   })
 

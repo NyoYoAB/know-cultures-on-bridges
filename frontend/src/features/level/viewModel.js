@@ -60,6 +60,22 @@ export function sentenceOf(level, blankId) {
   return level.sentences.find((s) => s.text.includes(`{${blankId}}`)) ?? level.sentences[0]
 }
 
+/** Is this blank one of the planks of the sentence on the bridge? The scene knows only the planks of the bridge it shows. */
+export const isOnSentence = (level, blankId, sentenceId) => Boolean(blankId) && sentenceOf(level, blankId).id === sentenceId
+
+/** Blanks of one sentence that are already filled: the planks to light when that sentence's bridge is shown. */
+export function filledOnSentence(level, session, sentenceId) {
+  return Object.keys(session.filled).filter((id) => isOnSentence(level, id, sentenceId))
+}
+
+/** Does the player see the drawbridge move for this sentence? It opens and closes when every blank of the sentence is filled. */
+export function drawbridgeDone(level, session, sentenceId) {
+  const s = level.sentences.find((x) => x.id === sentenceId)
+  if (s?.bridge !== 'drawbridge') return false
+  const ids = [...s.text.matchAll(/\{(b\d+)\}/g)].map((m) => m[1])
+  return ids.length > 0 && ids.every((id) => session.filled[id])
+}
+
 /** Bridge spec for one sentence: one sentence slot, then one plank slot per blank in reading order. */
 export function bridgeSpec(sentence) {
   const ids = [...sentence.text.matchAll(/\{(b\d+)\}/g)].map((m) => m[1])
