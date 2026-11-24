@@ -30,3 +30,7 @@ def install() -> None:
     access = logging.getLogger("uvicorn.access")
     if not any(isinstance(f, RedactAuthQuery) for f in access.filters):
         access.addFilter(RedactAuthQuery())
+    # httpx and httpcore log every request URL at INFO and DEBUG. Keep them to warnings, so that no
+    # URL with a code or token in its query can reach the log (S-35).
+    for name in ("httpx", "httpcore"):
+        logging.getLogger(name).setLevel(logging.WARNING)

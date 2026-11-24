@@ -1,0 +1,176 @@
+{
+  "id": "w4-l10",
+  "world": "w4",
+  "order": 10,
+  "cefr": "B1",
+  "title": "The Bridge That Never Grows Old",
+  "hints": 1,
+  "grid": {
+    "cols": 12,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "For five hundred years, people have {b1} this bridge every June.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s2",
+      "text": "If young people learn the skill, the tradition will {b2}.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s3",
+      "text": "The elders {b3} the young people how to weave the ropes.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s4",
+      "text": "The Inca built long roads that {b4} towns across the mountains.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s5",
+      "text": "You must not {b5} the bridge until the elders say it is ready.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s6",
+      "text": "This long journey has {b6} us across many rivers and mountains.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s7",
+      "text": "I really hope that we will {b7} again at the next bridge.",
+      "bridge": "grass-rope-andes"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "repaired",
+      "dir": "across",
+      "row": 2,
+      "col": 2,
+      "options": [
+        "repaired",
+        "prepared",
+        "repeated"
+      ],
+      "explain": {
+        "prepared": "You prepare food or a plan. People fix the old bridge.",
+        "repeated": "You repeat words. This is about fixing the bridge."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "survive",
+      "dir": "down",
+      "row": 0,
+      "col": 11,
+      "options": [
+        "survive",
+        "outlive",
+        "retired"
+      ],
+      "explain": {
+        "outlive": "\"Outlive\" needs an object, like \"outlive us\". The sentence ends after the verb.",
+        "retired": "After \"will\" we use the base form. A tradition does not retire."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "teach",
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "teach",
+        "learn",
+        "speak"
+      ],
+      "explain": {
+        "learn": "The elders know the skill. They give it to the young people.",
+        "speak": "You speak a language. You do not \"speak someone how to\" do things."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "connected",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "connected",
+        "connector",
+        "reflected"
+      ],
+      "explain": {
+        "connector": "\"Connector\" is a noun. After \"that\" we need a verb here.",
+        "reflected": "Water or glass reflects light. Roads do not."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "cross",
+      "dir": "across",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "cross",
+        "crash",
+        "press"
+      ],
+      "explain": {
+        "crash": "To crash is to hit something hard. That is never the plan.",
+        "press": "You press a button. You walk over a bridge."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "carried",
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "carried",
+        "covered",
+        "hurried"
+      ],
+      "explain": {
+        "covered": "We do not say \"covered us across\". The journey moved us.",
+        "hurried": "We do not say \"hurried us across\" here. We need a verb about moving people."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "meet",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "meet",
+        "meat",
+        "melt"
+      ],
+      "explain": {
+        "meat": "\"Meat\" is food. It sounds the same, but we need a verb.",
+        "melt": "Ice melts. Friends do not melt."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Inca road system was very long, perhaps about 40,000 kilometres.",
+    "source": "Inca road system, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Inca_road_system",
+    "quote": "It was about 40,000 kilometres (25,000 mi) long in total.",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

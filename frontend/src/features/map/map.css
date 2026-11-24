@@ -1,0 +1,19 @@
+/* Small feature styles for the world map. Uses the tokens of the design system. */
+.kc-map-world[data-reveal='new'] {
+  animation: kc-map-reveal 600ms ease-out both;
+}
+@keyframes kc-map-reveal {
+  from { opacity: 0; transform: translateY(var(--space-3)); }
+  to { opacity: 1; transform: none; }
+}
+/* With reduced motion the reveal is a plain fade. */
+:root[data-reduced-motion='true'] .kc-map-world[data-reveal='new'] {
+  animation-name: kc-map-fade;
+}
+@keyframes kc-map-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.kc-map-levels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); list-style: none; padding: 0; }
+.kc-map-card { display: block; width: 100%; min-block-size: var(--target-min); text-align: start; }
+.kc-map-card[aria-disabled='true'] { opacity: 0.75; }

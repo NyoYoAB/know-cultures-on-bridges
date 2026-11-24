@@ -1,16 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { t } from '../../i18n/index.js'
 import { useLevel } from '../../hooks/useLevel.js'
 import { useScene } from '../../hooks/useScene.js'
+import { diagnostics } from '../../services/diagnostics/instance.js'
 import { useSettings } from '../../hooks/useSettings.js'
 import { useCompactLayout } from '../../hooks/useCompactLayout.js'
 import { useAudio } from '../../hooks/useAudio.js'
+import { useProgress } from '../../hooks/useProgress.js'
+import { hasTutorialReplay, setTutorialReplay } from '../../storage/index.js'
+import TutorialCallout from '../tutorial/TutorialCallout.jsx'
+import { initialTutorial, shouldRunTutorial, tutorialReducer } from '../tutorial/tutorialMachine.js'
 import { allLevels } from '../../services/content/levels.js'
 import { hintsLeft } from '../../game/core/index.js'
 import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
-import { blankViews, blanksLeft, bridgeSpec, mapView, sentenceOf, trayView } from './viewModel.js'
+import { blankViews, blanksLeft, bridgeSpec, drawbridgeDone, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
 import './level.css'
 
 /** The level screen (FR-01 to FR-07, FR-16): scene, puzzle layer, HUD, feedback, result. */
@@ -21,6 +26,24 @@ export default function LevelPlay({ level }) {
   const { settings, update } = useSettings()
   const { status, state, select, choose, hint, resume, restart } = useLevel(level)
   const { session, selected, feedback, event } = state
+  const { progress, markTutorialDone } = useProgress()
+
+  // Tutorial (FR-12): first level only, until it was finished or skipped. "Replay tutorial" in the settings sets a device flag.
+  const [replay, setReplay] = useState(null)
+  const [tutorial, tutorialDispatch] = useReducer(tutorialReducer, initialTutorial)
+  useEffect(() => {
+    hasTutorialReplay().then(setReplay)
+  }, [])
+  const tutorialOn =
+    replay !== null &&
+    status === 'playing' &&
+    !tutorial.finished &&
+    shouldRunTutorial({ isFirstLevel: allLevels[0]?.id === level.id, tutorialDone: progress.tutorialDone, replay })
+  useEffect(() => {
+    if (!tutorial.finished || replay === null) return
+    markTutorialDone()
+    setTutorialReplay(false)
+  }, [tutorial.finished, replay, markTutorialDone])
 
   const sceneRef = useRef(null)
   const trayRef = useRef(null)
@@ -46,14 +69,17 @@ export default function LevelPlay({ level }) {
   const [displayId, setDisplayId] = useState(wanted.id)
   useEffect(() => {
     if (wanted.id === displayId) return undefined
-    const beat = event?.type === 'correct' ? (settings.reducedMotion ? 300 : 900) : 0
+    // A drawbridge that opens and closes needs a longer beat before the next sentence replaces it.
+    const lift = event?.type === 'correct' && drawbridgeDone(level, session, displayId)
+    const beat = event?.type === 'correct' ? (settings.reducedMotion ? 300 : lift ? 3200 : 900) : 0
     const timer = setTimeout(() => setDisplayId(wanted.id), beat)
     return () => clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wanted.id, displayId, event?.type, settings.reducedMotion])
   const sentence = useMemo(() => level.sentences.find((x) => x.id === displayId) ?? wanted, [level, displayId, wanted])
   const spec = useMemo(() => bridgeSpec(sentence), [sentence])
   // Is this blank on the bridge that is drawn now? (The scene knows only the planks of that bridge.)
-  const onBridge = useCallback((blankId) => blankId && sentenceOf(level, blankId).id === sentence.id, [level, sentence.id])
+  const onBridge = useCallback((blankId) => isOnSentence(level, blankId, sentence.id), [level, sentence.id])
 
   // Music of the world.
   useEffect(() => {
@@ -77,7 +103,7 @@ export default function LevelPlay({ level }) {
       .then(() => {
         if (cancelled) return
         // Light the planks of this sentence that are already filled (not the planks of other sentences).
-        for (const id of Object.keys(session.filled)) if (onBridge(id)) engine.lightPlank(id).catch(() => {})
+        for (const id of filledOnSentence(level, session, sentence.id)) engine.lightPlank(id).catch(() => {})
         if (onBridge(selected)) engine.walkTo(selected).catch(() => {})
       })
       .catch(() => {})
@@ -87,6 +113,20 @@ export default function LevelPlay({ level }) {
     // The bridge changes with the sentence only; fills and selection are handled by the effects below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine, spec, status === 'loading' || status === 'choose'])
+
+  // The tutorial follows the answers.
+  useEffect(() => {
+    if (event?.type === 'correct' || event?.type === 'complete') tutorialDispatch({ type: 'answered', outcome: 'correct' })
+    else if (event?.type === 'wrong') tutorialDispatch({ type: 'answered', outcome: 'wrong' })
+  }, [event])
+  // Diagnostics (only when the player allowed it): which level started, which hints, which level ended.
+  useEffect(() => {
+    if (status === 'playing') diagnostics.track('level_start', level.id)
+  }, [status, level.id])
+  useEffect(() => {
+    if (event?.type === 'hint') diagnostics.track('hint_used', level.id)
+    if (event?.type === 'complete') diagnostics.track('level_complete', level.id)
+  }, [event, level.id])
 
   // Scene, sound and haptics follow the events of the state machine (one run per event id).
   const lastEvent = useRef(0)
@@ -103,26 +143,32 @@ export default function LevelPlay({ level }) {
     } else if (event.type === 'correct' || event.type === 'complete') {
       audio.playEffect(event.type === 'complete' ? 'complete' : 'correct')
       audio.haptic('success')
-      if (onBridge(event.blankId)) engine?.lightPlank(event.blankId).catch(() => {})
-      if (event.type === 'correct' && onBridge(selected)) engine?.walkTo(selected).catch(() => {})
+      const lit = onBridge(event.blankId) ? engine?.lightPlank(event.blankId).catch(() => {}) : undefined
+      // When the sentence of a drawbridge is complete the leaves rise and come down again (engine.openBridge and closeBridge, #97).
+      // Both calls do nothing on a bridge that does not move.
+      const lift = onBridge(event.blankId) && drawbridgeDone(level, session, sentence.id)
+      const bridgeDone = lift
+        ? Promise.resolve(lit).then(() => engine.openBridge?.()).then(() => engine.closeBridge?.()).catch(() => {})
+        : Promise.resolve(lit)
+      if (event.type === 'correct' && onBridge(selected)) bridgeDone.then(() => engine?.walkTo(selected)).catch(() => {})
       if (event.type === 'complete') {
         // At the end of the last level of a world, the world's signature moment plays too (engine.playSignature, #93).
         const lastOfWorld = allLevels[allLevels.findIndex((l) => l.id === level.id) + 1]?.world !== level.world
         const done = engine
-          ? engine
-              .runTo(event.blankId)
+          ? bridgeDone
+              .then(() => engine.runTo(event.blankId))
               .catch(() => {})
               .then(() => engine.celebrate())
               .then(() => (lastOfWorld ? engine.playSignature?.() : undefined))
               .catch(() => {})
           : Promise.resolve()
         // The result shows after the celebration (and the signature moment), or after a short time at most.
-        Promise.race([done, new Promise((r) => setTimeout(r, lastOfWorld ? 7000 : 1600))]).then(() => setResultEventId(event.id))
+        Promise.race([done, new Promise((r) => setTimeout(r, lastOfWorld ? 7000 : lift ? 5000 : 1600))]).then(() => setResultEventId(event.id))
       }
       // The choice tray gets new words after a correct answer: focus goes back to it.
       requestAnimationFrame(() => trayRef.current?.querySelector('[role="radio"][tabindex="0"]')?.focus())
     }
-  }, [event, engine, audio, level, selected, onBridge])
+  }, [event, engine, audio, level, selected, onBridge, session, sentence.id])
 
   const blanks = useMemo(() => blankViews(level, session), [level, session])
   const map = useMemo(() => mapView(level, session), [level, session])
@@ -162,7 +208,10 @@ export default function LevelPlay({ level }) {
   const index = allLevels.findIndex((l) => l.id === level.id)
   const nextLevel = allLevels[index + 1] ?? null
   const sentenceNode = (
-    <SentenceBlanks sentence={sentence} blanks={blanks} activeId={selected} onSelect={select} disabled={status !== 'playing' || session.complete} />
+    <SentenceBlanks sentence={sentence} blanks={blanks} activeId={selected} onSelect={(id) => {
+      tutorialDispatch({ type: 'selected' })
+      select(id)
+    }} disabled={status !== 'playing' || session.complete} />
   )
   const sceneReady = engine && anchors.length > 0
 
@@ -193,6 +242,9 @@ export default function LevelPlay({ level }) {
         <CrossingMap {...map} activeBlankId={selected} glow={session.complete ? map.cells.map((c) => `${c.row},${c.col}`) : []} />
       </PuzzleHud>
       <p>{t('level.hudBlanks', { n: left })}</p>
+      {tutorialOn && (
+        <TutorialCallout step={tutorial.step} onNext={() => tutorialDispatch({ type: 'next' })} onSkip={() => tutorialDispatch({ type: 'skip' })} />
+      )}
 
       <Feedback {...feedbackProps} />
 

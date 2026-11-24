@@ -22,7 +22,9 @@ from sqlalchemy.orm import Session
 from ..config import get_settings
 from ..db import get_db
 from ..services import google_auth
+from ..services.client_ip import client_ip
 from ..services.identity import find_or_create_user
+from ..services.rate_limit import RateLimiter, enforce
 from ..services.tokens import create_token
 
 logger = logging.getLogger(__name__)
@@ -35,6 +37,15 @@ COOKIE_PATH = "/api/auth"
 COOKIE_MAX_AGE_SECONDS = 600
 NONCE_PATTERN = re.compile(r"^[A-Za-z0-9-]{16,64}$")
 NATIVE = "native"
+
+# S-35: one IP may call the sign-in routes (start and callback together) 30 times in 15 minutes.
+# A normal sign-in uses 2 or 3 calls. Apple sign-in (S-32) shares this limiter.
+signin_per_ip = RateLimiter(limit=30, window_seconds=15 * 60)
+
+
+def limit_signin(request: Request) -> None:
+    """Dependency: 429 with Retry-After when one IP calls the sign-in routes too often."""
+    enforce(signin_per_ip, client_ip(request))
 
 
 def _end_url(platform: str | None) -> str:
@@ -68,7 +79,7 @@ def _same(a: str, b: str) -> bool:
     return hmac.compare_digest(a.encode(), b.encode())
 
 
-@router.get("/google")
+@router.get("/google", dependencies=[Depends(limit_signin)])
 async def google_start(
     request: Request,
     nonce: str = "",
@@ -106,7 +117,7 @@ async def google_start(
     return response
 
 
-@router.get("/google/callback")
+@router.get("/google/callback", dependencies=[Depends(limit_signin)])
 async def google_callback(
     request: Request,
     code: str | None = None,

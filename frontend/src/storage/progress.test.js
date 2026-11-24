@@ -33,3 +33,11 @@ describe('mergeProgress', () => {
     expect(recordCompletion(EMPTY_PROGRESS, 'w1-l01', 2).levels['w1-l01'].bestStars).toBe(2)
   })
 })
+
+describe('server conversion', () => {
+  it('round-trips', async () => {
+    const { toServer, fromServer } = await import('./progress.js')
+    expect(fromServer(toServer(B))).toEqual(B)
+    expect(fromServer(null)).toEqual({ levels: {}, tutorialDone: false })
+  })
+})

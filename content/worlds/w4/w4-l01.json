@@ -1,0 +1,155 @@
+{
+  "id": "w4-l01",
+  "world": "w4",
+  "order": 1,
+  "cefr": "B1",
+  "title": "Weaving the Grass Bridge",
+  "hints": 1,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The villagers have {b1} the old grass bridge every year for centuries.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s2",
+      "text": "If it rains tomorrow, we will {b2} the work until Sunday.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s3",
+      "text": "Women {b3} thin grass into long, strong cords for the bridge.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s4",
+      "text": "You must {b4} carefully, because the bridge moves in the wind.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s5",
+      "text": "Inti has never {b5} across a bridge as high as this one.",
+      "bridge": "grass-rope-andes"
+    },
+    {
+      "id": "s6",
+      "text": "You should always {b6} the ropes before you put your weight on them.",
+      "bridge": "grass-rope-andes"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "rebuilt",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "rebuilt",
+        "removed",
+        "ignored"
+      ],
+      "explain": {
+        "removed": "If they removed it every year, there would be no bridge to cross.",
+        "ignored": "Ignoring the bridge would not keep it strong for centuries."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "delay",
+      "dir": "across",
+      "row": 5,
+      "col": 4,
+      "options": [
+        "delay",
+        "avoid",
+        "speed"
+      ],
+      "explain": {
+        "avoid": "We cannot avoid the work. Rain only moves it to another day.",
+        "speed": "We say \"speed up\" the work, and rain does not make work faster."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "twist",
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "twist",
+        "twins",
+        "waste"
+      ],
+      "explain": {
+        "twins": "Twins are two children born together. Here we need a verb.",
+        "waste": "To waste grass is to use it badly. The women make cords from it."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "step",
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "options": [
+        "step",
+        "skip",
+        "spin"
+      ],
+      "explain": {
+        "skip": "Skipping is quick and jumpy. That is not careful on a moving bridge.",
+        "spin": "To spin is to turn round and round. That is dangerous on a bridge."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "walked",
+      "dir": "down",
+      "row": 1,
+      "col": 5,
+      "options": [
+        "walked",
+        "talked",
+        "wanted"
+      ],
+      "explain": {
+        "talked": "You talk with words. You cannot talk across a bridge.",
+        "wanted": "\"Has never wanted across\" is not correct English. We need a verb of movement."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "check",
+      "dir": "down",
+      "row": 1,
+      "col": 1,
+      "options": [
+        "check",
+        "catch",
+        "touch"
+      ],
+      "explain": {
+        "catch": "You catch a ball. Here you look at the ropes to see if they are safe.",
+        "touch": "Touching the ropes does not tell you if they are strong and safe."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Q'eswachaka rope bridge in Peru is renewed every year.",
+    "source": "Queshuachaca, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Queshuachaca",
+    "quote": "renewing the bridge annually, during the second week of June",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}
