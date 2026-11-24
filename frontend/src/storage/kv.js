@@ -40,3 +40,16 @@ export async function kvDel(key) {
     }
   }
 }
+
+/** Remove every value this app keeps on the device (the "kcb:" keys). */
+export async function kvClearAll() {
+  memory.clear()
+  if (useMemory) return
+  try {
+    const { keys, delMany } = await import('idb-keyval')
+    const mine = (await keys()).filter((k) => typeof k === 'string' && k.startsWith(PREFIX))
+    await delMany(mine)
+  } catch {
+    useMemory = true
+  }
+}

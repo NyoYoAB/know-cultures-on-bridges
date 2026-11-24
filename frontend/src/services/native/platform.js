@@ -49,3 +49,17 @@ export async function closeLoginPage() {
     // The browser may already be closed.
   }
 }
+
+/**
+ * Hand a file to the player. On the web the browser downloads it. In the apps the file goes to the cache
+ * and the system share sheet opens, so the player can save it or send it (there is no download folder in a web view).
+ */
+export async function saveOrShareFile(blob, filename, saveBlob) {
+  if (!isNativeApp()) {
+    saveBlob(blob, filename)
+    return
+  }
+  const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
+  const written = await Filesystem.writeFile({ path: filename, data: await blob.text(), directory: Directory.Cache, encoding: Encoding.UTF8 })
+  await Share.share({ title: filename, files: [written.uri] })
+}

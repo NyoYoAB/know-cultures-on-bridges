@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AudioProvider } from './context/AudioProvider.jsx'
+import { ConsentProvider } from './context/ConsentProvider.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
 import { SyncProvider } from './context/SyncProvider.jsx'
 import { ProgressProvider } from './context/ProgressProvider.jsx'
@@ -14,7 +15,11 @@ import PrivacyPage from './pages/PrivacyPage.jsx'
 import LegalPage from './pages/LegalPage.jsx'
 import AuthSuccessPage from './pages/AuthSuccessPage.jsx'
 import AuthErrorPage from './pages/AuthErrorPage.jsx'
+import PrivacySettingsPage from './pages/PrivacySettingsPage.jsx'
 import UpdatePrompt from './features/pwa/UpdatePrompt.jsx'
+import AuthDeletedPage from './pages/AuthDeletedPage.jsx'
+import AuthDeleteErrorPage from './pages/AuthDeleteErrorPage.jsx'
+import { AUTH_NAV_EVENT } from './services/auth/fragment.js'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 // Dev only: every UI kit component on one page. Not in production builds.
@@ -34,6 +39,17 @@ function FocusOnNavigate() {
   return null
 }
 
+/** The native deep-link handler is outside the router. It sends a window event, and this moves to the page. */
+function AuthDeepLinkNavigator() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    const go = (e) => navigate(e.detail, { replace: true })
+    window.addEventListener(AUTH_NAV_EVENT, go)
+    return () => window.removeEventListener(AUTH_NAV_EVENT, go)
+  }, [navigate])
+  return null
+}
+
 function Shell() {
   return (
     <>
@@ -46,15 +62,19 @@ function Shell() {
       <UpdatePrompt />
       <main id="main" tabIndex={-1}>
         <FocusOnNavigate />
+        <AuthDeepLinkNavigator />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/worlds" element={<WorldMapPage />} />
           <Route path="/level/:levelId" element={<LevelPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/settings/privacy" element={<PrivacySettingsPage />} />
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/auth/success" element={<AuthSuccessPage />} />
           <Route path="/auth/error" element={<AuthErrorPage />} />
+          <Route path="/auth/deleted" element={<AuthDeletedPage />} />
+          <Route path="/auth/delete-error" element={<AuthDeleteErrorPage />} />
           {UiKitDemo && (
             <Route path="/dev/ui" element={<Suspense fallback={null}><UiKitDemo /></Suspense>} />
           )}
@@ -68,6 +88,7 @@ function Shell() {
 export default function App() {
   return (
     <SettingsProvider>
+      <ConsentProvider>
       <AudioProvider>
         <ProgressProvider>
           <AuthProvider>
@@ -79,6 +100,7 @@ export default function App() {
           </AuthProvider>
         </ProgressProvider>
       </AudioProvider>
+      </ConsentProvider>
     </SettingsProvider>
   )
 }

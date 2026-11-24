@@ -1,9 +1,9 @@
+import { Link, useNavigate } from 'react-router-dom'
 import { t } from '../i18n/index.js'
 import { useSettings } from '../hooks/useSettings.js'
 import { Button } from '../components/ui/index.js'
 import { allLevels } from '../services/content/levels.js'
 import { setTutorialReplay } from '../storage/index.js'
-import { useNavigate } from 'react-router-dom'
 import AccountSection from '../features/account/AccountSection.jsx'
 import { TEXT_SIZES, QUALITIES } from '../storage/settings.js'
 
@@ -54,6 +54,9 @@ export default function SettingsPage() {
           {t('tutorial.replay')}
         </Button>
       </section>
+      <p>
+        <Link to="/settings/privacy">{t('privset.link')}</Link>
+      </p>
     </section>
   )
 }
