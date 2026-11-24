@@ -1602,6 +1602,41 @@
       ],
       "dependsOn": [
         "S-14"
+      ],
+      "issue": 112,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/112"
+    },
+    {
+      "id": "S-50",
+      "title": "Add a public web page for account deletion (Google Play) and the iOS privacy manifest",
+      "role": "react",
+      "asA": "Android or iOS player",
+      "iWant": "to find how to delete my account without installing the app, and an app that declares its data use",
+      "soThat": "my rights work from the web and the store reviews pass",
+      "acceptance": [
+        "Given /delete-account on the web, when anyone opens it without signing in, then it explains the in-app steps (Settings > Privacy and your data > Delete my account), offers Sign in then delete on the web, says what is deleted and what stays (device data, provider backups), and links to the privacy policy.",
+        "Given the route, then it is listed for the Google Play Data safety form in docs/delivery/deployment.md.",
+        "Given the iOS project, then frontend/ios/App/App/PrivacyInfo.xcprivacy declares no tracking, the collected data types and the required-reason APIs used by the Capacitor plugins.",
+        "Given compliance findings DD-009 and SDK-006, when the audit runs again, then they are no longer detected."
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-03"
+      ],
+      "files": [
+        "frontend/src/pages/DeleteAccountPage.jsx",
+        "frontend/src/App.jsx",
+        "frontend/src/i18n/en.js",
+        "frontend/ios/App/App/PrivacyInfo.xcprivacy",
+        "docs/delivery/deployment.md"
+      ],
+      "skills": [
+        "data-deletion-privacy-rights",
+        "third-party-sdk-audit",
+        "capacitor-mobile-wrap"
+      ],
+      "dependsOn": [
+        "S-33"
       ]
     }
   ]
