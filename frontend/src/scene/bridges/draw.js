@@ -4,14 +4,16 @@
 
 import { DECK } from '../engine/bridgeSlots.js'
 import { hexToNumber, mix } from '../engine/color.js'
+import { drawExtra, EXTRA_TYPES } from './draw-more.js'
 import { WATERLINE, surfaceY } from './geometry.js'
 
 const X0 = DECK.x
 const X1 = DECK.x + DECK.width
 const BOTTOM = 960
+const STONE = new Set(['stone-arch', 'many-arched-stone', 'moon-arch', 'canal-step', 'many-arch-stone', 'monsoon-causeway'])
 
 function colours(palette, type) {
-  const stone = type === 'stone-arch' || type === 'many-arched-stone'
+  const stone = STONE.has(type)
   const base = stone ? mix(palette.far, palette.shade, 0.4) : mix(palette.plank, palette.shade, 0.45)
   return {
     main: base,
@@ -22,13 +24,13 @@ function colours(palette, type) {
   }
 }
 
-const pts = (type, step = 20) => {
+export const pts = (type, step = 20) => {
   const out = []
   for (let x = X0 - 30; x <= X1 + 30; x += step) out.push([x, surfaceY(type, x)])
   return out
 }
 
-function ribbon(g, line, thickness, fill, edge) {
+export function ribbon(g, line, thickness, fill, edge) {
   const poly = []
   for (const [x, y] of line) poly.push(x, y)
   for (let i = line.length - 1; i >= 0; i--) poly.push(line[i][0], line[i][1] + thickness)
@@ -36,14 +38,14 @@ function ribbon(g, line, thickness, fill, edge) {
   if (edge) g.poly(poly).stroke({ width: 3, color: edge, join: 'round' })
 }
 
-function stroke(g, line, width, color) {
+export function stroke(g, line, width, color) {
   g.moveTo(line[0][0], line[0][1])
   for (const [x, y] of line.slice(1)) g.lineTo(x, y)
   g.stroke({ width, color, cap: 'round', join: 'round' })
 }
 
 /** Arch opening: a half ellipse on top, straight sides down to `down` (the opening is open to the water). */
-function archHole(cx, baseY, rx, ry, down, n = 28) {
+export function archHole(cx, baseY, rx, ry, down, n = 28) {
   const poly = []
   for (let i = 0; i <= n; i++) {
     const a = Math.PI - (i / n) * Math.PI
@@ -56,6 +58,7 @@ function archHole(cx, baseY, rx, ry, down, n = 28) {
   return rev
 }
 
+/** Draw the bridge. Returns a controller for bridges that move ({ setOpen(u), destroy() }), or null. */
 export function drawBridge(PIXI, type, palette, layers) {
   const c = colours(palette, type)
   const { shadow, supports, deck, rails } = layers
@@ -65,7 +68,9 @@ export function drawBridge(PIXI, type, palette, layers) {
   for (const [k, a] of [[1.1, 0.06], [0.95, 0.07], [0.8, 0.08]]) shadow.ellipse((X0 + X1) / 2, WATERLINE + 26, (DECK.width / 2 + 60) * k, 16 * k).fill({ color: 0x000000, alpha: a })
 
   // Deck beam under the planks (the planks themselves are drawn per blank by bridge.js).
-  ribbon(deck, line, 30, c.dark, c.ink)
+  if (type !== 'drawbridge') ribbon(deck, line, 30, c.dark, c.ink)
+
+  if (EXTRA_TYPES.has(type)) return drawExtra(PIXI, type, palette, layers, c)
 
   if (type === 'stone-arch') {
     const top = pts(type).map(([x, y]) => [x, y + 24])
@@ -153,7 +158,10 @@ export function drawBridge(PIXI, type, palette, layers) {
     }
     rails.stroke({ width: 3, color: c.dark })
     rails.rect(X0 - 30, DECK.y - 62, DECK.width + 60, 8).fill(c.main).stroke({ width: 2.5, color: c.ink })
+    // Benches along the back wall, as in the bible (a covered bridge with a roof and benches).
+    for (const x of [X0 + 70, X0 + DECK.width * 0.5, X1 - 190]) rails.roundRect(x, DECK.y - 22, 120, 10, 3).fill(c.light).stroke({ width: 2, color: c.ink })
   }
+  return null
 }
 
 const sqr = (u) => (2 * u - 1) ** 2
