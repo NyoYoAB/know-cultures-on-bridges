@@ -1,0 +1,70 @@
+# Test report
+
+Owner: test engineer · Run on: develop at `e4724e4` (after PR #110) · Date: 2026-11-24 · Sources: [test-plan.md](test-plan.md), [requirements.md](requirements.md)
+
+All results below come from one local run on Windows 11 (Node, Chrome with `playwright-core`, Python 3.14 in a venv). I ran the same commands as `.github/workflows/ci.yml` and `content.yml`. I did not trigger any workflow, and I did not run `mobile.yml`.
+
+## Result
+
+| Check | Command | Result |
+|---|---|---|
+| Backend lint | `ruff check app tests alembic` | Pass, no findings |
+| Backend tests | `pytest -q` | 221 passed, 0 failed |
+| Migrations | `alembic upgrade head`, then `downgrade base` | Pass (SQLite) |
+| Frontend lint | `npm run lint` | Pass |
+| Frontend types | `npm run typecheck` | Pass |
+| Frontend unit tests | `npm run test:coverage` | 342 passed in 33 files, 0 failed |
+| Frontend coverage | same run | 98.94 % statements, 96.19 % branches, 97.87 % functions, 99.3 % lines |
+| Frontend build | `npm run build` | Pass |
+| Browser e2e | `node tests/e2e.mjs` | 50 of 50 checks pass |
+| Content tool tests | `npm run test:content` | 32 passed, 0 failed |
+| Content validation | `npm run content:validate -- content/worlds` | 50 levels, 0 errors, 0 warnings |
+| Content release gate | `npm run content:validate -- --release content/worlds` | 50 levels (10 in each of the 5 worlds), 0 errors, 0 warnings |
+
+Flaky tests: none seen. I ran the e2e script several times during the build phase and on this run, with no random failure.
+
+## What the e2e checks cover
+
+| Group | Checks |
+|---|---|
+| Base (S-03) | First screen, heading, no page errors, no external request, API call, Bearer token, auth-expired event, network error text |
+| J1 Guest first level | Tutorial shows and can be skipped, stars and cultural fact on the result, level 1 done, level 2 open, level 3 locked, progress kept after reload, tutorial does not return |
+| Locked levels and map | A locked level opened by URL does not open, the page names the level to finish first, focus on the next level, a locked card shows a message and stays on the map, five worlds listed |
+| J3 Wrong choice | Explanation shown, blank stays open, the wrong word is struck out, the right word moves on |
+| J6 Offline play | Level completes offline, no sync request while offline, a sync request with the stars after the network returns |
+| J2 Sign-in and merge | Sign-in sheet with Not now, 13+ note and privacy link, the server progress shows, the higher stars are kept, token as Bearer, a 401 signs out and play continues as a guest |
+| Privacy | No diagnostics call before consent, Allow and No thanks have the same height and look, neither is pre-selected |
+
+## Acceptance criteria and gaps
+
+Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a gap that I did not close.
+
+| Area | Tested by | Status |
+|---|---|---|
+| Level play, hints, stars, unlocks (FR-01 to FR-07) | U (game core, view model), B (J1, J3, locks, map) | Covered |
+| Tutorial and onboarding | U, B (J1) | Covered |
+| Sign-in: Google, email code, Apple | A (`test_auth_google`, `test_auth_email`, `test_auth_apple`), U, B (J2 with a mocked backend) | Covered with fakes. Open: no real Google or Apple call |
+| Progress sync, max merge | A (`test_progress`), U, B (J2, J6) | Covered |
+| Account export and deletion, Apple revocation | A (`test_me`, `test_me_delete_apple`, 17 tests), U (jsdom pages and client) | Covered. Open: no live browser-to-backend run of the Apple step |
+| Opt-in diagnostics | A (`test_diagnostics`), B (consent screen, no call before consent) | Covered |
+| API security baseline | A (`test_security`: headers, body limit, CORS, log filters) | Covered. Open: the edge headers and CSP of the real Vercel deployment |
+| Content quality (NFR-09) | Content tool tests, `validate` and `--release` for all 50 levels | Covered by the tool. A human review of each level is an owner task, not a test |
+| AI cost (NFR-05) | None needed: no AI call at play time | Not applicable |
+| Legal pages | `npm run legal:check` | Red by design: 38 owner TODOs (see below) |
+
+## Open gaps
+
+1. **Drawbridge timing in a real browser.** The unit tests cover `drawbridgeDone`. Nobody checked the lift and the 3.2 s and 5 s waits on a real drawbridge level (w2-l04, w2-l09). The e2e has no path for it. Needs a manual check or a new journey.
+2. **Release blocker: `legal:check` is red.** 38 owner facts are still open in `docs/legal`. The legal pages must not ship with these TODOs.
+3. **Mobile apps.** I did not run `mobile.yml`, build iOS or Android, or test the Capacitor wrap, the deep-link return, the native share sheet, or Sign in with Apple on a device.
+4. **Performance (NFR-01).** No frame-rate or first-load measurement on a reference device. The unit and e2e tests do not measure it.
+5. **Compatibility (NFR-07).** The browser tests run in Chrome only. Safari, Firefox, and Edge were not tested.
+6. **Accessibility (NFR-04).** The tests check keyboard focus on the map and the tutorial, and labels in the unit tests. I ran no screen reader check and no full WCAG audit (for example axe) on all screens.
+7. **Real services.** Google, Apple, email delivery, and the Postgres database were not used. The backend tests use fakes and SQLite, and the migrations ran on SQLite. A migration run on Postgres is left to the CI job.
+8. **Backend coverage** is not measured: the project has no coverage tool for Python.
+9. **Content tool tests** do not prove the quality of the English. They check structure, the CEFR tag, and the approval flag.
+
+## Notes
+
+- Real CI runs on GitHub are the gate that the architect counts. This report shows the local run on the same commit.
+- Test data and fakes are in `backend/tests/conftest.py`, `frontend/tests/e2e.mjs`, and `frontend/tests/journeys.mjs`.
