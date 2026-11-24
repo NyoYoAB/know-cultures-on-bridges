@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import log_filters
 from .config import get_settings
+from .middleware import BodySizeLimitMiddleware, SecurityHeadersMiddleware
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -14,6 +15,9 @@ logger = logging.getLogger(__name__)
 log_filters.install()
 
 settings = get_settings()
+
+# Largest legitimate body: a progress PUT with every level is about 10 KB (S-35: 64 KB).
+MAX_REQUEST_BYTES = 64 * 1024
 
 
 @asynccontextmanager
@@ -37,6 +41,9 @@ app = FastAPI(
     openapi_url="/openapi.json" if settings.debug else None,
 )
 
+# Innermost: a 413 answer then also passes through CORS and the security headers.
+app.add_middleware(BodySizeLimitMiddleware, max_bytes=MAX_REQUEST_BYTES)
+
 # The API uses Bearer tokens, so cross-origin credentials stay off.
 app.add_middleware(
     CORSMiddleware,
@@ -47,16 +54,24 @@ app.add_middleware(
     expose_headers=["Content-Disposition", "Retry-After"],
 )
 
-# Add the security headers middleware LAST (skill: api-security-hardening),
-# so that it is the outermost and also covers CORS and error responses.
+# Outermost (added last): it also covers CORS, 404 and 413 answers.
+# HSTS only outside debug: a browser that sees HSTS for localhost keeps using https there.
+# In debug, /docs and /redoc get no CSP: Swagger UI loads its scripts from a CDN.
+app.add_middleware(
+    SecurityHeadersMiddleware,
+    hsts=not settings.debug,
+    csp_exempt_paths=("/docs", "/redoc") if settings.debug else (),
+)
 
 # Routers: one per feature.
-from .routers import auth_email, auth_google, me, progress  # noqa: E402
+from .routers import auth_apple, auth_email, auth_google, diagnostics, me, progress  # noqa: E402
 
 app.include_router(auth_google.router)
+app.include_router(auth_apple.router)
 app.include_router(auth_email.router)
 app.include_router(me.router)
 app.include_router(progress.router)
+app.include_router(diagnostics.router)
 
 
 @app.get("/")

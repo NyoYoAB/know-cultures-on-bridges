@@ -11,3 +11,4 @@ SQLAlchemy==2.1.9
 alembic==1.20.1
 psycopg[binary]==3.3.9
 PyJWT==2.15.1
+cryptography==50.0.2  # RS256 for the Apple id_token (S-32)
