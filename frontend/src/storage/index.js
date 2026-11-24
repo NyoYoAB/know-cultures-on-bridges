@@ -23,3 +23,10 @@ export const markAgeNoticeSeen = () => kvSet('ageNoticeSeen', true)
 export const saveSession = (session) => kvSet('session:' + session.levelId, session)
 export const loadSession = (levelId) => kvGet('session:' + levelId)
 export const clearSession = (levelId) => kvDel('session:' + levelId)
+
+// Worlds the player has already seen open, so a newly opened world gets a short reveal (S-25).
+export async function loadSeenWorlds() {
+  const raw = await kvGet('seenWorlds')
+  return Array.isArray(raw) ? raw : []
+}
+export const saveSeenWorlds = (ids) => kvSet('seenWorlds', ids)
