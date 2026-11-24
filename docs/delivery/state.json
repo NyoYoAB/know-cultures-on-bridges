@@ -30,7 +30,7 @@
     "worlds2and3": "approved by user 2026-11-21 (all 20 levels)",
     "worktrees": "all git worktrees live in .worktrees/<name> inside the repo",
     "appleRevocation": "2026-11-23 user: re-confirm at deletion. No Apple token stored; delete flow takes a fresh Apple authorization code, exchanges it, revokes, then deletes. Revocation failure never blocks deletion (PII-free warning).",
-    "ciBilling": "2026-11-23: GitHub Actions blocked by billing. No merges until Organiser confirms CI runs; local test passes do not replace CI.",
+    "ciBilling": "2026-11-23 Actions blocked by billing; 2026-11-24 resolved: user made the repo public",
     "moonArchOverlap": "2026-11-23: #105 merges first; then react rebases #101 and #106 and drops their copy of the moon-arch assertion in viewModel.test.js",
     "worlds4and5": "approved by user 2026-11-23 (all 20 levels): \"i approve w4 and w5\""
   },
@@ -98,9 +98,7 @@
     96,
     94,
     74,
-    97
-  ],
-  "open": [
+    97,
     105,
     98,
     99,
@@ -115,9 +113,11 @@
     107,
     108,
     109,
-    103,
     100,
     102,
+    103
+  ],
+  "open": [
     110
   ],
   "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
@@ -125,16 +125,16 @@
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "Organiser: tell architect when CI runs",
-    "then architect merges in mergeOrder (green CI + test pass each)",
-    "after #105: react rebases #101 and #106 (drop duplicate moon-arch assertion), test re-checks",
-    "#110 (S-43) after #78 #82 #85 #89"
+    "test: update #110 on develop, then architect merges it",
+    "architect: ask test for the final test report; run production-compliance-audit on develop; plan fixes for critical/high findings",
+    "then Organiser starts the Documentation Steward; then cicd release PR",
+    "user: listen to audio (F-19); fill legal owner TODOs (legal:check is a release blocker)"
   ],
   "owners": {
-    "react": "#106 drawbridge, #89 deletion screen (Apple re-confirm), rebases",
-    "test": "all PR local reviews, S-43 journeys",
-    "architect": "#108 S-32, #107, #104, #109, merges, state.json",
-    "notSpawned": "ui, cicd (ask Organiser)"
+    "architect": "#110 merge, final report, compliance audit, state.json",
+    "test": "#110, final test report",
+    "react": "idle",
+    "notSpawned": "ui, cicd, docs"
   },
   "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval. Then #100 and #102 (user approved 2026-11-23).",
   "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)",
@@ -154,5 +154,8 @@
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   },
-  "status": "IDLE since 2026-11-23 ~17:00 UTC: CI blocked by billing (re-run of #105 at 16:53 UTC did not start). No new stories, no review cycles, no workflow triggers until the Organiser says CI runs or relays approval of worlds 4/5 (#100, #102)."
+  "status": "2026-11-24: CI back (repo public). Merge queue done except #110 (S-43, test updating it).",
+  "lessons": [
+    "PRs green alone can break together (#104 + #107): update each PR with the latest develop before its CI counts"
+  ]
 }
