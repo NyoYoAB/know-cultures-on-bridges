@@ -7,17 +7,22 @@ a hashed address, live 10 minutes and are not linked to an account.
 import json
 import logging
 import uuid
+from urllib.parse import urlencode, urlsplit
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Response, status
-from pydantic import BaseModel
-from sqlalchemy import delete, select
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from ..config import get_settings
 from ..db import get_db
 from ..dependencies import get_user_id
 from ..models import Identity, LevelProgress, User, UserFlags
+from ..services import apple_auth
+from ..services.account import delete_user, has_identity
+from .auth_google import NONCE_PATTERN, limit_signin
 
 router = APIRouter(prefix="/api/me", tags=["account"])
 log = logging.getLogger("kcb.account")
@@ -66,6 +71,15 @@ def export(user_id: uuid.UUID = Depends(get_user_id), db: Session = Depends(get_
 
 class DeleteIn(BaseModel):
     confirm: Literal["DELETE"]
+    # Only after the Apple re-confirm step failed or the player cancelled it: delete without revoking.
+    apple_revocation: Literal["skipped"] | None = Field(default=None, alias="appleRevocation")
+
+
+APPLE_RECONFIRM_REQUIRED = "apple_reconfirm_required"
+
+
+def _needs_apple_reconfirm(db: Session, user_id: uuid.UUID) -> bool:
+    return apple_auth.can_revoke() and has_identity(db, user_id, "apple")
 
 
 @router.delete("", status_code=status.HTTP_204_NO_CONTENT)
@@ -73,15 +87,41 @@ def delete_account(
     body: DeleteIn, user_id: uuid.UUID = Depends(get_user_id), db: Session = Depends(get_db)
 ) -> Response:
     """Remove every row of the user in one transaction. The token then fails, because get_user_id
-    needs the user to exist. The log line has counts only, never the user ID."""
-    counts = {}
-    try:
-        for table in (LevelProgress, UserFlags, Identity):
-            counts[table.__tablename__] = db.execute(delete(table).where(table.user_id == user_id)).rowcount
-        db.execute(delete(User).where(User.id == user_id))
-        db.commit()  # one transaction: all rows go, or none
-    except Exception:
-        db.rollback()
-        raise
-    log.info("account deleted: %s", ", ".join(f"{k}={v}" for k, v in counts.items()))
+    needs the user to exist.
+
+    A player with an Apple identity gets 409 `apple_reconfirm_required` (when the server can revoke
+    Apple tokens): the app then uses POST /api/me/delete/apple. With `appleRevocation: "skipped"` the
+    account is deleted at once, so the Apple step never blocks a deletion.
+    """
+    if body.apple_revocation is None and _needs_apple_reconfirm(db, user_id):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=APPLE_RECONFIRM_REQUIRED)
+    note = "Apple revocation skipped by the player" if body.apple_revocation else ""
+    if note:
+        log.warning("Apple token not revoked: the player skipped the re-confirm step")
+    delete_user(db, user_id, note)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+class AppleDeleteIn(BaseModel):
+    confirm: Literal["DELETE"]
+    nonce: str = Field(min_length=16, max_length=64, pattern=NONCE_PATTERN.pattern)
+    platform: Literal["web", "native"] = "web"
+
+
+@router.post("/delete/apple", dependencies=[Depends(limit_signin)])
+def start_apple_delete(
+    body: AppleDeleteIn, user_id: uuid.UUID = Depends(get_user_id), db: Session = Depends(get_db)
+) -> dict:
+    """Start the Apple re-confirm step of an account deletion (S-32, decision 2026-11-23).
+
+    Returns `{"url": ...}`: the app navigates there (web: same tab; native: system browser). After
+    Apple, the server revokes the Apple token, deletes the account, and ends on `<auth end>/deleted`
+    (or `<auth end>/delete-error`, account kept). 409 if this player or this server has no Apple step.
+    """
+    if not _needs_apple_reconfirm(db, user_id):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="apple_reconfirm_not_needed")
+    if body.platform == "native" and not get_settings().app_deep_link_url:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="apple_reconfirm_not_needed")
+    ticket = apple_auth.create_delete_ticket(user_id, body.nonce, body.platform)
+    origin = urlsplit(get_settings().apple_redirect_uri)
+    return {"url": f"{origin.scheme}://{origin.netloc}/api/auth/apple/delete?{urlencode({'ticket': ticket})}"}

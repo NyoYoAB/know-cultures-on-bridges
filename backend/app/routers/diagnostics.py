@@ -31,7 +31,7 @@ def reset_limits() -> None:
 class EventIn(BaseModel):
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
     name: Literal["level_start", "level_complete", "hint_used", "tutorial_done"]
-    level_id: str | None = Field(default=None, alias="levelId", pattern=r"^w[1-9]-l[0-9]{2}$")
+    level_id: str | None = Field(default=None, alias="levelId", max_length=6, pattern=r"^w[1-9]-l[0-9]{2}$")
 
 
 class EventsIn(BaseModel):

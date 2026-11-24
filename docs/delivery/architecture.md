@@ -298,14 +298,16 @@ Base path `/api`. JSON only. All bodies have Pydantic limits (max lengths, max l
 | GET | `/api/auth/google?nonce=&platform=web\|native` | query | 302 to Google, state cookie | none |
 | GET | `/api/auth/google/callback` | Google code, state | 302 to `/auth/success#token=…&nonce=…` or app deep link | state cookie |
 | GET | `/api/auth/apple?nonce=&platform=` | query | 302 to Apple | none |
-| POST | `/api/auth/apple/callback` | form_post: code, id_token, state | 302 as for Google | state cookie |
+| POST | `/api/auth/apple/callback` | form_post: code, id_token, state | 303 as for Google. In a deletion re-confirm: revoke the Apple token, delete the account, 303 to `<auth end>/deleted` (or `<auth end>/delete-error`, account kept) | state cookie |
+| GET | `/api/auth/apple/delete?ticket=` | query (10-minute deletion ticket) | 302 to Apple; state, nonce and ticket cookies | ticket |
 | POST | `/api/auth/email/start` | `{"email": str<=254}` | 202 always (no account enumeration) | none, rate limited 3/15 min per email hash and 10/h per IP |
 | POST | `/api/auth/email/verify` | `{"email", "code": 6 digits}` | `{"token": jwt}` or 400 | none, max 5 attempts per code |
 | GET | `/api/me` | none | `{"userId", "providers": ["google"], "createdAt"}` | Bearer |
 | GET | `/api/progress` | none | `{"levels":[{"levelId","bestStars","firstCompletedAt"}], "tutorialDone", "serverTime"}` | Bearer |
 | PUT | `/api/progress` | `{"levels":[…] (max 500), "tutorialDone"}` | merged state, same shape as GET | Bearer |
 | GET | `/api/me/export` | none | JSON file of all server data for the user | Bearer |
-| DELETE | `/api/me` | `{"confirm": "DELETE"}` | 204; all rows removed in one transaction | Bearer |
+| DELETE | `/api/me` | `{"confirm": "DELETE", "appleRevocation"?: "skipped"}` | 204; all rows removed in one transaction. 409 `apple_reconfirm_required` for a player with an Apple identity when the server has the Apple key, unless `appleRevocation` is `"skipped"` | Bearer |
+| POST | `/api/me/delete/apple` | `{"confirm": "DELETE", "nonce", "platform": "web" or "native"}` | `{"url"}` for the app to open; 409 `apple_reconfirm_not_needed` | Bearer, sign-in rate limit |
 | POST | `/api/diagnostics/events` | `{"events":[{"name","levelId?"}]}` (max 50, allow-listed names) | 204 | none, opt-in on the client, rate limited |
 | POST | `/api/diagnostics/errors` | `{"message","stack","appVersion","platform"}` | 204 | none, opt-in on the client, rate limited |
 

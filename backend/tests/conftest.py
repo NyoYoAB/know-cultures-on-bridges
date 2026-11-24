@@ -17,8 +17,8 @@ os.environ.update(
     # One empty entry for each key of an external service. Stories S-30 to S-32 add theirs here.
     GOOGLE_CLIENT_ID="",
     GOOGLE_CLIENT_SECRET="",
-    APPLE_CLIENT_ID="",
-    APPLE_PRIVATE_KEY="",
+    APPLE_SERVICES_ID="",
+    APPLE_REDIRECT_URI="",
     EMAIL_API_KEY="",
 )
 
