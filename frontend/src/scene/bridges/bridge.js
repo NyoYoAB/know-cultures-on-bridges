@@ -22,6 +22,8 @@ export function createBridge(ctx) {
   root.addChild(layers.shadow, layers.supports, layers.deck, planksHost, layers.rails)
 
   let type = null
+  let moving = null // controller of a bridge that moves (the drawbridge)
+  let openness = 0
   let rects = []
   const planks = new Map() // id -> { box, lit, glow, sparks, lit: bool }
 
@@ -30,6 +32,9 @@ export function createBridge(ctx) {
   const accent = hexToNumber(palette.accent)
 
   function clear() {
+    moving?.destroy()
+    moving = null
+    openness = 0
     for (const g of Object.values(layers)) g.clear()
     for (const p of planks.values()) p.box.destroy({ children: true })
     planks.clear()
@@ -106,13 +111,24 @@ export function createBridge(ctx) {
     })
   }
 
+  async function openTo(target) {
+    const from = openness
+    const set = (u) => {
+      openness = u
+      moving.setOpen(u)
+      planksHost.alpha = 1 - u
+    }
+    if (isReduced()) return set(target)
+    await tween(1800, (t) => set(from + (target - from) * (t * t * (3 - 2 * t))))
+  }
+
   return {
     /** Draw a bridge for the spec and return anchors (design px). */
     show(spec) {
       if (!BRIDGE_TYPES.includes(spec?.type)) throw new Error(`Unknown bridge type: ${spec?.type}. Use one of ${BRIDGE_TYPES.join(', ')}`)
       clear()
       type = spec.type
-      drawBridge(PIXI, type, palette, layers)
+      moving = drawBridge(PIXI, type, palette, layers)
       rects = layoutBridge(spec)
       for (const r of rects) if (r.kind === 'blank') planks.set(r.id, makePlank(r))
       wake()
@@ -176,6 +192,22 @@ export function createBridge(ctx) {
         p.glow.alpha = 0
       }
       wake()
+    },
+
+    /** Open the drawbridge (the leaves rise; planks fade away). Resolves when open. A bridge that does not move ignores it. */
+    async open() {
+      if (!moving) return
+      await openTo(1)
+    },
+
+    /** Close the drawbridge again. */
+    async close() {
+      if (!moving) return
+      await openTo(0)
+    },
+
+    get isOpen() {
+      return openness > 0.5
     },
 
     isLit: (id) => planks.get(id)?.isLit ?? false,
