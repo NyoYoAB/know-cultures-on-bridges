@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { DESIGN, SPAN, createCamera, fitScene, parallaxOffset } from './camera.js'
+import { CAMERA_MAX, CAMERA_MIN, DESIGN, SPAN, createCamera, fitScene, parallaxOffset } from './camera.js'
 import { hexToNumber, mix } from './color.js'
 import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
@@ -96,12 +96,12 @@ describe('parallax and camera', () => {
     expect(cam2.x).toBe(0.5)
     expect(cam2.moving).toBe(false)
   })
-  it('clamps the target to 0..1', () => {
+  it('clamps the target to the camera limits', () => {
     const cam = createCamera({ reducedMotion: true })
     cam.panTo(5)
-    expect(cam.x).toBe(1)
+    expect(cam.x).toBe(CAMERA_MAX)
     cam.panTo(-5)
-    expect(cam.x).toBe(0)
+    expect(cam.x).toBe(CAMERA_MIN)
   })
 })
 

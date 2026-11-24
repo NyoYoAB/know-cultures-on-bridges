@@ -55,7 +55,7 @@ class EmailIn(BaseModel):
 
 
 class VerifyIn(EmailIn):
-    code: str = Field(pattern=r"^[0-9]{6}$")  # ASCII digits only: \d also matches digits of other scripts
+    code: str = Field(max_length=6, pattern=r"^[0-9]{6}$")  # ASCII digits only: \d also matches digits of other scripts
 
 
 def _require_enabled() -> None:

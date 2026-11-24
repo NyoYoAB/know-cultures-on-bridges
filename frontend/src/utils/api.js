@@ -1,3 +1,5 @@
+import { config } from '../config/config.js';
+
 // All API calls go through apiFetch(). Components listen to the window events below;
 // they do not examine status codes themselves.
 export const AUTH_STORAGE_KEY = 'kcb-auth';
@@ -51,3 +53,6 @@ export const getErrorMessage = async (response, fallback) => {
         return fallback;
     }
 };
+
+/** Full URL of an API path. */
+export const apiUrl = (path) => `${config.api.baseUrl}${path}`;
