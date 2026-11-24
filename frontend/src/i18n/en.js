@@ -191,4 +191,6 @@ export const en = {
   'a11y.date': 'This statement was written on 24 November 2026.',
   'a11y.contact': 'To report a problem or ask for help: [TODO(owner): contact email]',
   'a11y.link': 'Accessibility statement',
+  'delpage.link': 'Delete your account',
+  'related.label': 'Related pages',
 }
