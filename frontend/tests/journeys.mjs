@@ -34,8 +34,10 @@ const playLevel = async (page, level, { wrongFirst = false } = {}) => {
         const right = texts.find((w) => answers.has(w));
         if (!right) throw new Error(`no right word among ${texts.join(', ')}`);
         await answerOpenBlank(page, right);
-        // The blank is filled, or the level is complete.
-        await page.locator('[data-testid="result-screen"], [data-testid^="blank-"][data-state="filled"]').first().waitFor({ timeout: 15000 });
+        // Wait for the state that stays: the HUD counts the blanks that are left (or the level is complete).
+        // A filled blank is on the screen for a short beat only, so a wait for it can miss it on a slow machine.
+        const left = level.blanks.length - step - 1;
+        await page.locator(`[data-testid="result-screen"], .kc-level__blanks:text-is("${left} blanks left")`).first().waitFor({ timeout: 15000 });
         void wrongFirst;
     }
 };
