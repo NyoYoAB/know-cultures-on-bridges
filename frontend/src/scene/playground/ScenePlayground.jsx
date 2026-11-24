@@ -71,6 +71,8 @@ export default function ScenePlayground() {
         </select>
         <button onClick={run('Light b1', (e) => e.lightPlank('b1'))}>Light b1</button>
         <button onClick={run('Light b2', (e) => e.lightPlank('b2'))}>Light b2</button>
+        <button onClick={run('Open bridge', (e) => e.openBridge())}>Open</button>
+        <button onClick={run('Close bridge', (e) => e.closeBridge())}>Close</button>
         <button onClick={run('Reset planks', (e) => e.resetPlanks())}>Reset</button>
         <button onClick={run('Pan right', (e) => e.panTo(1))}>Pan right</button>
         <button onClick={run('Pan left', (e) => e.panTo(0))}>Pan left</button>
