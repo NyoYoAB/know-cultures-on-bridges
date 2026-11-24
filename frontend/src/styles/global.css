@@ -13,6 +13,8 @@ html {
   font-size: calc(100% * var(--text-scale));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* The fixed toast region sits at the bottom. A focused element scrolls clear of it (WCAG 2.4.11). */
+  scroll-padding-block-end: 8rem;
 }
 
 body {
