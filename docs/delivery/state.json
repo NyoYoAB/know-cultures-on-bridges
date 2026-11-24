@@ -115,20 +115,20 @@
     109,
     100,
     102,
-    103
-  ],
-  "open": [
+    103,
     110
   ],
+  "open": [],
   "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
   "releaseRisks": [
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "test: update #110 on develop, then architect merges it",
-    "architect: ask test for the final test report; run production-compliance-audit on develop; plan fixes for critical/high findings",
-    "then Organiser starts the Documentation Steward; then cicd release PR",
-    "user: listen to audio (F-19); fill legal owner TODOs (legal:check is a release blocker)"
+    "Organiser: create the issue for S-49 and spawn ui",
+    "test: final test report on develop",
+    "architect: production-compliance-audit on develop, plan critical/high fixes",
+    "then Documentation Steward, then cicd release PR",
+    "user: listen to audio (F-19); fill legal owner TODOs"
   ],
   "owners": {
     "architect": "#110 merge, final report, compliance audit, state.json",
@@ -154,7 +154,7 @@
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   },
-  "status": "2026-11-24: CI back (repo public). Merge queue done except #110 (S-43, test updating it).",
+  "status": "2026-11-24: all story PRs merged into develop. Next: S-49 UI polish (needs ui), final test report, compliance audit, docs, release PR.",
   "lessons": [
     "PRs green alone can break together (#104 + #107): update each PR with the latest develop before its CI counts"
   ]

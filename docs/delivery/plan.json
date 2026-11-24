@@ -1567,6 +1567,42 @@
       ],
       "issue": 48,
       "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/48"
+    },
+    {
+      "id": "S-49",
+      "title": "Polish the app shell: nav, world map cards, favicon, choice tray in view, scene loading",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "a styled, complete interface on every page",
+      "soThat": "the game looks finished and I can answer without scrolling",
+      "acceptance": [
+        "Given any page, when it renders, then the top nav (Home, Worlds, Settings) uses the design tokens: spaced items, no default blue underline, a visible current-page state, focus ring at least 3:1, and targets at least 44 x 44 px.",
+        "Given /worlds, when it renders, then the level cards use the kit styles (locked, open, done with stars), and the \"Next\" action is a styled button or link, not a default underlined link.",
+        "Given any page, when it loads, then /favicon.ico does not return 404 and index.html has <link rel=\"icon\"> pointing to the existing PWA icons.",
+        "Given a 834 x 747 window (and 1280 x 800, 390 x 844), when /level/w1-l01 opens, then the choice tray is fully visible without scrolling, together with the compact layout from #99.",
+        "Given the first load of a level, when the scene canvas is not ready yet, then a loading indicator shows (and respects reduced motion) until the first frame is drawn."
+      ],
+      "requirements": [
+        "NFR-04",
+        "NFR-10",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/src/components/",
+        "frontend/src/styles/",
+        "frontend/index.html",
+        "frontend/public/",
+        "frontend/src/pages/WorldMapPage.jsx",
+        "frontend/src/features/level/"
+      ],
+      "skills": [
+        "color-contrast",
+        "keyboard-navigation",
+        "frontend-design:frontend-design"
+      ],
+      "dependsOn": [
+        "S-14"
+      ]
     }
   ]
 }
