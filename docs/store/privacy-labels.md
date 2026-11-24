@@ -34,7 +34,7 @@ Tracking: none. The app does not ask for App Tracking Transparency.
 | Data collected | Email address (optional), user IDs (optional), app interactions (optional, opt-in), crash logs and diagnostics (optional, opt-in) |
 | Is collection optional? | Yes, for all of it |
 | Is data encrypted in transit? | Yes (HTTPS) |
-| Can users ask for deletion? | Yes: in-app account deletion (S-33, S-37) and a web page [OWNER TO CONFIRM: URL of the deletion request page] |
+| Can users ask for deletion? | Yes: in-app account deletion (S-33, S-37) and the web page `/delete-account` (full URL: [OWNER TO CONFIRM: web domain], see [deployment](../delivery/deployment.md)) |
 | Data shared with third parties | None. The email provider processes the one-time code emails for the app. Confirm in the policy how each store counts this. |
 | Independent security review | No |
 
