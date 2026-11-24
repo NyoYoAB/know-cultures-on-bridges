@@ -9,7 +9,7 @@
     "needs-legal-review",
     "needs-owner-input"
   ],
-  "updatedAt": "2026-11-24T06:36:57.339Z",
+  "updatedAt": "2026-11-24T06:40:50.289Z",
   "items": {
     "DM-007:187c7bb1d5": {
       "skill": "data-minimization",
@@ -23,7 +23,7 @@
       "note": "Matches the word \"pan\" (camera pan). The app takes no payments and has no card fields.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-007:96831e19c7": {
@@ -38,7 +38,7 @@
       "note": "Matches the word \"pan\" (camera pan). The app takes no payments and has no card fields.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-007:dd13646fbb": {
@@ -53,7 +53,7 @@
       "note": "Matches the word \"pan\" (camera pan). The app takes no payments and has no card fields.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-007:2621eac485": {
@@ -68,7 +68,7 @@
       "note": "Matches the word \"pan\" (camera pan). The app takes no payments and has no card fields.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-007:8ab26bf053": {
@@ -83,7 +83,7 @@
       "note": "Matches the word \"pan\" (camera pan). The app takes no payments and has no card fields.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CH-007:c1b44a99e7": {
@@ -98,7 +98,7 @@
       "note": "vercel.json sets Permissions-Policy geolocation=(), which turns geolocation off. The app reads no location.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CC-002:b704c87f6d": {
@@ -113,7 +113,7 @@
       "note": "ScenePlayground.jsx is a developer page that no route imports, so it does not ship. Accepted by architect; remove or exclude it in S-49 cleanup.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DD-004:fab94be875": {
@@ -128,7 +128,7 @@
       "note": "We store no contact at the email provider; the only processor copy is the provider's send log (recipient address). Owner must confirm the provider (planned Resend) and its log retention; the privacy policy then names it (existing TODO L4). No deletion API call is possible or needed for a send log.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DD-009:eb2be6e083": {
@@ -143,7 +143,7 @@
       "note": "Real: Google Play needs a public web page for account deletion. Plan: story S-50 adds /delete-account (public, explains the in-app steps, links to sign in and delete, lists what is kept) and the URL for the Play Data safety form.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-001:92466a72e7": {
@@ -158,7 +158,7 @@
       "note": "A code comment about the art rule (\"no religious symbol\") and a timer for the bridge lift. No sensitive personal data field.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-001:d9fafe48f2": {
@@ -173,7 +173,7 @@
       "note": "A code comment about the art rule (\"no religious symbol\") and a timer for the bridge lift. No sensitive personal data field.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-002:693eb860af": {
@@ -188,7 +188,7 @@
       "note": "Fixed log text and a short error reason only; no user ID, subject, code or token. Covered by test_failed_revocation_still_deletes_and_logs_no_personal_data and test_skipping_the_apple_step_still_deletes.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-002:3286fa1b22": {
@@ -203,7 +203,7 @@
       "note": "Fixed log text and a short error reason only; no user ID, subject, code or token. Covered by test_failed_revocation_still_deletes_and_logs_no_personal_data and test_skipping_the_apple_step_still_deletes.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PT-001:a5ecbe961e": {
@@ -218,7 +218,7 @@
       "note": "Text in docs/delivery/skills-catalog.md. The game is free: no trial, no subscription, no in-app purchase.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:d3df2fff61": {
@@ -233,7 +233,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:3cbf4f2e06": {
@@ -248,7 +248,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:3e9c7e369f": {
@@ -263,7 +263,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:b0c1b18f40": {
@@ -278,7 +278,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:8e88616e5b": {
@@ -293,7 +293,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:d01caf51f7": {
@@ -308,7 +308,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:0eee1468c5": {
@@ -323,7 +323,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:b30627068d": {
@@ -338,7 +338,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:dc0597a9ef": {
@@ -353,7 +353,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:d77c7c5f96": {
@@ -368,7 +368,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:6b8b6ec0e2": {
@@ -383,7 +383,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:8af7036a7d": {
@@ -398,7 +398,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:615dfe8292": {
@@ -413,7 +413,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:e72206e249": {
@@ -428,7 +428,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:a4e883cbd8": {
@@ -443,7 +443,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:b94b773d07": {
@@ -458,7 +458,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:d411522842": {
@@ -473,7 +473,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-004:4583ed50d5": {
@@ -488,7 +488,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-005:0160e30ed8": {
@@ -498,12 +498,12 @@
       "severity": "high",
       "file": "docs/legal/privacy-policy.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Two signals: the Capacitor iOS template comment in AppDelegate.swift mentions SMS (the app sends or reads no SMS or phone number), and state.json records that the brief was drafted with an AI model (the app calls no AI provider).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-005:3207ceb740": {
@@ -513,12 +513,12 @@
       "severity": "high",
       "file": "docs/legal/privacy-policy.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Two signals: the Capacitor iOS template comment in AppDelegate.swift mentions SMS (the app sends or reads no SMS or phone number), and state.json records that the brief was drafted with an AI model (the app calls no AI provider).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:cd468c199a": {
@@ -533,7 +533,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:35bc024a65": {
@@ -548,7 +548,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:be5be31376": {
@@ -563,7 +563,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:cc4a816a58": {
@@ -578,7 +578,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:30774ac775": {
@@ -593,7 +593,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:67820cfe13": {
@@ -608,7 +608,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:23a203c2b0": {
@@ -623,7 +623,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:fc854288a9": {
@@ -638,7 +638,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:eb4961816d": {
@@ -653,7 +653,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-004:58626280d9": {
@@ -668,7 +668,7 @@
       "note": "Owner facts (legal name, address, contact, governing law, content licence, retention, transfers) are TODO(owner) markers by design; npm run legal:check blocks the release until they are filled. Then legal review of the privacy policy and terms.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "UN-002:753102dc20": {
@@ -683,7 +683,7 @@
       "note": "Text in docs/delivery/skills-catalog.md (a skill description). The app sends only transactional sign-in code emails, no marketing email.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:4ec53eaa53": {
@@ -693,12 +693,12 @@
       "severity": "medium",
       "file": "content/bible/worlds.md",
       "line": 73,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:75eccd1d4a": {
@@ -708,12 +708,12 @@
       "severity": "medium",
       "file": "docs/delivery/adr/0007-audio-and-on-device-tts.md",
       "line": 13,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:adc01ef31d": {
@@ -723,12 +723,12 @@
       "severity": "medium",
       "file": "docs/delivery/architecture.md",
       "line": 487,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:5c956fcb42": {
@@ -738,12 +738,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.json",
       "line": 104,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:394d5f3ae1": {
@@ -753,12 +753,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.json",
       "line": 853,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:3f7717145d": {
@@ -768,12 +768,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.md",
       "line": 156,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:4b4a156267": {
@@ -783,12 +783,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.md",
       "line": 561,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:7fa9bcdf1a": {
@@ -798,12 +798,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 78,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:8f86e3629f": {
@@ -813,12 +813,12 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 40,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "No superlative: claims-register.md:23 lists claims we must NOT make; privacy-policy.md:40 describes \"best stars\" (game data).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-003:d946c7304f": {
@@ -828,12 +828,12 @@
       "severity": "medium",
       "file": "docs/store/claims-register.md",
       "line": 23,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "No superlative: claims-register.md:23 lists claims we must NOT make; privacy-policy.md:40 describes \"best stars\" (game data).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:727b487c83": {
@@ -843,12 +843,12 @@
       "severity": "medium",
       "file": "docs/delivery/adr/0008-first-party-opt-in-diagnostics.md",
       "line": 7,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:5748ecd102": {
@@ -858,12 +858,12 @@
       "severity": "medium",
       "file": "docs/delivery/architecture.md",
       "line": 386,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:fe8362d218": {
@@ -873,12 +873,12 @@
       "severity": "medium",
       "file": "docs/delivery/architecture.md",
       "line": 387,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:a61987800b": {
@@ -888,12 +888,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.json",
       "line": 1053,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:b6cc155b2d": {
@@ -903,12 +903,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.json",
       "line": 1077,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:266d64df1c": {
@@ -918,12 +918,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.json",
       "line": 1226,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:3a52bf116e": {
@@ -933,12 +933,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.md",
       "line": 665,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:ee236de34b": {
@@ -948,12 +948,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.md",
       "line": 669,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:d15c3d77ac": {
@@ -963,12 +963,12 @@
       "severity": "medium",
       "file": "docs/delivery/plan.md",
       "line": 751,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:1504d4914e": {
@@ -978,12 +978,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 161,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:633ce1c678": {
@@ -993,12 +993,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 173,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:8b47e385c8": {
@@ -1008,12 +1008,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 176,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:6dda950d52": {
@@ -1023,12 +1023,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 198,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:7737803351": {
@@ -1038,12 +1038,12 @@
       "severity": "medium",
       "file": "docs/delivery/requirements.md",
       "line": 231,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:4075fce7d1": {
@@ -1053,12 +1053,12 @@
       "severity": "medium",
       "file": "docs/delivery/test-plan.md",
       "line": 108,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Internal design or planning document (not published). The published claims are checked in docs/store and docs/legal.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:019eab6554": {
@@ -1068,12 +1068,12 @@
       "severity": "medium",
       "file": "docs/legal/age-notice.md",
       "line": 18,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:11ab10dca2": {
@@ -1083,12 +1083,12 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 12,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:f43f13d462": {
@@ -1098,12 +1098,12 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 14,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:c45b0ad718": {
@@ -1113,12 +1113,12 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 92,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:0777c92ff5": {
@@ -1128,13 +1128,13 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 102,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
       "lastSeen": "2026-11-24T06:36:57.339Z",
-      "detected": true
+      "detected": false
     },
     "CL-012:00ba01454d": {
       "skill": "claims-verification",
@@ -1143,12 +1143,12 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 140,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:2b4e33c312": {
@@ -1158,12 +1158,12 @@
       "severity": "medium",
       "file": "docs/legal/terms.md",
       "line": 15,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:c572042e30": {
@@ -1173,12 +1173,12 @@
       "severity": "medium",
       "file": "docs/legal/terms.md",
       "line": 17,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:a1e3dac66f": {
@@ -1188,12 +1188,12 @@
       "severity": "medium",
       "file": "docs/store/age-rating.md",
       "line": 3,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:a8372e6b2c": {
@@ -1203,12 +1203,12 @@
       "severity": "medium",
       "file": "docs/store/age-rating.md",
       "line": 26,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:4ac6932a41": {
@@ -1218,12 +1218,12 @@
       "severity": "medium",
       "file": "docs/store/claims-register.md",
       "line": 16,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:9e62ca8407": {
@@ -1233,12 +1233,12 @@
       "severity": "medium",
       "file": "docs/store/claims-register.md",
       "line": 18,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:b8d53c902c": {
@@ -1248,12 +1248,12 @@
       "severity": "medium",
       "file": "docs/store/claims-register.md",
       "line": 24,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:2fd404c264": {
@@ -1263,12 +1263,12 @@
       "severity": "medium",
       "file": "docs/store/listing.md",
       "line": 28,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:9fd1bb00f1": {
@@ -1278,12 +1278,12 @@
       "severity": "medium",
       "file": "docs/store/listing.md",
       "line": 30,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CL-012:253526f655": {
@@ -1293,12 +1293,12 @@
       "severity": "medium",
       "file": "docs/store/README.md",
       "line": 19,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Claim checked against the code on develop 2026-11-24: no ad, analytics, purchase or tracking SDK in frontend/package.json; no purchase code; sync runs only when signed in (SyncProvider); diagnostics are off until opt-in (diagnostics.js enabled=false, ConsentProvider); no third-party fonts or CDNs; 13+ audience and no user content match the code. Keep docs/store/claims-register.md current before submission.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DP-003:58a0d029d4": {
@@ -1308,12 +1308,12 @@
       "severity": "medium",
       "file": "frontend/src/scene/engine/engine.js",
       "line": 170,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Animation frame loop, not a countdown or deadline.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DD-007:6c86d647a6": {
@@ -1323,12 +1323,12 @@
       "severity": "medium",
       "file": null,
       "line": null,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "needs-owner-input",
+      "owner": "user (project owner)",
+      "note": "Rights requests beyond in-app export and deletion come by email (privacy policy section 7). The owner keeps a simple request log (date received, request, identity check, answered by the legal deadline). No ticket system is planned for launch.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-003:a4ff90f46d": {
@@ -1338,12 +1338,12 @@
       "severity": "medium",
       "file": "frontend/src/services/diagnostics/diagnostics.test.js",
       "line": 43,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Test fixtures that prove the sanitizer removes tokens from URLs.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "DM-003:19a46ecb65": {
@@ -1353,12 +1353,12 @@
       "severity": "medium",
       "file": "frontend/src/services/diagnostics/sanitize.test.js",
       "line": 7,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Test fixtures that prove the sanitizer removes tokens from URLs.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "FC-009:270050b760": {
@@ -1368,12 +1368,12 @@
       "severity": "medium",
       "file": "frontend/src/features/account/SignInSheet.jsx",
       "line": 96,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "The input is inside a <label> with the visible text, which is a valid programmatic label (implicit labelling).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "FC-009:a09b46bd61": {
@@ -1383,12 +1383,12 @@
       "severity": "medium",
       "file": "frontend/src/features/account/SignInSheet.jsx",
       "line": 122,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "The input is inside a <label> with the visible text, which is a valid programmatic label (implicit labelling).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "FC-009:4db46c5259": {
@@ -1398,12 +1398,12 @@
       "severity": "medium",
       "file": "frontend/src/pages/SettingsPage.jsx",
       "line": 44,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "The input is inside a <label> with the visible text, which is a valid programmatic label (implicit labelling).",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "FC-009:d7eb8b28d4": {
@@ -1413,12 +1413,12 @@
       "severity": "medium",
       "file": "frontend/src/scene/playground/ScenePlayground.jsx",
       "line": 89,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "accepted-risk",
+      "owner": "architect",
+      "note": "Dev-only page that no route imports. Accepted by architect.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PT-007:171a8354a1": {
@@ -1428,12 +1428,12 @@
       "severity": "medium",
       "file": null,
       "line": null,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Event \"subscribe\" code in api.js; the game is free with no subscriptions.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:e193f6827c": {
@@ -1443,13 +1443,13 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
-      "evidenceOfFix": null,
+      "status": "fixed",
+      "owner": "architect",
+      "note": "Heading now reads How to exercise your rights.",
+      "evidenceOfFix": "docs/legal/privacy-policy.md section 7 (#113)",
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
-      "detected": true
+      "lastSeen": "2026-11-24T06:40:33.584Z",
+      "detected": false
     },
     "PP-003:e3d55967ef": {
       "skill": "privacy-policy",
@@ -1458,13 +1458,13 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
-      "evidenceOfFix": null,
+      "status": "fixed",
+      "owner": "architect",
+      "note": "Section 7 already has \"How to use your rights\". Added explicit CPRA non-discrimination and \"no sensitive personal information\" sentences.",
+      "evidenceOfFix": "docs/legal/privacy-policy.md section 7, this PR (#113)",
       "firstSeen": "2026-11-24T06:36:36.095Z",
       "lastSeen": "2026-11-24T06:36:57.339Z",
-      "detected": true
+      "detected": false
     },
     "PP-003:bfadcfeb3d": {
       "skill": "privacy-policy",
@@ -1473,13 +1473,13 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
-      "evidenceOfFix": null,
+      "status": "fixed",
+      "owner": "architect",
+      "note": "Section 7 already has \"How to use your rights\". Added explicit CPRA non-discrimination and \"no sensitive personal information\" sentences.",
+      "evidenceOfFix": "docs/legal/privacy-policy.md section 7, this PR (#113)",
       "firstSeen": "2026-11-24T06:36:36.095Z",
       "lastSeen": "2026-11-24T06:36:57.339Z",
-      "detected": true
+      "detected": false
     },
     "PP-003:5dc4e57e35": {
       "skill": "privacy-policy",
@@ -1488,12 +1488,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:fe12881dfb": {
@@ -1503,12 +1503,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:d40843ee2b": {
@@ -1518,12 +1518,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:df3107d2c2": {
@@ -1533,12 +1533,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:7fb62a2a6f": {
@@ -1548,12 +1548,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:b4477e6f7c": {
@@ -1563,12 +1563,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:9fe70fc6fa": {
@@ -1578,12 +1578,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:c2f4865a4b": {
@@ -1593,12 +1593,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:f3f87d9339": {
@@ -1608,12 +1608,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:eb2ae34e6e": {
@@ -1623,12 +1623,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:aa3cbb0ccb": {
@@ -1638,12 +1638,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:05bc4086d5": {
@@ -1653,12 +1653,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:4d0a97e0c6": {
@@ -1668,12 +1668,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-003:f52a123bbf": {
@@ -1683,12 +1683,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "PP-006:5a684a402e": {
@@ -1698,12 +1698,12 @@
       "severity": "medium",
       "file": "docs/store/privacy-labels.md",
       "line": 1,
-      "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/store/privacy-labels.md is the internal worksheet for the store privacy labels, not the privacy policy.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-003:1984e85531": {
@@ -1714,11 +1714,11 @@
       "file": "docs/legal/terms.md",
       "line": 1,
       "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "owner": "user (project owner)",
+      "note": "Operator identity is a TODO(owner) marker (legal:check blocks release). Liability exists (section 8). Subscriptions and AI do not apply (free game, no AI feature; the signal was api.js event subscription). Legal review of the terms before launch.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-003:d9dcda67f8": {
@@ -1729,11 +1729,11 @@
       "file": "docs/legal/terms.md",
       "line": 1,
       "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "owner": "user (project owner)",
+      "note": "Operator identity is a TODO(owner) marker (legal:check blocks release). Liability exists (section 8). Subscriptions and AI do not apply (free game, no AI feature; the signal was api.js event subscription). Legal review of the terms before launch.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-003:6904f11526": {
@@ -1744,11 +1744,11 @@
       "file": "docs/legal/terms.md",
       "line": 1,
       "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "owner": "user (project owner)",
+      "note": "Operator identity is a TODO(owner) marker (legal:check blocks release). Liability exists (section 8). Subscriptions and AI do not apply (free game, no AI feature; the signal was api.js event subscription). Legal review of the terms before launch.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-003:ed0a778645": {
@@ -1759,11 +1759,11 @@
       "file": "docs/legal/terms.md",
       "line": 1,
       "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "owner": "user (project owner)",
+      "note": "Operator identity is a TODO(owner) marker (legal:check blocks release). Liability exists (section 8). Subscriptions and AI do not apply (free game, no AI feature; the signal was api.js event subscription). Legal review of the terms before launch.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "SDK-006:6663e213ef": {
@@ -1774,11 +1774,11 @@
       "file": null,
       "line": null,
       "status": "open",
-      "owner": null,
-      "note": null,
+      "owner": "react (story S-50, #114)",
+      "note": "Real: add frontend/ios/App/App/PrivacyInfo.xcprivacy in S-50.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "ALT-006:be0b55c0d4": {
@@ -1788,12 +1788,12 @@
       "severity": "low",
       "file": "frontend/src/components/ui/Toggle.jsx",
       "line": 36,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "The SVG is inside a span with aria-hidden=\"true\"; the toggle has its label.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "ALT-008:b634709943": {
@@ -1803,12 +1803,12 @@
       "severity": "low",
       "file": "frontend/tools/audio/preview.html",
       "line": 34,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "frontend/tools/audio/preview.html is a developer tool for the listening check, not shipped. Music has no speech to transcribe.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "AL-005:00f2247796": {
@@ -1818,12 +1818,12 @@
       "severity": "low",
       "file": null,
       "line": null,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "docs/assets-register.md is the asset register; the Android splash and icons are generated from the team-made app icon.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "AL-007:3942e1c6ec": {
@@ -1833,12 +1833,12 @@
       "severity": "low",
       "file": "frontend/resources/store/app-store-icon-1024.png",
       "line": null,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Our own app icon for App Store Connect, not a third-party logo or store badge.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "BI-007:e4cfa99b9e": {
@@ -1849,11 +1849,11 @@
       "file": null,
       "line": null,
       "status": "open",
-      "owner": null,
-      "note": null,
+      "owner": "react (story S-50, #114)",
+      "note": "Add a short accessibility statement page (WCAG 2.2 AA target, known limits, contact) in S-50 next to the deletion page.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "CP-006:618708b401": {
@@ -1863,12 +1863,12 @@
       "severity": "low",
       "file": "backend/app/routers/auth_apple.py",
       "line": 86,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "A cookie deletion (empty value, Max-Age=0) with Secure and SameSite=None; the cookies are set with HttpOnly, Secure, SameSite=None.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "KB-012:1d3da4c32e": {
@@ -1879,11 +1879,11 @@
       "file": "frontend/src/components/ui/ui.css",
       "line": 263,
       "status": "open",
-      "owner": null,
-      "note": null,
+      "owner": "ui (story S-49, #112)",
+      "note": "Check that the fixed toast region never covers the focused element (scroll-padding or position) in S-49.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "TOS-007:670dccf0b7": {
@@ -1894,11 +1894,11 @@
       "file": null,
       "line": null,
       "status": "needs-legal-review",
-      "owner": null,
-      "note": null,
+      "owner": "user (project owner)",
+      "note": "Sign-in shows the 13+ note with links to the terms and privacy policy; no acceptance record with a version is stored. Decide with legal review whether a recorded acceptance is needed for a free game.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     },
     "SDK-001:8ca24b3093": {
@@ -1908,12 +1908,27 @@
       "severity": "low",
       "file": "frontend/src/scene/character/character.js",
       "line": 165,
-      "status": "open",
-      "owner": null,
-      "note": null,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "Character idle animation code; no tracking SDK.",
       "evidenceOfFix": null,
       "firstSeen": "2026-11-24T06:36:36.095Z",
-      "lastSeen": "2026-11-24T06:36:57.339Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
+      "detected": true
+    },
+    "CL-012:ff230f8ec0": {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 102,
+      "status": "false-positive",
+      "owner": "architect",
+      "note": "New CPRA sentence (no discrimination, no sensitive data): true for the code, see the other CL-012 notes.",
+      "evidenceOfFix": null,
+      "firstSeen": "2026-11-24T06:40:33.584Z",
+      "lastSeen": "2026-11-24T06:40:50.289Z",
       "detected": true
     }
   }

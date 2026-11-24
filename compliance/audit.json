@@ -2,11 +2,11 @@
   "tool": "production-compliance-audit",
   "coreVersion": "1.1.0",
   "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
-  "generatedAt": "2026-11-24T06:36:05.205Z",
-  "durationMs": 2143,
+  "generatedAt": "2026-11-24T06:40:49.863Z",
+  "durationMs": 1879,
   "profile": {
     "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
-    "generatedAt": "2026-11-24T06:36:03.551Z",
+    "generatedAt": "2026-11-24T06:40:48.420Z",
     "fileCount": 519,
     "stacks": [
       "Android",
@@ -270,7 +270,7 @@
       "status": "applies",
       "reason": "the product has a user-facing surface",
       "ran": true,
-      "ms": 55,
+      "ms": 48,
       "rules": 7,
       "summary": {
         "critical": 0,
@@ -288,7 +288,7 @@
       "status": "applies",
       "reason": "personal data is collected",
       "ran": true,
-      "ms": 79,
+      "ms": 73,
       "rules": 13,
       "summary": {
         "critical": 5,
@@ -306,7 +306,7 @@
       "status": "applies",
       "reason": "every product has dependencies",
       "ran": true,
-      "ms": 450,
+      "ms": 400,
       "rules": 8,
       "summary": {
         "critical": 0,
@@ -324,7 +324,7 @@
       "status": "applies",
       "reason": "every product ships code and usually fonts or media",
       "ran": true,
-      "ms": 82,
+      "ms": 89,
       "rules": 9,
       "summary": {
         "critical": 0,
@@ -342,7 +342,7 @@
       "status": "applies",
       "reason": "marketing claims detected",
       "ran": true,
-      "ms": 105,
+      "ms": 88,
       "rules": 12,
       "summary": {
         "critical": 0,
@@ -368,7 +368,7 @@
       "status": "applies",
       "reason": "forms detected",
       "ran": true,
-      "ms": 24,
+      "ms": 20,
       "rules": 10,
       "summary": {
         "critical": 0,
@@ -386,7 +386,7 @@
       "status": "applies",
       "reason": "email or SMS sending detected",
       "ran": true,
-      "ms": 36,
+      "ms": 56,
       "rules": 9,
       "summary": {
         "critical": 0,
@@ -404,7 +404,7 @@
       "status": "applies",
       "reason": "accounts detected",
       "ran": true,
-      "ms": 43,
+      "ms": 45,
       "rules": 9,
       "summary": {
         "critical": 0,
@@ -440,7 +440,7 @@
       "status": "applies",
       "reason": "user interface detected",
       "ran": true,
-      "ms": 76,
+      "ms": 64,
       "rules": 12,
       "summary": {
         "critical": 0,
@@ -458,7 +458,7 @@
       "status": "applies",
       "reason": "payments or subscriptions detected",
       "ran": true,
-      "ms": 77,
+      "ms": 60,
       "rules": 10,
       "summary": {
         "critical": 0,
@@ -476,7 +476,7 @@
       "status": "applies",
       "reason": "reviews, ratings, or testimonials detected",
       "ran": true,
-      "ms": 64,
+      "ms": 51,
       "rules": 10,
       "summary": {
         "critical": 0,
@@ -494,7 +494,7 @@
       "status": "applies",
       "reason": "user interface detected",
       "ran": true,
-      "ms": 9,
+      "ms": 12,
       "rules": 12,
       "summary": {
         "critical": 0,
@@ -512,7 +512,7 @@
       "status": "applies",
       "reason": "user interface detected",
       "ran": true,
-      "ms": 47,
+      "ms": 40,
       "rules": 6,
       "summary": {
         "critical": 0,
@@ -530,7 +530,7 @@
       "status": "applies",
       "reason": "web or desktop UI detected",
       "ran": true,
-      "ms": 13,
+      "ms": 15,
       "rules": 13,
       "summary": {
         "critical": 0,
@@ -548,7 +548,7 @@
       "status": "confirm",
       "reason": "check for cookies and storage at runtime",
       "ran": true,
-      "ms": 219,
+      "ms": 198,
       "rules": 6,
       "summary": {
         "critical": 0,
@@ -566,16 +566,16 @@
       "status": "applies",
       "reason": "personal data processing detected",
       "ran": true,
-      "ms": 9,
+      "ms": 8,
       "rules": 7,
       "summary": {
         "critical": 0,
         "high": 20,
-        "medium": 18,
+        "medium": 15,
         "low": 0,
         "info": 0,
-        "total": 38,
-        "needsHumanReview": 20
+        "total": 35,
+        "needsHumanReview": 17
       }
     },
     {
@@ -584,7 +584,7 @@
       "status": "applies",
       "reason": "accounts, payments, user content, AI, or an API detected",
       "ran": true,
-      "ms": 15,
+      "ms": 14,
       "rules": 7,
       "summary": {
         "critical": 0,
@@ -602,7 +602,7 @@
       "status": "applies",
       "reason": "payments detected",
       "ran": true,
-      "ms": 16,
+      "ms": 20,
       "rules": 9,
       "summary": {
         "critical": 0,
@@ -618,11 +618,11 @@
   "summary": {
     "critical": 5,
     "high": 40,
-    "medium": 73,
+    "medium": 70,
     "low": 9,
     "info": 0,
-    "total": 127,
-    "needsHumanReview": 92
+    "total": 124,
+    "needsHumanReview": 89
   },
   "findings": [
     {
@@ -1877,7 +1877,7 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 102,
-      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information, and not to be treated differently for using these rights. We do not ",
+      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information. We do not discriminate against you for using these rights: you get t",
       "message": "Privacy promise that the code must keep",
       "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
       "refs": [
@@ -2221,60 +2221,6 @@
       "refs": [
         "US ROSCA 15 U.S.C. 8403",
         "California Automatic Renewal Law (Bus. & Prof. Code 17600 ff.)"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: how to exercise rights",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: sensitive personal information (CPRA)",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: non-discrimination (CCPA)",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
       ],
       "needsHumanReview": true,
       "confidence": "low"

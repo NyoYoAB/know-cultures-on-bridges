@@ -2,15 +2,15 @@
   "skill": "privacy-policy",
   "coreVersion": "1.1.0",
   "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
-  "generatedAt": "2026-11-24T06:36:05.159Z",
+  "generatedAt": "2026-11-24T06:40:49.815Z",
   "summary": {
     "critical": 0,
     "high": 20,
-    "medium": 18,
+    "medium": 15,
     "low": 0,
     "info": 0,
-    "total": 38,
-    "needsHumanReview": 20
+    "total": 35,
+    "needsHumanReview": 17
   },
   "findings": [
     {
@@ -336,60 +336,6 @@
       ],
       "needsHumanReview": false,
       "confidence": "high"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: how to exercise rights",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: sensitive personal information (CPRA)",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
-    },
-    {
-      "skill": "privacy-policy",
-      "rule": "PP-003",
-      "title": "Privacy policy appears to miss a required topic",
-      "severity": "medium",
-      "file": "docs/legal/privacy-policy.md",
-      "line": 1,
-      "evidence": "missing: non-discrimination (CCPA)",
-      "message": "Privacy policy appears to miss a required topic",
-      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
-      "refs": [
-        "GDPR Art. 13",
-        "GDPR Art. 14",
-        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
-      ],
-      "needsHumanReview": true,
-      "confidence": "low"
     },
     {
       "skill": "privacy-policy",

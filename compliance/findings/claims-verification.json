@@ -2,7 +2,7 @@
   "skill": "claims-verification",
   "coreVersion": "1.1.0",
   "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
-  "generatedAt": "2026-11-24T06:36:04.394Z",
+  "generatedAt": "2026-11-24T06:40:49.151Z",
   "summary": {
     "critical": 0,
     "high": 0,
@@ -505,7 +505,7 @@
       "severity": "medium",
       "file": "docs/legal/privacy-policy.md",
       "line": 102,
-      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information, and not to be treated differently for using these rights. We do not ",
+      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information. We do not discriminate against you for using these rights: you get t",
       "message": "Privacy promise that the code must keep",
       "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
       "refs": [
