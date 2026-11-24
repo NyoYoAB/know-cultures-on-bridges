@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { t } from '../i18n/index.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { Button } from '../components/ui/index.js'
+import { setReturnTo, takeReturnTo } from '../services/auth/authStorage.js'
 import SignInSheet from '../features/account/SignInSheet.jsx'
 
 /**
@@ -12,6 +13,22 @@ import SignInSheet from '../features/account/SignInSheet.jsx'
 export default function DeleteAccountPage() {
   const { signedIn } = useAuth()
   const [open, setOpen] = useState(false)
+  const navigate = useNavigate()
+  const asked = useRef(false) // the player pressed Sign in on this page
+
+  // Email sign-in finishes on this page. Google and Apple return through /auth/success, which reads the same wish.
+  useEffect(() => {
+    if (signedIn && asked.current) {
+      takeReturnTo()
+      navigate('/settings/privacy', { replace: true })
+    }
+  }, [signedIn, navigate])
+
+  function startSignIn() {
+    asked.current = true
+    setReturnTo('/settings/privacy')
+    setOpen(true)
+  }
   return (
     <section data-testid="delete-account-page">
       <h1>{t('delpage.title')}</h1>
@@ -32,7 +49,7 @@ export default function DeleteAccountPage() {
         </p>
       ) : (
         <>
-          <Button variant="primary" onClick={() => setOpen(true)} data-testid="delpage-sign-in">
+          <Button variant="primary" onClick={startSignIn} data-testid="delpage-sign-in">
             {t('delpage.signIn')}
           </Button>
           <SignInSheet open={open} onClose={() => setOpen(false)} />

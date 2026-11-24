@@ -57,6 +57,9 @@ export default function SettingsPage() {
       <p>
         <Link to="/settings/privacy">{t('privset.link')}</Link>
       </p>
+      <p>
+        <Link to="/accessibility">{t('a11y.link')}</Link>
+      </p>
     </section>
   )
 }

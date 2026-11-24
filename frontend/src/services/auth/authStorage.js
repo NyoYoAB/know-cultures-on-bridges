@@ -33,3 +33,18 @@ export function takeLoginNonce() {
   localStorage.removeItem(NONCE_KEY)
   return nonce
 }
+
+// After a sign-in the player normally lands on /settings. A page can ask for another place from a short allow-list.
+const RETURN_KEY = 'kcb-return-to'
+const RETURN_PATHS = ['/settings/privacy']
+
+export function setReturnTo(path) {
+  if (RETURN_PATHS.includes(path)) localStorage.setItem(RETURN_KEY, path)
+}
+
+/** Read the wanted place once and remove it. Anything outside the allow-list is ignored. */
+export function takeReturnTo() {
+  const path = localStorage.getItem(RETURN_KEY)
+  localStorage.removeItem(RETURN_KEY)
+  return RETURN_PATHS.includes(path) ? path : null
+}

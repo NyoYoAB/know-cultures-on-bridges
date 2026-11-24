@@ -21,6 +21,7 @@ import AuthDeletedPage from './pages/AuthDeletedPage.jsx'
 import AuthDeleteErrorPage from './pages/AuthDeleteErrorPage.jsx'
 import { AUTH_NAV_EVENT } from './services/auth/fragment.js'
 import DeleteAccountPage from './pages/DeleteAccountPage.jsx'
+import AccessibilityPage from './pages/AccessibilityPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 // Dev only: every UI kit component on one page. Not in production builds.
@@ -72,6 +73,7 @@ function Shell() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/settings/privacy" element={<PrivacySettingsPage />} />
           <Route path="/delete-account" element={<DeleteAccountPage />} />
+          <Route path="/accessibility" element={<AccessibilityPage />} />
           <Route path="/legal" element={<LegalPage />} />
           <Route path="/auth/success" element={<AuthSuccessPage />} />
           <Route path="/auth/error" element={<AuthErrorPage />} />
