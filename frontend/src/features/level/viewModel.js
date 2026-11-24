@@ -68,6 +68,14 @@ export function filledOnSentence(level, session, sentenceId) {
   return Object.keys(session.filled).filter((id) => isOnSentence(level, id, sentenceId))
 }
 
+/** Does the player see the drawbridge move for this sentence? It opens and closes when every blank of the sentence is filled. */
+export function drawbridgeDone(level, session, sentenceId) {
+  const s = level.sentences.find((x) => x.id === sentenceId)
+  if (s?.bridge !== 'drawbridge') return false
+  const ids = [...s.text.matchAll(/\{(b\d+)\}/g)].map((m) => m[1])
+  return ids.length > 0 && ids.every((id) => session.filled[id])
+}
+
 /** Bridge spec for one sentence: one sentence slot, then one plank slot per blank in reading order. */
 export function bridgeSpec(sentence) {
   const ids = [...sentence.text.matchAll(/\{(b\d+)\}/g)].map((m) => m[1])
