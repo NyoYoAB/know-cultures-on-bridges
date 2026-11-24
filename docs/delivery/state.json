@@ -31,7 +31,8 @@
     "worktrees": "all git worktrees live in .worktrees/<name> inside the repo",
     "appleRevocation": "2026-11-23 user: re-confirm at deletion. No Apple token stored; delete flow takes a fresh Apple authorization code, exchanges it, revokes, then deletes. Revocation failure never blocks deletion (PII-free warning).",
     "ciBilling": "2026-11-23: GitHub Actions blocked by billing. No merges until Organiser confirms CI runs; local test passes do not replace CI.",
-    "moonArchOverlap": "2026-11-23: #105 merges first; then react rebases #101 and #106 and drops their copy of the moon-arch assertion in viewModel.test.js"
+    "moonArchOverlap": "2026-11-23: #105 merges first; then react rebases #101 and #106 and drops their copy of the moon-arch assertion in viewModel.test.js",
+    "worlds4and5": "approved by user 2026-11-23 (all 20 levels): \"i approve w4 and w5\""
   },
   "prelaunchUserTodos": [
     "Buy a domain and set up an email sender, then set EMAIL_SIGNIN_ENABLED=true",
@@ -51,8 +52,6 @@
     "Fix GitHub Actions billing / spending limit so CI runs on the private repo"
   ],
   "pendingUserReviews": [
-    "world 4 pack (#100)",
-    "world 5 pack (#102)",
     "listen to audio before release (F-19)"
   ],
   "merged": [
@@ -126,7 +125,7 @@
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "Organiser: tell architect when CI runs, or relay approval of #100/#102",
+    "Organiser: tell architect when CI runs",
     "then architect merges in mergeOrder (green CI + test pass each)",
     "after #105: react rebases #101 and #106 (drop duplicate moon-arch assertion), test re-checks",
     "#110 (S-43) after #78 #82 #85 #89"
@@ -137,14 +136,16 @@
     "architect": "#108 S-32, #107, #104, #109, merges, state.json",
     "notSpawned": "ui, cicd (ask Organiser)"
   },
-  "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval.",
+  "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval. Then #100 and #102 (user approved 2026-11-23).",
   "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)",
   "testVerdicts": {
     "78": "PASS",
     "82": "PASS",
     "85": "PASS",
     "89": "PASS c34d717 (Apple step)",
+    "100": "approved content 6817c4d (validator --release 0 errors); ready for review",
     "101": "PASS (conflicts with #105 in viewModel.test.js; react updates #101 after #105 merges)",
+    "102": "approved content 192beab (validator --release 0 errors); ready for review",
     "103": "PASS",
     "104": "PASS",
     "105": "PASS",
