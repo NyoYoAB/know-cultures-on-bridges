@@ -28,3 +28,15 @@ Sign-in is optional (FR-10) with email and Google (A16). App Store Review Guidel
 
 - Needs an email-sending service and a sender domain (open question for the user).
 - Sign in with Apple needs an Apple Developer account (needed for the store anyway).
+
+## Amendment 2026-11-23: Apple token revocation at account deletion (S-32)
+
+App Store rule 5.1.1(v) asks an app with Sign in with Apple to revoke the Apple tokens of a deleted account. The user chose **re-confirm at deletion**:
+
+- The server still stores no Apple token.
+- When a player with an Apple identity deletes the account, the app asks them to sign in with Apple again: `POST /api/me/delete/apple` gives a URL with a 10-minute deletion ticket, and the normal Apple redirect follows. The ticket is kept in an HttpOnly cookie and is not a session token.
+- The callback checks that the `id_token` belongs to the Apple identity of the same account. It exchanges the fresh code at `https://appleid.apple.com/auth/token` (client secret: a 5-minute ES256 JWT signed with the .p8 key), revokes the refresh token (or the access token if no refresh token comes back) at `/auth/revoke`, and deletes the account in the same request.
+- A failed revocation never blocks the deletion: the account is deleted and a warning without personal data is logged. If the player cancels the Apple step, the app can delete with `appleRevocation: "skipped"`.
+- A normal Apple sign-in clears the deletion ticket cookie, so an abandoned deletion never turns a later sign-in into a deletion.
+- Rejected: storing the Apple refresh token at sign-in (a long-lived secret for each user in the database); deleting without revocation (store review risk).
+- New secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`. Production refuses to start with `APPLE_SERVICES_ID` set but without them.

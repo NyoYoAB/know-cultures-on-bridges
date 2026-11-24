@@ -17,8 +17,8 @@ os.environ.update(
     # One empty entry for each key of an external service. Stories S-30 to S-32 add theirs here.
     GOOGLE_CLIENT_ID="",
     GOOGLE_CLIENT_SECRET="",
-    APPLE_CLIENT_ID="",
-    APPLE_PRIVATE_KEY="",
+    APPLE_SERVICES_ID="",
+    APPLE_REDIRECT_URI="",
     EMAIL_API_KEY="",
 )
 
@@ -81,3 +81,15 @@ def fake_apple():
 @pytest.fixture
 def fake_mailer():
     return FakeMailer()
+
+
+@pytest.fixture(autouse=True)
+def fresh_signin_limits():
+    """The sign-in rate limiters live for the whole process. Each test starts with empty counters."""
+    from app.routers import auth_email, auth_google
+
+    auth_google.signin_per_ip.reset()
+    auth_email.reset_limits()
+    yield
+    auth_google.signin_per_ip.reset()
+    auth_email.reset_limits()
