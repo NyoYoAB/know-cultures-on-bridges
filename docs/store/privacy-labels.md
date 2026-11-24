@@ -20,6 +20,7 @@ Settings, audio choices and guest progress stay on the device.
 | :--- | :--- | :--- | :--- |
 | Contact info: email address | Yes, only with email sign-in | Yes | No |
 | Identifiers: user ID | Yes, only with sign-in | Yes | No |
+| Gameplay content: progress (best stars per level) | Yes, only with sign-in | Yes | No |
 | Usage data: product interaction | Yes, only with opt-in | No | No |
 | Diagnostics: crash data | Yes, only with opt-in | No | No |
 | Everything else | No | | |
@@ -31,7 +32,7 @@ Tracking: none. The app does not ask for App Tracking Transparency.
 | Question | Answer |
 | :--- | :--- |
 | Does the app collect or share user data? | Collects: yes, optional. Shares: no. |
-| Data collected | Email address (optional), user IDs (optional), app interactions (optional, opt-in), crash logs and diagnostics (optional, opt-in) |
+| Data collected | Email address (optional), user IDs (optional), game progress as app activity (optional, linked, only with sign-in), app interactions for analytics (optional, opt-in), crash logs and diagnostics (optional, opt-in) |
 | Is collection optional? | Yes, for all of it |
 | Is data encrypted in transit? | Yes (HTTPS) |
 | Can users ask for deletion? | Yes: in-app account deletion (S-33, S-37) and the web page `/delete-account` (full URL: [OWNER TO CONFIRM: web domain], see [deployment](../delivery/deployment.md)) |
