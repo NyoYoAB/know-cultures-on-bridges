@@ -125,7 +125,9 @@
     111,
     113,
     115,
-    116
+    116,
+    117,
+    119
   ],
   "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
   "releaseRisks": [
@@ -133,6 +135,8 @@
   ],
   "next": [
     "Organiser: create issue for S-51 (in-app privacy policy and terms pages; react after #116)",
+    "react: fix/drawbridge-beat after #117 (beat 3.2 s < lift 4.3 s, found by #119); then S-51 (#118)",
+    "merge order: #117, #116, #115, #119 (stacked on #115), drawbridge fix, S-51, then #111 #113",
     "Organiser: create the issue for S-49 and spawn ui",
     "test: final report #115 done",
     "architect: compliance audit done (#113); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
