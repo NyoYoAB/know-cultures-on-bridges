@@ -4,6 +4,7 @@ import { Button } from '../components/ui/index.js'
 import { allLevels } from '../services/content/levels.js'
 import { setTutorialReplay } from '../storage/index.js'
 import { useNavigate } from 'react-router-dom'
+import AccountSection from '../features/account/AccountSection.jsx'
 import { TEXT_SIZES, QUALITIES } from '../storage/settings.js'
 
 const TOGGLES = [
@@ -45,6 +46,7 @@ export default function SettingsPage() {
           </label>
         ))}
       </form>
+      <AccountSection />
       <section aria-labelledby="tutorial-title">
         <h2 id="tutorial-title">{t('tutorial.label')}</h2>
         <p>{t('tutorial.replayNote')}</p>

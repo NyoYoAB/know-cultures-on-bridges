@@ -12,6 +12,7 @@
 //   engine.setQuality('auto' | 'high' | 'medium' | 'low')
 //   engine.setReducedMotion(boolean)
 //   const off = engine.onAnchors((anchors) => ...)   // CSS px inside the container; call off() to stop
+//   engine.focus(anchorIds)   // keep the sentence and these anchors in view
 //   engine.panTo(x01), engine.setPaused(boolean), engine.destroy()
 //
 // Module contract for S-16 to S-18 (options.bridge, options.character, options.effects):
@@ -25,7 +26,7 @@
 //   effects(ctx)   -> { destroy(), beforeRender?(), onTier?(tier), onReducedMotion?(bool) }  (water, sky, weather)
 //                     effect ctx also has { app, root, world, layer(kind) }; the default is scene/effects (S-16)
 
-import { DESIGN, SPAN, createCamera, easeInOutCubic, fitScene, parallaxOffset } from './camera.js'
+import { SPAN, createCamera, easeInOutCubic, fitScene, focusCamera, parallaxOffset } from './camera.js'
 import { createEmitter } from './emitter.js'
 import { createLoop } from './loop.js'
 import { TIERS, createFrameProbe, resolutionFor } from './quality.js'
@@ -232,6 +233,16 @@ export async function createSceneEngine(container, options = {}) {
     unloadWorldArt(PIXI, w.art)
   }
 
+  /** Move the camera so the sentence anchors and the listed anchors are all in view (the sentence wins when they do not fit). */
+  function frame(ids, ms) {
+    const wanted = anchorRects.filter((a) => a.kind === 'sentence' || ids.includes(a.id))
+    if (!wanted.length) return
+    const target = focusCamera({ anchors: wanted, fit, viewW: size().w, margin: 16, current01: camera.x })
+    camera.panTo(target, ms)
+    state.anchorsDirty = true
+    loop.wake()
+  }
+
   const api = {
     /** Load a world by ID (or a descriptor). Cross-fades from the old world. */
     async loadWorld(idOrDescriptor) {
@@ -267,6 +278,7 @@ export async function createSceneEngine(container, options = {}) {
     async showBridge(spec) {
       if (!current) throw new Error('Call loadWorld before showBridge')
       anchorRects = current.bridge.show(spec)
+      frame([], 0) // the sentence must be in view from the start
       const layer = current.layers.find((l) => l.def.kind === 'bridge').container
       layer.alpha = 0
       state.anchorsDirty = true
@@ -279,9 +291,7 @@ export async function createSceneEngine(container, options = {}) {
     async walkTo(anchorId) {
       const r = anchorRects.find((a) => a.id === anchorId)
       if (!r || !current) throw new Error(`Unknown anchor: ${anchorId}`)
-      // Follow the character with the camera, a little, so long bridges stay in view.
-      camera.panTo(Math.min(1, Math.max(0, (r.x + r.width / 2 - DESIGN.width / 2) / SPAN)), 700)
-      loop.wake()
+      frame([anchorId], 700)
       await current.character.walkTo({ x: r.x + r.width / 2 })
     },
 
@@ -289,8 +299,7 @@ export async function createSceneEngine(container, options = {}) {
     async runTo(anchorId) {
       const r = anchorRects.find((a) => a.id === anchorId)
       if (!r || !current) throw new Error(`Unknown anchor: ${anchorId}`)
-      camera.panTo(Math.min(1, Math.max(0, (r.x + r.width / 2 - DESIGN.width / 2) / SPAN)), 900)
-      loop.wake()
+      frame([anchorId], 900)
       await current.character.runTo({ x: r.x + r.width / 2 })
     },
 
@@ -339,6 +348,14 @@ export async function createSceneEngine(container, options = {}) {
     },
 
     onQuality: (cb) => qualityEmitter.on(cb),
+
+    /**
+     * Frame anchors: pan the camera so the sentence and the listed anchor IDs are all inside the view.
+     * Call it after showBridge and when the player selects a blank. Reduced motion snaps.
+     */
+    focus(anchorIds = [], ms = 700) {
+      frame(anchorIds, ms)
+    },
 
     /** Camera position 0..1. Reduced motion snaps. */
     panTo(x01, ms) {
