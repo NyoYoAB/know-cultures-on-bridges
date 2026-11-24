@@ -1580,7 +1580,8 @@
         "Given /worlds, when it renders, then the level cards use the kit styles (locked, open, done with stars), and the \"Next\" action is a styled button or link, not a default underlined link.",
         "Given any page, when it loads, then /favicon.ico does not return 404 and index.html has <link rel=\"icon\"> pointing to the existing PWA icons.",
         "Given a 834 x 747 window (and 1280 x 800, 390 x 844), when /level/w1-l01 opens, then the choice tray is fully visible without scrolling, together with the compact layout from #99.",
-        "Given the first load of a level, when the scene canvas is not ready yet, then a loading indicator shows (and respects reduced motion) until the first frame is drawn."
+        "Given the first load of a level, when the scene canvas is not ready yet, then a loading indicator shows (and respects reduced motion) until the first frame is drawn.",
+        "Given a toast is shown, when focus moves to a control at the bottom of the page, then the fixed toast region never hides the focused element (WCAG 2.4.11; compliance KB-012)."
       ],
       "requirements": [
         "NFR-04",
@@ -1617,7 +1618,8 @@
         "Given /delete-account on the web, when anyone opens it without signing in, then it explains the in-app steps (Settings > Privacy and your data > Delete my account), offers Sign in then delete on the web, says what is deleted and what stays (device data, provider backups), and links to the privacy policy.",
         "Given the route, then it is listed for the Google Play Data safety form in docs/delivery/deployment.md.",
         "Given the iOS project, then frontend/ios/App/App/PrivacyInfo.xcprivacy declares no tracking, the collected data types and the required-reason APIs used by the Capacitor plugins.",
-        "Given compliance findings DD-009 and SDK-006, when the audit runs again, then they are no longer detected."
+        "Given compliance findings DD-009 and SDK-006, when the audit runs again, then they are no longer detected.",
+        "Given /accessibility on the web, when anyone opens it, then a short accessibility statement gives the target (WCAG 2.2 AA), the known limits, the date and the contact TODO(owner) marker, and it is linked from the settings and the legal links (compliance BI-007)."
       ],
       "requirements": [
         "FR-10",
@@ -1628,7 +1630,8 @@
         "frontend/src/App.jsx",
         "frontend/src/i18n/en.js",
         "frontend/ios/App/App/PrivacyInfo.xcprivacy",
-        "docs/delivery/deployment.md"
+        "docs/delivery/deployment.md",
+        "frontend/src/pages/AccessibilityPage.jsx"
       ],
       "skills": [
         "data-deletion-privacy-rights",
