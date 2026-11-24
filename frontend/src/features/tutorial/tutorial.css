@@ -1,0 +1,19 @@
+/* Tutorial callout and target highlight. Uses the design tokens. */
+.kc-tutorial {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 3px solid var(--c-primary);
+  border-radius: var(--radius-3, 1rem);
+  background: var(--c-panel);
+  color: var(--c-ink);
+}
+.kc-tutorial__count { margin: 0; font-size: var(--text-xs); color: var(--c-ink-soft); }
+.kc-tutorial__text { margin: 0; font-size: var(--text-md, 1.125rem); }
+.kc-tutorial__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* A thick double outline marks the target: shape, not only colour. */
+[data-tutorial-target='true'] {
+  outline: 4px double var(--c-primary);
+  outline-offset: 4px;
+}

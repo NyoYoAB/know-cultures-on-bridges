@@ -30,3 +30,18 @@ export function recordCompletion(progress, levelId, stars, now = new Date().toIS
     tutorialDone: false,
   })
 }
+
+/** Local shape to the body of PUT /api/progress. */
+export function toServer(progress) {
+  return {
+    levels: Object.entries(progress.levels).map(([levelId, r]) => ({ levelId, bestStars: r.bestStars, firstCompletedAt: r.firstCompletedAt })),
+    tutorialDone: progress.tutorialDone,
+  }
+}
+
+/** Response of GET or PUT /api/progress to the local shape. */
+export function fromServer(data) {
+  const levels = {}
+  for (const l of data?.levels ?? []) levels[l.levelId] = { bestStars: l.bestStars, firstCompletedAt: l.firstCompletedAt ?? null }
+  return { levels, tutorialDone: Boolean(data?.tutorialDone) }
+}
