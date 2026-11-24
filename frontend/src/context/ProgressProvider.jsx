@@ -32,6 +32,16 @@ export function ProgressProvider({ children }) {
     return saveProgress(next)
   }, [])
 
+  /** The tutorial is done. tutorialDone syncs, so the sync client gets the change event too. */
+  const markTutorialDone = useCallback(() => {
+    if (latest.current.tutorialDone) return
+    const next = { ...latest.current, tutorialDone: true }
+    latest.current = next
+    setProgress(next)
+    window.dispatchEvent(new Event(PROGRESS_CHANGED_EVENT))
+    return saveProgress(next)
+  }, [])
+
   /** Merge progress that came from the server (max-merge, so nothing is lost). */
   const mergeIn = useCallback((remote) => {
     const next = mergeProgress(latest.current, remote)
@@ -45,8 +55,8 @@ export function ProgressProvider({ children }) {
   const value = useMemo(() => {
     const completed = new Set(Object.keys(progress.levels))
     const bestStars = (id) => progress.levels[id]?.bestStars ?? 0
-    return { progress, completed, bestStars, complete, mergeIn, getLatest, ready }
-  }, [progress, complete, mergeIn, getLatest, ready])
+    return { progress, completed, bestStars, complete, markTutorialDone, mergeIn, getLatest, ready }
+  }, [progress, complete, markTutorialDone, mergeIn, getLatest, ready])
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }
