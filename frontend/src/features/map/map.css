@@ -15,5 +15,42 @@
   to { opacity: 1; }
 }
 .kc-map-levels { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr)); list-style: none; padding: 0; }
-.kc-map-card { display: block; width: 100%; min-block-size: var(--target-min); text-align: start; }
-.kc-map-card[aria-disabled='true'] { opacity: 0.75; }
+
+/* ---------- Level cards ---------- */
+.kc-map-world { margin-block-end: var(--space-6); }
+.kc-map-card {
+  inline-size: 100%;
+  min-block-size: var(--target-min);
+  text-align: start;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  border: 3px solid var(--c-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.18), var(--shadow-1);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+}
+.kc-map-card:hover { transform: translateY(-2px); box-shadow: 0 5px 0 rgb(0 0 0 / 0.18), var(--shadow-2); }
+.kc-map-card:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.18); }
+.kc-map-card__title { font: 600 var(--text-md) / var(--leading-tight) var(--font-display); overflow-wrap: break-word; }
+.kc-map-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.kc-map-card__state { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); font-weight: 700; color: var(--c-ink-soft); text-transform: capitalize; }
+/* States differ by border style and an icon as well as colour. */
+.kc-map-card[data-state='done'] { border-color: var(--c-success); background: var(--c-paper-2); }
+.kc-map-card[data-state='done'] .kc-map-card__state { color: var(--c-success); }
+.kc-map-card[data-state='locked'] { border-style: dashed; border-color: var(--c-line); background: transparent; box-shadow: none; cursor: not-allowed; }
+.kc-map-card[data-state='locked']:hover { transform: none; box-shadow: none; }
+.kc-map-card__next {
+  padding: 0.125rem var(--space-3);
+  background: var(--c-lantern);
+  color: var(--c-on-lantern);
+  border-radius: var(--radius-pill);
+  font: 700 var(--text-sm) var(--font-display);
+}
+.kc-map-card[aria-disabled='true'] { opacity: 1; }

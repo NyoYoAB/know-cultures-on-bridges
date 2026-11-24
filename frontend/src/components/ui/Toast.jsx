@@ -44,8 +44,27 @@ export function Toast({ tone = 'info', children, onDismiss, durationMs = 6000, .
  * Props: toasts [{ id, tone, text, durationMs? }], onDismiss(id).
  */
 export function ToastRegion({ toasts, onDismiss }) {
+  const ref = useRef(null)
+  // The region is fixed at the bottom. Publish its height as --kc-toast-clearance on <html>: the page scrolls
+  // focused controls above it and keeps room at the end, so a toast never covers the focus (WCAG 2.4.11).
+  useEffect(() => {
+    const el = ref.current
+    const root = document.documentElement
+    if (!el) return undefined
+    const set = () => {
+      const h = el.getBoundingClientRect().height
+      root.style.setProperty('--kc-toast-clearance', h > 0 ? `calc(${Math.ceil(h)}px + 1.5rem)` : '0px')
+    }
+    set()
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(set)
+    ro?.observe(el)
+    return () => {
+      ro?.disconnect()
+      root.style.removeProperty('--kc-toast-clearance')
+    }
+  }, [])
   return (
-    <div className="kc-toast-region" role="status" aria-live="polite" aria-atomic="false">
+    <div ref={ref} className="kc-toast-region" role="status" aria-live="polite" aria-atomic="false">
       {toasts.map((t) => (
         <Toast key={t.id} tone={t.tone} durationMs={t.durationMs} onDismiss={() => onDismiss(t.id)} data-testid={`toast-${t.tone ?? 'info'}`}>
           {t.text}

@@ -18,3 +18,59 @@
 .kc-level__hud { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
 .kc-compact .kc-level__scene { max-block-size: 46dvh; }
+
+/* ---------- Scene loading ---------- */
+.kc-level__loading {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-puzzle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background: var(--c-panel);
+  color: var(--c-ink);
+  font: 600 var(--text-md) var(--font-display);
+}
+.kc-level__spinner {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 4px solid var(--c-line);
+  border-block-start-color: var(--c-primary);
+  border-radius: 50%;
+  animation: kc-spin 900ms linear infinite;
+}
+@keyframes kc-spin { to { transform: rotate(360deg); } }
+/* With reduced motion the ring stands still. The text says what happens. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduced-motion='false']) .kc-level__spinner { animation: none; }
+}
+:root[data-reduced-motion='true'] .kc-level__spinner { animation: none; }
+
+/* ---------- Compact layout (short windows, #112) ----------
+   On a short window that is wide enough, the scene sits left and the HUD right. The tray, the feedback and the
+   tutorial go below. The choice tray comes first, so it is in view without scrolling. */
+.kc-level__tray { min-inline-size: 0; }
+@media (min-width: 40rem) {
+  .kc-compact.kc-level {
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 16rem);
+    grid-template-areas:
+      'stage hud'
+      'stage blanks'
+      'tray tray'
+      'feedback feedback'
+      'tutorial tutorial';
+    align-items: start;
+    gap: var(--space-2) var(--space-4);
+  }
+  .kc-compact > .kc-level__stage { grid-area: stage; }
+  .kc-compact > .kc-hud { grid-area: hud; }
+  .kc-compact > .kc-level__blanks { grid-area: blanks; margin: 0; }
+  .kc-compact > .kc-level__tray { grid-area: tray; }
+  .kc-compact > .kc-feedback { grid-area: feedback; }
+  .kc-compact > .kc-tutorial { grid-area: tutorial; }
+  .kc-compact .kc-level__scene { max-block-size: 52dvh; min-block-size: 10rem; }
+  .kc-compact .kc-hud__bar { flex-direction: column; align-items: flex-start; }
+  .kc-compact .kc-hud__title { flex: none; }
+}
