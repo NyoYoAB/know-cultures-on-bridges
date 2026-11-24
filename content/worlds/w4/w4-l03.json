@@ -1,0 +1,155 @@
+{
+  "id": "w4-l03",
+  "world": "w4",
+  "order": 3,
+  "cefr": "B1",
+  "title": "The Log over the Stream",
+  "hints": 1,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The storm has {b1} a huge tree across the narrow forest stream.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s2",
+      "text": "You should {b2} your hands free when you cross a log.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s3",
+      "text": "If you {b3} on the wet moss, you might fall in.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s4",
+      "text": "Mateo has {b4} every corner of this forest since he was a child.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s5",
+      "text": "Please do not {b5} rubbish into the stream; take it home.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s6",
+      "text": "These old trees are {b6} than most buildings in the city.",
+      "bridge": "log-forest"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "thrown",
+      "dir": "down",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "thrown",
+        "broken",
+        "chosen"
+      ],
+      "explain": {
+        "broken": "We break a tree into pieces, but this tree now lies across the stream.",
+        "chosen": "A storm cannot choose. It has no mind."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "keep",
+      "dir": "down",
+      "row": 3,
+      "col": 6,
+      "options": [
+        "keep",
+        "hold",
+        "make"
+      ],
+      "explain": {
+        "hold": "If you hold something, your hands are not free.",
+        "make": "We do not say \"make your hands free\". Use a different verb."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "slip",
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "options": [
+        "slip",
+        "slow",
+        "slim"
+      ],
+      "explain": {
+        "slow": "\"If you slow on the moss\" is not correct. We say \"slow down\".",
+        "slim": "Slim means thin. It does not explain falling in the water."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "explored",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "explored",
+        "exported",
+        "expected"
+      ],
+      "explain": {
+        "exported": "To export is to sell things to another country. You cannot sell a forest abroad.",
+        "expected": "You expect something in the future. That does not fit \"since he was a child\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "throw",
+      "dir": "across",
+      "row": 1,
+      "col": 4,
+      "options": [
+        "throw",
+        "spill",
+        "leave"
+      ],
+      "explain": {
+        "spill": "We spill liquids, like water or juice. Rubbish is not a liquid.",
+        "leave": "We leave rubbish somewhere, not \"into\" a place."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "taller",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "taller",
+        "oldest",
+        "mighty"
+      ],
+      "explain": {
+        "oldest": "After \"than\" we need a word ending in -er, not -est.",
+        "mighty": "\"Mighty than\" is not correct. We need a comparative before \"than\"."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Coast redwoods are the tallest living trees on Earth.",
+    "source": "Sequoia sempervirens, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sequoia_sempervirens",
+    "quote": "The species has produced the tallest living trees on Earth, reaching up to 116.22 m (381.3 ft) in height",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

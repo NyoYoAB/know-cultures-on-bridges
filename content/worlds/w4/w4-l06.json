@@ -1,0 +1,176 @@
+{
+  "id": "w4-l06",
+  "world": "w4",
+  "order": 6,
+  "cefr": "B1",
+  "title": "A Walk to Work",
+  "hints": 1,
+  "grid": {
+    "cols": 9,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The bridge has {b1} the two parts of the city since 1883.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s2",
+      "text": "In my opinion, it is the most {b2} bridge in the city.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s3",
+      "text": "If you walk across at sunset, you will {b3} amazing photos.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s4",
+      "text": "Cyclists have to {b4} their speed on the busy wooden path.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s5",
+      "text": "Thousands of people {b5} to work over the bridge every day.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s6",
+      "text": "The city should {b6} more money on old bridges like this.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s7",
+      "text": "Have you ever {b7} up early to watch the sunrise from here?",
+      "bridge": "suspension-fog"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "connected",
+      "dir": "across",
+      "row": 6,
+      "col": 0,
+      "options": [
+        "connected",
+        "collected",
+        "concerned"
+      ],
+      "explain": {
+        "collected": "To collect is to bring things together in one place. A bridge joins two places.",
+        "concerned": "Concerned means worried. A bridge cannot be worried."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "elegant",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "elegant",
+        "elderly",
+        "elected"
+      ],
+      "explain": {
+        "elderly": "\"Elderly\" is a polite word for old people, not for bridges.",
+        "elected": "People elect leaders. Nobody elects a bridge."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "take",
+      "dir": "down",
+      "row": 3,
+      "col": 4,
+      "options": [
+        "take",
+        "took",
+        "talk"
+      ],
+      "explain": {
+        "took": "After \"will\" we use the base form, not the past.",
+        "talk": "You talk with words. You cannot talk photos."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "reduce",
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "reduce",
+        "refuse",
+        "return"
+      ],
+      "explain": {
+        "refuse": "To refuse is to say no. Cyclists must go slower.",
+        "return": "To return is to go back. Cyclists must go slower."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "commute",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "commute",
+        "comment",
+        "commits"
+      ],
+      "explain": {
+        "comment": "To comment is to give your opinion. People travel to work.",
+        "commits": "With \"thousands of people\" we do not add -s to the verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "spend",
+      "dir": "down",
+      "row": 2,
+      "col": 8,
+      "options": [
+        "spend",
+        "spent",
+        "waste"
+      ],
+      "explain": {
+        "spent": "After \"should\" we use the base form, not the past.",
+        "waste": "To waste money is to use it badly. That is not good for bridges."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "woken",
+      "dir": "down",
+      "row": 2,
+      "col": 2,
+      "options": [
+        "woken",
+        "wakes",
+        "waked"
+      ],
+      "explain": {
+        "wakes": "After \"Have you ever\" we need the past participle, not \"wakes\".",
+        "waked": "The past participle of \"wake\" does not end in -ed."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Brooklyn Bridge in New York opened in 1883.",
+    "source": "Brooklyn Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
+    "quote": "Opened on May 24, 1883, the Brooklyn Bridge was the first fixed crossing of the East River",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

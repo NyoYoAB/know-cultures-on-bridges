@@ -1,0 +1,197 @@
+{
+  "id": "w5-l06",
+  "world": "w5",
+  "order": 6,
+  "cefr": "B2",
+  "title": "Numbers from the Past",
+  "hints": 1,
+  "grid": {
+    "cols": 11,
+    "rows": 11
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The numbers that we use every day were {b1} in India many centuries ago.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s2",
+      "text": "Without the number zero, modern computers and phones would not {b2} at all.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s3",
+      "text": "Meera is a student who is very {b3} in the history of mathematics.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s4",
+      "text": "If I could travel back in time, I would {b4} the scholars of the past.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s5",
+      "text": "The idea of zero {b5} slowly from India to other parts of the world.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s6",
+      "text": "Old books were {b6} by hand, so each one took months to finish.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s7",
+      "text": "Ravi finds maths quite difficult at school; {b7}, he really enjoys number puzzles.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s8",
+      "text": "The builders measured every arch {b8} so that each one was exactly the same.",
+      "bridge": "many-arch-stone"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "developed",
+      "dir": "down",
+      "row": 2,
+      "col": 5,
+      "options": [
+        "developed",
+        "enveloped",
+        "delivered"
+      ],
+      "explain": {
+        "enveloped": "To envelop is to cover all over. Ideas about numbers were made and improved.",
+        "delivered": "You deliver a parcel. Numbers were created and improved."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "function",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "function",
+        "frighten",
+        "fortunes"
+      ],
+      "explain": {
+        "frighten": "To frighten is to make someone afraid. Computers would not work.",
+        "fortunes": "\"Fortunes\" is a noun. After \"would not\" we need a verb."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "interested",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "interested",
+        "interfered",
+        "instructed"
+      ],
+      "explain": {
+        "interfered": "To interfere is to get involved when you should not. We need \"interested in\".",
+        "instructed": "To instruct is to teach or order. We need a feeling with \"in\"."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "interview",
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "options": [
+        "interview",
+        "interfere",
+        "interiors"
+      ],
+      "explain": {
+        "interfere": "We say \"interfere with\" something. It does not fit here.",
+        "interiors": "\"Interiors\" is a noun. After \"would\" we need a verb."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "spread",
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "options": [
+        "spread",
+        "spared",
+        "stayed"
+      ],
+      "explain": {
+        "spared": "To spare is to save or give. Ideas move from place to place.",
+        "stayed": "If it stayed, it would not reach other parts of the world."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "written",
+      "dir": "down",
+      "row": 1,
+      "col": 2,
+      "options": [
+        "written",
+        "writing",
+        "wrinkle"
+      ],
+      "explain": {
+        "writing": "After \"were\" we need the past participle for the passive.",
+        "wrinkle": "A wrinkle is a line on skin or cloth. We need a past participle."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "however",
+      "dir": "across",
+      "row": 7,
+      "col": 4,
+      "options": [
+        "however",
+        "whoever",
+        "because"
+      ],
+      "explain": {
+        "whoever": "\"Whoever\" means \"any person who\". Here we need a word that shows contrast.",
+        "because": "\"Because\" gives a reason. It cannot stand alone between punctuation like this."
+      }
+    },
+    {
+      "id": "b8",
+      "answer": "carefully",
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "options": [
+        "carefully",
+        "naturally",
+        "certainly"
+      ],
+      "explain": {
+        "naturally": "\"Naturally\" means \"of course\". It does not explain how they measured.",
+        "certainly": "\"Certainly\" means \"surely\". It does not explain how they measured."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The number system with the digits 0 to 9 was invented by Indian mathematicians between the 1st and 4th centuries.",
+    "source": "Hindu–Arabic numeral system, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Hindu%E2%80%93Arabic_numeral_system",
+    "quote": "The system was invented between the 1st and 4th centuries by Indian mathematicians.",
+    "status": "verified",
+    "checked": "2026-11-22"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}
