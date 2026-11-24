@@ -127,7 +127,7 @@
   "next": [
     "Organiser: create the issue for S-49 and spawn ui",
     "test: final test report on develop",
-    "architect: compliance audit done (#112); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
+    "architect: compliance audit done (#113); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
     "then Documentation Steward, then cicd release PR",
     "user: listen to audio (F-19); fill legal owner TODOs"
   ],
