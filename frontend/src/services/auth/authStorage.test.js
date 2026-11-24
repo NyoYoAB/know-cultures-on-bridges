@@ -13,7 +13,8 @@ describe('return place after sign-in', () => {
   it('ignores a path outside the allow-list', () => {
     setReturnTo('https://evil.test/')
     expect(takeReturnTo()).toBeNull()
-    localStorage.setItem('kcb-return-to', JSON.stringify({ path: '//evil.test', at: Date.now() }))
+    localStorage.setItem('kcb-return-to', '//evil.test')
+    localStorage.setItem('kcb-return-to-at', String(Date.now()))
     expect(takeReturnTo()).toBeNull()
   })
   it('is gone after clearReturnTo (the player closed the sheet)', () => {
@@ -27,8 +28,11 @@ describe('return place after sign-in', () => {
     setReturnTo('/settings/privacy', 1000)
     expect(takeReturnTo(1000 + RETURN_TTL_MS)).toBe('/settings/privacy')
   })
-  it('ignores a broken or old-format value', () => {
+  it('ignores a wish with no time stamp or a broken one', () => {
     localStorage.setItem('kcb-return-to', '/settings/privacy')
+    expect(takeReturnTo()).toBeNull()
+    localStorage.setItem('kcb-return-to', '/settings/privacy')
+    localStorage.setItem('kcb-return-to-at', 'abc')
     expect(takeReturnTo()).toBeNull()
   })
 })

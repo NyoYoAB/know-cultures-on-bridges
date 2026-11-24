@@ -38,27 +38,27 @@ export function takeLoginNonce() {
 // The wish expires, and a page clears it when the player gives up, so a later sign-in is not sent there by mistake.
 // It stays in localStorage because the native app returns from the system browser into a fresh web view.
 const RETURN_KEY = 'kcb-return-to'
+const RETURN_AT_KEY = 'kcb-return-to-at'
 const RETURN_PATHS = ['/settings/privacy']
 export const RETURN_TTL_MS = 10 * 60 * 1000
 
 export function setReturnTo(path, now = Date.now()) {
-  if (RETURN_PATHS.includes(path)) localStorage.setItem(RETURN_KEY, JSON.stringify({ path, at: now }))
+  if (!RETURN_PATHS.includes(path)) return
+  localStorage.setItem(RETURN_KEY, path)
+  localStorage.setItem(RETURN_AT_KEY, String(now))
 }
 
 export function clearReturnTo() {
   localStorage.removeItem(RETURN_KEY)
+  localStorage.removeItem(RETURN_AT_KEY)
 }
 
-/** Read the wanted place once and remove it. Anything outside the allow-list, or older than 10 minutes, is ignored. */
+/** Read the wanted place once and remove it. Anything outside the allow-list, with no time stamp, or older than 10 minutes is ignored. */
 export function takeReturnTo(now = Date.now()) {
-  let wish = null
-  try {
-    wish = JSON.parse(localStorage.getItem(RETURN_KEY))
-  } catch {
-    // a broken value is the same as no wish
-  }
+  const path = localStorage.getItem(RETURN_KEY)
+  const at = Number(localStorage.getItem(RETURN_AT_KEY))
   clearReturnTo()
-  if (!wish || !RETURN_PATHS.includes(wish.path)) return null
-  if (typeof wish.at !== 'number' || now - wish.at > RETURN_TTL_MS || wish.at > now + 1000) return null
-  return wish.path
+  if (!RETURN_PATHS.includes(path)) return null
+  if (!Number.isFinite(at) || at <= 0 || now - at > RETURN_TTL_MS || at > now + 1000) return null
+  return path
 }
