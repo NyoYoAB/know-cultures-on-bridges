@@ -1,5 +1,6 @@
 import { t } from '../i18n/index.js'
 import { useSettings } from '../hooks/useSettings.js'
+import AccountSection from '../features/account/AccountSection.jsx'
 import { TEXT_SIZES, QUALITIES } from '../storage/settings.js'
 
 const TOGGLES = [
@@ -36,6 +37,7 @@ export default function SettingsPage() {
           </label>
         ))}
       </form>
+      <AccountSection />
     </section>
   )
 }
