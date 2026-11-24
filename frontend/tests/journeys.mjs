@@ -40,7 +40,7 @@ const playLevel = async (page, level, { wrongFirst = false } = {}) => {
     }
 };
 
-export async function journeys({ open, check, reset, state, API_ORIGIN, WEB, signedInUser, AUTH_KEY }) {
+export async function journeys({ open, check, reset, state, WEB, signedInUser, AUTH_KEY }) {
     const level1 = readLevel('w1-l01');
 
     // ---------------- Journey 1: a guest finishes the tutorial level, gets stars, level 2 unlocks.
