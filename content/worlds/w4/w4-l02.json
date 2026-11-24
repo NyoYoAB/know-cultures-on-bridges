@@ -1,0 +1,155 @@
+{
+  "id": "w4-l02",
+  "world": "w4",
+  "order": 2,
+  "cefr": "B1",
+  "title": "Towers in the Fog",
+  "hints": 1,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The fog has {b1} the towers, so we cannot see them now.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s2",
+      "text": "If the wind gets stronger, they will {b2} the bridge to trucks.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s3",
+      "text": "Drivers have to {b3} their lights on when the fog is thick.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s4",
+      "text": "Painters work on the bridge all year to {b4} the steel from rust.",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s5",
+      "text": "Have you ever {b5} across a bridge in fog as thick as this?",
+      "bridge": "suspension-fog"
+    },
+    {
+      "id": "s6",
+      "text": "The two tall towers {b6} the heavy cables that hold the road.",
+      "bridge": "suspension-fog"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "covered",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "covered",
+        "cleared",
+        "crossed"
+      ],
+      "explain": {
+        "cleared": "If the fog had cleared, we could see the towers.",
+        "crossed": "Fog does not cross a bridge like a person. It hides things."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "close",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "close",
+        "clear",
+        "cross"
+      ],
+      "explain": {
+        "clear": "We do not say \"clear the bridge to trucks\". Strong wind makes the bridge unsafe.",
+        "cross": "They will not cross it in strong wind. The sentence is about trucks not using it."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "turn",
+      "dir": "across",
+      "row": 6,
+      "col": 5,
+      "options": [
+        "turn",
+        "take",
+        "burn"
+      ],
+      "explain": {
+        "take": "We do not say \"take the lights on\". Use a different verb with \"on\".",
+        "burn": "Car lights do not burn. Drivers switch them on."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "protect",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "protect",
+        "produce",
+        "promise"
+      ],
+      "explain": {
+        "produce": "To produce is to make something. Paint keeps steel safe from rust.",
+        "promise": "You promise with words. Paint keeps the steel safe."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "driven",
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "options": [
+        "driven",
+        "driver",
+        "drives"
+      ],
+      "explain": {
+        "driver": "\"Driver\" is a person, a noun. After \"Have you ever\" we need a verb.",
+        "drives": "After \"Have you ever\" we need the past participle, not \"drives\"."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "support",
+      "dir": "down",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "support",
+        "suggest",
+        "success"
+      ],
+      "explain": {
+        "suggest": "To suggest is to give an idea. Towers hold the cables up.",
+        "success": "\"Success\" is a noun. After \"towers\" we need a verb."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Golden Gate Bridge in San Francisco opened in 1937.",
+    "source": "Golden Gate Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+    "quote": "The bridge opened to the public on May 27, 1937",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

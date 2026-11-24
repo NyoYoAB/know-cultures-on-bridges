@@ -1,0 +1,176 @@
+{
+  "id": "w4-l08",
+  "world": "w4",
+  "order": 8,
+  "cefr": "B1",
+  "title": "The Night Train",
+  "hints": 1,
+  "grid": {
+    "cols": 10,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "The night train has {b1} been late three times this week.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s2",
+      "text": "If the bridge is closed, we will have to {b2} a bus instead.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s3",
+      "text": "I have {b3} my ticket, but I cannot find it now.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s4",
+      "text": "You must {b4} your ticket before you board the train.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s5",
+      "text": "The railway company is going to {b5} the old bridge next year.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s6",
+      "text": "Workers have {b6} the old tracks, so trains can now go faster.",
+      "bridge": "steel-truss-rail"
+    },
+    {
+      "id": "s7",
+      "text": "Ana has to {b7} up at five for the first train to the city.",
+      "bridge": "steel-truss-rail"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "already",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "already",
+        "anymore",
+        "someday"
+      ],
+      "explain": {
+        "anymore": "\"Anymore\" goes at the end of a negative sentence. It does not fit here.",
+        "someday": "\"Someday\" is about the future. \"Has been\" is about the past until now."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "catch",
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "options": [
+        "catch",
+        "chase",
+        "coach"
+      ],
+      "explain": {
+        "chase": "To chase is to run after. We get on a bus at the bus stop.",
+        "coach": "\"Coach\" is a noun here. After \"have to\" we need a verb."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "bought",
+      "dir": "down",
+      "row": 1,
+      "col": 9,
+      "options": [
+        "bought",
+        "buying",
+        "bounce"
+      ],
+      "explain": {
+        "buying": "After \"I have\" we need the past participle, not \"buying\".",
+        "bounce": "A ball can bounce. A ticket cannot."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "stamp",
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "stamp",
+        "stump",
+        "stick"
+      ],
+      "explain": {
+        "stump": "A stump is the bottom part of a cut tree. It is not a verb here.",
+        "stick": "We do not stick a ticket before a train. The ticket gets a mark."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "replace",
+      "dir": "down",
+      "row": 1,
+      "col": 6,
+      "options": [
+        "replace",
+        "replays",
+        "replica"
+      ],
+      "explain": {
+        "replays": "After \"going to\" we use the base form, with no -s.",
+        "replica": "\"Replica\" is a noun, a copy of something. We need a verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "improved",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "improved",
+        "imported",
+        "informed"
+      ],
+      "explain": {
+        "imported": "To import is to bring from another country. Workers made the tracks better.",
+        "informed": "To inform is to tell people news. Workers made the tracks better."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "get",
+      "dir": "across",
+      "row": 7,
+      "col": 5,
+      "options": [
+        "get",
+        "got",
+        "put"
+      ],
+      "explain": {
+        "got": "After \"has to\" we use the base form, not the past.",
+        "put": "\"Put up\" does not mean to leave your bed."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Panama Canal links the Atlantic Ocean and the Pacific Ocean.",
+    "source": "Panama Canal, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Panama_Canal",
+    "quote": "is a conduit for maritime trade between the Atlantic Ocean and the Pacific Ocean",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}
