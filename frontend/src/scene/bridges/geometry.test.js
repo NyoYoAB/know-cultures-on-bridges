@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DECK } from '../engine/bridgeSlots.js'
-import { BRIDGE_TYPES, LAYERS, PLANK_HEIGHT, layoutBridge, profile, surfaceY } from './geometry.js'
+import { BRIDGE_TYPES, LAYERS, PLANK_HEIGHT, STEP, layoutBridge, profile, stepLevel, surfaceY } from './geometry.js'
 
 const SPEC = {
   slots: [
@@ -12,9 +12,28 @@ const SPEC = {
 }
 
 describe('bridge types', () => {
-  it('has the six types from the plan', () => {
-    expect(BRIDGE_TYPES).toEqual(['stone-arch', 'wooden-zigzag', 'rope', 'suspension', 'covered-wooden', 'many-arched-stone'])
+  it('has the six first types and one type for each other bridge in the world bible', () => {
+    expect(BRIDGE_TYPES.slice(0, 6)).toEqual(['stone-arch', 'wooden-zigzag', 'rope', 'suspension', 'covered-wooden', 'many-arched-stone'])
+    const bible = ['moon-arch', 'zigzag-wood', 'lantern-wood', 'covered-wind-rain', 'stone-arch-roman', 'covered-wood-alpine', 'drawbridge', 'canal-step', 'rope-gorge', 'ferry-dock', 'steel-arch-falls', 'cable-stayed-city', 'grass-rope-andes', 'suspension-fog', 'steel-truss-rail', 'log-forest', 'many-arch-stone', 'living-root', 'monsoon-causeway', 'lantern-boat']
+    // Ids that have their own type are in the list; the others use a first-six type through the content map.
+    for (const id of ['moon-arch', 'lantern-wood', 'covered-wood-alpine', 'drawbridge', 'canal-step', 'ferry-dock', 'steel-arch-falls', 'cable-stayed-city', 'grass-rope-andes', 'steel-truss-rail', 'log-forest', 'many-arch-stone', 'living-root', 'monsoon-causeway', 'lantern-boat']) expect(BRIDGE_TYPES).toContain(id)
+    expect(bible).toHaveLength(20)
+    expect(new Set(BRIDGE_TYPES).size).toBe(BRIDGE_TYPES.length)
   })
+  it('climbs the canal steps in three rises and walks down again', () => {
+    const levels = []
+    for (let u = 0; u <= 1; u += 0.01) levels.push(Math.round(stepLevel(u) * 10) / 10)
+    expect(Math.max(...levels)).toBeCloseTo(STEP.count, 0)
+    expect(stepLevel(0)).toBeCloseTo(0)
+    expect(stepLevel(1)).toBeCloseTo(0)
+    expect(stepLevel(0.5)).toBeCloseTo(STEP.count, 1)
+    expect(surfaceY('canal-step', DECK.x + DECK.width / 2)).toBeCloseTo(DECK.y - STEP.height * STEP.count, 0)
+  })
+  it('gives the moon arch the highest rise and the grass rope the deepest sag', () => {
+    expect(profile('moon-arch', 0.5)).toBeLessThan(profile('stone-arch', 0.5))
+    expect(profile('grass-rope-andes', 0.5)).toBeGreaterThan(profile('rope', 0.5))
+  })
+  it('keeps the drawbridge flat when closed', () => expect(profile('drawbridge', 0.5)).toBe(0))
   it('draws deck, rails, supports and shadow layers', () => {
     expect(LAYERS).toEqual(['shadow', 'supports', 'deck', 'rails'])
   })
