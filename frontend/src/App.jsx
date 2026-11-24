@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { BrowserRouter, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { AudioProvider } from './context/AudioProvider.jsx'
 import { ConsentProvider } from './context/ConsentProvider.jsx'
 import { AuthProvider } from './context/AuthProvider.jsx'
@@ -56,10 +56,10 @@ function Shell() {
   return (
     <>
       <a href="#main" className="skip-link">{t('app.skipToContent')}</a>
-      <nav aria-label={t('nav.label')}>
-        <Link to="/">{t('nav.home')}</Link>
-        <Link to="/worlds">{t('nav.worlds')}</Link>
-        <Link to="/settings">{t('nav.settings')}</Link>
+      <nav className="kc-nav" aria-label={t('nav.label')}>
+        <NavLink to="/" end className="kc-nav__link">{t('nav.home')}</NavLink>
+        <NavLink to="/worlds" className="kc-nav__link">{t('nav.worlds')}</NavLink>
+        <NavLink to="/settings" className="kc-nav__link">{t('nav.settings')}</NavLink>
       </nav>
       <UpdatePrompt />
       <main id="main" tabIndex={-1}>

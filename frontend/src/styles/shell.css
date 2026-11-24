@@ -1,0 +1,39 @@
+/* App shell: top navigation and page frame. Tokens only. */
+.kc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-panel);
+  border-block-end: 2px solid var(--c-line);
+}
+.kc-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  padding: var(--space-1) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--c-ink);
+  font: 600 var(--text-md) / var(--leading-tight) var(--font-display);
+  text-decoration: none;
+  transition: background-color var(--dur-fast);
+}
+.kc-nav__link:hover { background: var(--c-paper-2); border-color: var(--c-line); }
+/* The current page: a filled pill. The state is also in aria-current, and the fill is not the only cue (it has a bottom bar in forced colours). */
+.kc-nav__link[aria-current='page'] {
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+  border-color: var(--c-primary);
+}
+@media (forced-colors: active) {
+  .kc-nav__link[aria-current='page'] { border-block-end: 4px solid Highlight; }
+}
+
+main { padding: var(--space-4); }
+@media (min-width: 48rem) {
+  main { padding: var(--space-5) var(--space-6); }
+}

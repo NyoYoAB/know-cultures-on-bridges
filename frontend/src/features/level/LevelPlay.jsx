@@ -225,6 +225,12 @@ export default function LevelPlay({ level }) {
               render={(a) => (a.kind === 'sentence' && a.id === sentence.id ? sentenceNode : null)}
             />
           )}
+          {!engine && !failed && (
+            <div className="kc-level__loading" role="status">
+              <span className="kc-level__spinner" aria-hidden="true" />
+              <span>{t('level.sceneLoading')}</span>
+            </div>
+          )}
         </div>
         {failed && <p role="note">{t('level.sceneUnavailable')}</p>}
         {/* Without the scene (loading or no WebGL) the sentence sits in the normal page flow. */}
@@ -241,14 +247,14 @@ export default function LevelPlay({ level }) {
       >
         <CrossingMap {...map} activeBlankId={selected} glow={session.complete ? map.cells.map((c) => `${c.row},${c.col}`) : []} />
       </PuzzleHud>
-      <p>{t('level.hudBlanks', { n: left })}</p>
+      <p className="kc-level__blanks">{t('level.hudBlanks', { n: left })}</p>
       {tutorialOn && (
         <TutorialCallout step={tutorial.step} onNext={() => tutorialDispatch({ type: 'next' })} onSkip={() => tutorialDispatch({ type: 'skip' })} />
       )}
 
       <Feedback {...feedbackProps} />
 
-      <div ref={trayRef}>
+      <div ref={trayRef} className="kc-level__tray">
         {tray ? (
           <ChoiceTray
             key={selected}
