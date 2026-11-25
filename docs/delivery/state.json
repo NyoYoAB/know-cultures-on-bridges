@@ -49,7 +49,10 @@
     "Add the mobile signing and store-upload secrets (Android keystore, Play service account, Apple certs/App Store Connect key) listed in docs/delivery/deployment.md; signed build and uploads are untested until then",
     "Apple secrets in Render: APPLE_TEAM_ID, APPLE_KEY_ID, APPLE_PRIVATE_KEY (.p8 contents)",
     "Create an Apple Services ID with return URL https://<web domain>/api/auth/apple/callback; set APPLE_SERVICES_ID and APPLE_REDIRECT_URI in Render",
-    "Fix GitHub Actions billing / spending limit so CI runs on the private repo"
+    "Fix GitHub Actions billing / spending limit so CI runs on the private repo",
+    "Confirm the email provider and its send-log retention (compliance DD-004), then name it in the privacy policy",
+    "Before App Store submission: confirm the required-reason APIs in frontend/ios/App/App/PrivacyInfo.xcprivacy with the Xcode archive privacy report",
+    "Set the full public URL of /delete-account (needs the web domain) in the Google Play Data safety form"
   ],
   "pendingUserReviews": [
     "listen to audio before release (F-19)"
@@ -115,20 +118,30 @@
     109,
     100,
     102,
-    103
+    103,
+    110
   ],
   "open": [
-    110
+    111,
+    113,
+    115,
+    116,
+    117,
+    119
   ],
   "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
   "releaseRisks": [
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "test: update #110 on develop, then architect merges it",
-    "architect: ask test for the final test report; run production-compliance-audit on develop; plan fixes for critical/high findings",
-    "then Organiser starts the Documentation Steward; then cicd release PR",
-    "user: listen to audio (F-19); fill legal owner TODOs (legal:check is a release blocker)"
+    "Organiser: create issue for S-51 (in-app privacy policy and terms pages; react after #116)",
+    "react: fix/drawbridge-beat after #117 (beat 3.2 s < lift 4.3 s, found by #119); then S-51 (#118)",
+    "merge order: #117, #116, #115, #119 (stacked on #115), drawbridge fix, S-51, then #111 #113",
+    "Organiser: create the issue for S-49 and spawn ui",
+    "test: final report #115 done",
+    "architect: compliance audit done (#113); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
+    "then Documentation Steward, then cicd release PR",
+    "user: listen to audio (F-19); fill legal owner TODOs"
   ],
   "owners": {
     "architect": "#110 merge, final report, compliance audit, state.json",
@@ -154,7 +167,7 @@
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   },
-  "status": "2026-11-24: CI back (repo public). Merge queue done except #110 (S-43, test updating it).",
+  "status": "2026-11-24: all story PRs merged into develop. Next: S-49 UI polish (needs ui), final test report, compliance audit, docs, release PR.",
   "lessons": [
     "PRs green alone can break together (#104 + #107): update each PR with the latest develop before its CI counts"
   ]
