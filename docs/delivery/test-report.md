@@ -16,7 +16,7 @@ All results below come from one local run on Windows 11 (Node, Chrome with `play
 | Frontend unit tests | `npm run test:coverage` | 342 passed in 33 files, 0 failed |
 | Frontend coverage | same run | 98.94 % statements, 96.19 % branches, 97.87 % functions, 99.3 % lines |
 | Frontend build | `npm run build` | Pass |
-| Browser e2e | `node tests/e2e.mjs` | 50 of 50 checks pass |
+| Browser e2e | `node tests/e2e.mjs` | 63 of 63 checks pass (50 on develop `e4724e4`, 13 drawbridge checks added in the follow-up PR) |
 | Content tool tests | `npm run test:content` | 32 passed, 0 failed |
 | Content validation | `npm run content:validate -- content/worlds` | 50 levels, 0 errors, 0 warnings |
 | Content release gate | `npm run content:validate -- --release content/worlds` | 50 levels (10 in each of the 5 worlds), 0 errors, 0 warnings |
@@ -34,6 +34,7 @@ Flaky tests: none seen. I ran the e2e script several times during the build phas
 | J6 Offline play | Level completes offline, no sync request while offline, a sync request with the stars after the network returns |
 | J2 Sign-in and merge | Sign-in sheet with Not now, 13+ note and privacy link, the server progress shows, the higher stars are kept, token as Bearer, a 401 signs out and play continues as a guest |
 | Privacy | No diagnostics call before consent, Allow and No thanks have the same height and look, neither is pre-selected |
+| Drawbridge (w2-l04) | Level unlocked by seeded progress. After the right answer the app asks the engine to open the bridge, the leaves open and close, and sentence 2 comes after a beat of more than 2.5 s and less than 6 s. Control (w1-l01, a bridge that does not move): no open or close, sentence 2 in under 2.5 s. No page errors in both |
 
 ## Acceptance criteria and gaps
 
@@ -54,13 +55,13 @@ Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a 
 
 ## Open gaps
 
-1. **Drawbridge timing in a real browser.** The unit tests cover `drawbridgeDone`. Nobody checked the lift and the 3.2 s and 5 s waits on a real drawbridge level (w2-l04, w2-l09). The e2e has no path for it. Needs a manual check or a new journey.
+1. **Drawbridge look and timing.** The e2e now plays w2-l04 in Chrome with motion on. It wraps `open()` and `close()` of the real bridge module and `engine.openBridge`, so it proves that the lift runs after the answer and that sentence 2 waits more than 2.5 s. It does not check how the leaves look. One finding is open for the owner: the beat is 3.2 s, but the lift is about 4.3 s (0.65 s plank, 1.8 s open, 1.8 s close). In the run, `close()` starts at about 2.5 s and sentence 2 shows at about 3.6 s, so the next sentence replaces the bridge before the leaves are down. The check does not fail on this, and it prints the times as an `INFO` line. A person must decide if this is acceptable. The check also needs the scene ready before the answer: an answer that comes before the scene is ready runs no lift.
 2. **Release blocker: `legal:check` is red.** 38 owner facts are still open in `docs/legal`. The legal pages must not ship with these TODOs.
 3. **Mobile apps.** I did not run `mobile.yml`, build iOS or Android, or test the Capacitor wrap, the deep-link return, the native share sheet, or Sign in with Apple on a device.
 4. **Performance (NFR-01).** No frame-rate or first-load measurement on a reference device. The unit and e2e tests do not measure it.
 5. **Compatibility (NFR-07).** The browser tests run in Chrome only. Safari, Firefox, and Edge were not tested.
 6. **Accessibility (NFR-04).** The tests check keyboard focus on the map and the tutorial, and labels in the unit tests. I ran no screen reader check and no full WCAG audit (for example axe) on all screens.
-7. **Real services.** Google, Apple, email delivery, and the Postgres database were not used. The backend tests use fakes and SQLite, and the migrations ran on SQLite. A migration run on Postgres is left to the CI job.
+7. **Real services.** Google, Apple and email delivery were not used. The backend tests use fakes. My local runs of the migrations and `pytest` use SQLite. The CI job "Backend on Postgres" runs the migrations and `pytest` on Postgres, so the gap is only in my local runs.
 8. **Backend coverage** is not measured: the project has no coverage tool for Python.
 9. **Content tool tests** do not prove the quality of the English. They check structure, the CEFR tag, and the approval flag.
 
