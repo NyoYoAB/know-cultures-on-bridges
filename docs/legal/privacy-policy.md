@@ -99,9 +99,9 @@ Some service providers in section 5 are companies in the USA. Data can therefore
 
 You can ask to access, correct, export, or delete your data, to restrict its use, and to object to processing based on legitimate interests. Where we use consent (diagnostics), you can withdraw it at any time. You can complain to a data protection authority, for example the authority where you live. [TODO(owner): name the lead authority if you have one]
 
-California and other US state residents have similar rights: to know, delete, and correct personal information, and not to be treated differently for using these rights. We do not sell or share personal information.
+California and other US state residents have similar rights: to know, delete, and correct personal information. We do not discriminate against you for using these rights: you get the same game, at the same (zero) price. We do not sell or share personal information. We do not collect sensitive personal information (as defined by the CPRA), so there is nothing to limit.
 
-**How to use your rights:**
+**How to exercise your rights:**
 
 - **Download your data:** the **Download my data** button in the app settings gives you a file with everything we keep about your account.
 - **Delete your account:** the **Delete my account** button in the app settings removes your account, your identity hashes, and your progress from our database at once. The data on your device stays until you clear it or uninstall the app. If you signed in with Apple, the app asks you to sign in with Apple once more: we then tell Apple to revoke our access to your Apple sign-in, and delete the account in the same step. We do not keep any Apple token. If you skip this step, or Apple does not answer, we still delete the account; you can then remove the app yourself at appleid.apple.com under Sign in with Apple.

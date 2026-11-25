@@ -1,0 +1,67 @@
+{
+  "skill": "data-deletion-privacy-rights",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:49.295Z",
+  "summary": {
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 0,
+    "info": 0,
+    "total": 3,
+    "needsHumanReview": 3
+  },
+  "findings": [
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-004",
+      "title": "Deletion does not reach processors and third-party services",
+      "severity": "high",
+      "file": "backend/app/config.py",
+      "line": 58,
+      "evidence": "deletion found; vendors in code (e.g. email_provider: str = \"console\" # console | resend) without vendor deletion calls",
+      "message": "Deletion does not reach processors and third-party services",
+      "fix": "On deletion, also delete or request deletion at each processor holding the user's data (payment customer, email/CRM contact, analytics user, support tickets, file storage, search index, AI vendor logs). Use templates/deletion-orchestrator.mjs to register one step per system.",
+      "refs": [
+        "GDPR Art. 17(1), 19, 28(3)(g)",
+        "CCPA/CPRA Cal. Civ. Code 1798.100–1798.130; CCPA Regulations 11 CCR 7020–7028 1798.105(c) (notify service providers and contractors)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-009",
+      "title": "Android app without a web account-deletion URL",
+      "severity": "high",
+      "file": null,
+      "line": null,
+      "evidence": "Android app with accounts; no deletion web page or route found",
+      "message": "Android app without a web account-deletion URL",
+      "fix": "Google Play requires a web link where users can request account and data deletion without reinstalling the app, declared in the Data safety form. Publish a page (for example /delete-account) that explains the steps and data retained.",
+      "refs": [
+        "Google Play User Data policy: account deletion (web resource requirement)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-007",
+      "title": "No privacy rights request intake or tracking (deadlines, verification, log)",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "no request model or table found",
+      "message": "No privacy rights request intake or tracking (deadlines, verification, log)",
+      "fix": "Track every rights request (type, received, identity verified, due date, extended, completed, outcome) to meet GDPR (one month, +2 months) and CCPA (acknowledge in 10 business days, answer in 45 days, +45) deadlines; keep CCPA request records for 24 months. See templates/dsr-api-contract.md.",
+      "refs": [
+        "GDPR Art. 12(3)",
+        "11 CCR 7021 (timelines), 7101 (record-keeping)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

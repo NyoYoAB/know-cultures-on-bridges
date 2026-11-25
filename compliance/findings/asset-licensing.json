@@ -1,0 +1,49 @@
+{
+  "skill": "asset-licensing",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:49.059Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2,
+    "info": 0,
+    "total": 2,
+    "needsHumanReview": 2
+  },
+  "findings": [
+    {
+      "skill": "asset-licensing",
+      "rule": "AL-007",
+      "title": "Third-party brand logo or store badge in assets",
+      "severity": "low",
+      "file": "frontend/resources/store/app-store-icon-1024.png",
+      "line": null,
+      "evidence": "app-store-icon-1024.png",
+      "message": "Third-party brand logo or store badge in assets",
+      "fix": "Use official brand assets and follow each brand's guidelines (for example Apple \"Download on the App Store\" and Google Play badge guidelines, payment network marks). Do not alter logos or imply endorsement.",
+      "refs": [
+        "Trademark law; Apple Marketing Guidelines; Google Play badge guidelines; Visa/Mastercard brand standards"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "asset-licensing",
+      "rule": "AL-005",
+      "title": "Media assets without a credits file or asset register",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "73 media files, e.g. frontend/android/app/src/main/res/drawable/splash.png, frontend/android/app/src/main/res/drawable-land-hdpi/splash.png, frontend/android/app/src/main/res/drawa",
+      "message": "Media assets without a credits file or asset register",
+      "fix": "Create compliance/asset-register.md (templates/asset-register.md) and list each third-party image, icon set, font, sound, video, and model with its source and license. Mark assets made in-house or by contractors (with the assignment of rights).",
+      "refs": [
+        "Copyright law: you need a license or ownership for every asset you distribute"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    }
+  ]
+}
