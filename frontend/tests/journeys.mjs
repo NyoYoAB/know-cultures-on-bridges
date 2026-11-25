@@ -213,4 +213,55 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check('PRIV neither choice is pre-selected', (await allow.getAttribute('aria-pressed')) !== 'true' && (await no.getAttribute('aria-pressed')) !== 'true');
         await context.close();
     }
+
+    // ---------------- S-50: the public deletion page, the accessibility page, and the return place after sign-in.
+    const RETURN_KEY = 'kcb-return-to';
+    /** A sign-in that ends: the backend sends the player to /auth/success with the token and the nonce in the fragment. */
+    const finishLogin = async (page) => {
+        const { token } = signedInUser();
+        await page.evaluate(([k, v]) => localStorage.setItem(k, v), [NONCE_KEY, 'nonce-for-test']);
+        await page.goto(`http://localhost:${WEB}/auth/success#token=${token}&nonce=nonce-for-test`);
+        await page.waitForURL((u) => !u.pathname.startsWith('/auth/success'), { timeout: 10000 });
+        return new URL(page.url());
+    };
+    reset();
+    {
+        const { page, context, pageErrors } = await open({ path: '/delete-account' });
+        await page.getByTestId('delete-account-page').waitFor();
+        check('S50 /delete-account opens without a sign-in', page.url().endsWith('/delete-account') && await page.getByTestId('delpage-sign-in').isVisible());
+        check('S50 /delete-account says what is deleted and what stays', /./.test((await page.getByTestId('delete-account-page').textContent()) ?? '') && await page.getByTestId('delete-account-page').getByRole('heading', { level: 2 }).count() >= 4);
+        check('S50 /delete-account links the privacy page', (await page.getByTestId('delpage-privacy').getAttribute('href')) === '/privacy');
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        check('S50 Sign in and delete asks to return to the privacy settings', (await page.evaluate((k) => localStorage.getItem(k), RETURN_KEY)) === '/settings/privacy');
+        const back = await finishLogin(page);
+        check('S50 after sign-in the player returns to /settings/privacy', back.pathname === '/settings/privacy', back.href);
+        check('S50 the return wish is used once', (await page.evaluate((k) => localStorage.getItem(k), RETURN_KEY)) === null);
+        check('S50 no page errors on the deletion page and the return', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+    // A forged return value must not send the player off the site or to an unlisted page.
+    for (const forged of ['https://evil.example/steal', '//evil.example/steal', 'javascript:alert(1)', '/settings/privacy/../../x', '/auth/error', '/settings/privacyX']) {
+        reset();
+        const { page, context } = await open({ path: '/settings', storage: { [RETURN_KEY]: forged } });
+        const back = await finishLogin(page);
+        check(`S50 forged return "${forged}" stays on this site and goes to /settings`, back.origin === `http://localhost:${WEB}` && back.pathname === '/settings', back.href);
+        await context.close();
+    }
+    // Known gap, reported to the owner: an abandoned "Sign in and delete" leaves the return wish behind (see the test report).
+    reset();
+    {
+        const { page, context, pageErrors } = await open({ path: '/settings' });
+        await page.getByTestId('settings-page').waitFor();
+        await page.getByRole('link', { name: /accessibility/i }).click();
+        await page.getByTestId('accessibility-page').waitFor();
+        check('S50 the settings link opens /accessibility', page.url().endsWith('/accessibility') && await page.getByRole('heading', { level: 1 }).count() === 1);
+        await page.goto(`http://localhost:${WEB}/privacy`);
+        await page.getByRole('link', { name: /delete/i }).first().waitFor();
+        check('S50 /privacy links the deletion page and the accessibility page', await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
+        await page.goto(`http://localhost:${WEB}/legal`);
+        check('S50 /legal links the deletion page and the accessibility page', await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
+        check('S50 no page errors', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
 }

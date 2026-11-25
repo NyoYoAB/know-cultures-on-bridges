@@ -166,6 +166,31 @@ The start command also has `--no-access-log`. The uvicorn access log prints the 
 
 The Render and Vercel edge logs may keep the query string of the sign-in callback. The OAuth code in it is single-use and expires in minutes. The API also redacts the query string of `/api/auth/*` in its own access log.
 
+## Store forms (S-50)
+
+### Google Play: account deletion URL
+
+Google Play asks for a public web page where a player can ask for account deletion.
+
+| Form field | Value |
+| :--- | :--- |
+| Data safety, Data deletion, "Add a link that explains how to request deletion" | `https://<web domain>/delete-account` |
+
+The route `/delete-account` is public. It needs no sign-in to read. It explains the in-app steps (Settings, Privacy and your data, Delete my account), offers Sign in, then delete on the web, says what is deleted and what stays, and links to the privacy policy (`/privacy`).
+
+The Vercel SPA fallback serves the route. No change to `vercel.json` is needed.
+
+### iOS: privacy manifest
+
+`frontend/ios/App/App/PrivacyInfo.xcprivacy` is part of the Xcode project and goes into the app bundle.
+
+| Part | Value |
+| :--- | :--- |
+| Tracking | No. No tracking domains. |
+| Collected data | Email address and user ID (linked, app functionality, only with sign-in); product interaction (not linked, analytics, opt-in); crash data (not linked, app functionality, opt-in) |
+| Required-reason APIs | UserDefaults `CA92.1` and file timestamp `C617.1` (used by Capacitor and its plugins) |
+
+The values match [privacy labels](../store/privacy-labels.md). Capacitor plugins that ship their own manifest add to this file when the app builds. Before the first App Store upload, run an archive in Xcode and read the generated privacy report. Add any reason that Xcode lists and this file lacks.
 ## Release risks
 
 The release PR (S-48) must list these.
