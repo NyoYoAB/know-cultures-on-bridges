@@ -16,6 +16,7 @@ import { hintsLeft } from '../../game/core/index.js'
 import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { blankViews, blanksLeft, bridgeSpec, drawbridgeDone, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
+import { sentenceBeatMs } from '../../scene/bridges/timing.js'
 import './level.css'
 
 /** The level screen (FR-01 to FR-07, FR-16): scene, puzzle layer, HUD, feedback, result. */
@@ -71,7 +72,7 @@ export default function LevelPlay({ level }) {
     if (wanted.id === displayId) return undefined
     // A drawbridge that opens and closes needs a longer beat before the next sentence replaces it.
     const lift = event?.type === 'correct' && drawbridgeDone(level, session, displayId)
-    const beat = event?.type === 'correct' ? (settings.reducedMotion ? 300 : lift ? 3200 : 900) : 0
+    const beat = event?.type === 'correct' ? sentenceBeatMs({ reducedMotion: settings.reducedMotion, lift }) : 0
     const timer = setTimeout(() => setDisplayId(wanted.id), beat)
     return () => clearTimeout(timer)
     // eslint-disable-next-line react-hooks/exhaustive-deps
