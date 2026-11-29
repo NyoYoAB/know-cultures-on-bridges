@@ -337,6 +337,7 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
     };
     const marks = (page) => page.evaluate(() => window.__bridge ?? []);
 
+    let liftWaited = Infinity; // time to sentence 2 on the drawbridge level, in this run
     for (const [levelId, drawbridge] of [['w2-l04', true], ['w1-l01', false]]) {
         reset();
         const level = readLevel(levelId);
@@ -359,6 +360,7 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         const at = (name) => events.find(([n]) => n === name)?.[1];
         const names = events.map(([n]) => n).filter((n) => n !== 'scene.ready');
         if (drawbridge) {
+            liftWaited = waited;
             check(`DRAW ${levelId} the app asks the engine to open the bridge, then the leaves open and close`, names.join() === 'engine.openBridge,open,close,close.end', names.join());
             check(`DRAW ${levelId} the lift starts after the answer`, at('engine.openBridge') >= t0, JSON.stringify({ t0, events }));
             check(`DRAW ${levelId} the leaves start to open before sentence 2 shows`, at('open') < shown, JSON.stringify({ shown, events }));
@@ -371,6 +373,7 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
             check(`DRAW ${levelId} (no drawbridge) the bridge does not open or close`, names.length === 0, names.join());
             // No wall-clock beat limit: a slow runner stretches every wait. The control must run no lift and show sentence 2 before the 20 s cap that a stuck lift wait would hit.
             check(`DRAW ${levelId} (no drawbridge) sentence 2 shows without a lift wait (${Math.round(waited)} ms, before the 20 s cap)`, waited < 20000, `${Math.round(waited)} ms`);
+            check(`DRAW ${levelId} (no drawbridge) sentence 2 shows sooner than on the drawbridge level (${Math.round(waited)} ms < ${Math.round(liftWaited)} ms)`, waited < liftWaited, `${Math.round(waited)} ms vs ${Math.round(liftWaited)} ms`);
         }
         check(`DRAW ${levelId} no page errors`, pageErrors.length === 0, pageErrors.join('; '));
         await context.close();
