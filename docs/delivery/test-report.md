@@ -1,6 +1,6 @@
 # Test report
 
-Owner: test engineer · Run on: develop at `e4724e4` (after PR #110) · Date: 2026-11-24 · Sources: [test-plan.md](test-plan.md), [requirements.md](requirements.md)
+Owner: test engineer · Run on: develop at `be2b095` (after PR #122, the last story) · Date: 2026-11-29 · Sources: [test-plan.md](test-plan.md), [requirements.md](requirements.md)
 
 All results below come from one local run on Windows 11 (Node, Chrome with `playwright-core`, Python 3.14 in a venv). I ran the same commands as `.github/workflows/ci.yml` and `content.yml`. I did not trigger any workflow, and I did not run `mobile.yml`.
 
@@ -9,19 +9,19 @@ All results below come from one local run on Windows 11 (Node, Chrome with `play
 | Check | Command | Result |
 |---|---|---|
 | Backend lint | `ruff check app tests alembic` | Pass, no findings |
-| Backend tests | `pytest -q` | 221 passed, 0 failed |
+| Backend tests | `pytest -q` | 221 passed, 0 failed (1 warning) |
 | Migrations | `alembic upgrade head`, then `downgrade base` | Pass (SQLite) |
 | Frontend lint | `npm run lint` | Pass |
 | Frontend types | `npm run typecheck` | Pass |
-| Frontend unit tests | `npm run test:coverage` | 342 passed in 33 files, 0 failed |
-| Frontend coverage | same run | 98.94 % statements, 96.19 % branches, 97.87 % functions, 99.3 % lines |
+| Frontend unit tests | `npm run test:coverage` | 370 passed in 42 files, 0 failed |
+| Frontend coverage | same run | 99.47 % statements, 96.19 % branches, 100 % functions, 100 % lines |
 | Frontend build | `npm run build` | Pass |
-| Browser e2e | `node tests/e2e.mjs` | 117 of 117 checks pass (PR #122 merged with develop) |
+| Browser e2e | `node tests/e2e.mjs` | 117 of 117 checks pass |
 | Content tool tests | `npm run test:content` | 32 passed, 0 failed |
 | Content validation | `npm run content:validate -- content/worlds` | 50 levels, 0 errors, 0 warnings |
 | Content release gate | `npm run content:validate -- --release content/worlds` | 50 levels (10 in each of the 5 worlds), 0 errors, 0 warnings |
 
-Flaky tests: none seen. I ran the e2e script several times during the build phase and on this run, with no random failure.
+Flaky tests: one found and fixed. The drawbridge control check used an absolute wall-clock limit (under 2.5 s) and failed at 4.1 s on the slow CI runner. It now compares with the lift time measured in the same run (PR #122). The `playLevel` wait flake was fixed earlier (PR #120). No other random failure in the runs for this report. Migrations ran on SQLite with test secrets (upgrade head, downgrade base: pass).
 
 ## What the e2e checks cover
 
@@ -34,7 +34,9 @@ Flaky tests: none seen. I ran the e2e script several times during the build phas
 | J6 Offline play | Level completes offline, no sync request while offline, a sync request with the stars after the network returns |
 | J2 Sign-in and merge | Sign-in sheet with Not now, 13+ note and privacy link, the server progress shows, the higher stars are kept, token as Bearer, a 401 signs out and play continues as a guest |
 | Privacy | No diagnostics call before consent, Allow and No thanks have the same height and look, neither is pre-selected |
-| Drawbridge (w2-l04) | Level unlocked by seeded progress. After the right answer the app asks the engine to open the bridge, the leaves open and close, and sentence 2 appears only after `close()` has ended (marker `close.end`), less than 1 s later, and the lift takes more than 3.5 s. Control (w1-l01, a bridge that does not move): no open or close, sentence 2 in under 2.5 s. No page errors in both |
+| S-50 Deletion and accessibility pages | `/delete-account` opens without sign-in, sections, links; the return wish goes to `/settings/privacy`, is used once, ignores forged values, is cleared by Not now, expires after 10 minutes; links to `/accessibility` |
+| S-51 Legal pages | `/privacy` and `/legal` show the docs/legal text, no source notes, no raw markdown, owner TODO markers visible, links to `/delete-account` and `/accessibility`, no outside request, no sideways scroll at 200 % text size, labelled tables, settings and sign-in sheet links |
+| Drawbridge (w2-l04) | Level unlocked by seeded progress. After the right answer the app asks the engine to open the bridge, the leaves open and close, and sentence 2 appears only after `close()` has ended (marker `close.end`), less than 1 s later, and the lift takes more than 3.5 s. Control (w1-l01, a bridge that does not move): no open or close, and sentence 2 comes in under 0.6 times the lift time of the same run (no wall-clock limit). No page errors in both |
 
 ## Acceptance criteria and gaps
 
@@ -51,11 +53,11 @@ Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a 
 | API security baseline | A (`test_security`: headers, body limit, CORS, log filters) | Covered. Open: the edge headers and CSP of the real Vercel deployment |
 | Content quality (NFR-09) | Content tool tests, `validate` and `--release` for all 50 levels | Covered by the tool. A human review of each level is an owner task, not a test |
 | AI cost (NFR-05) | None needed: no AI call at play time | Not applicable |
-| Legal pages | `npm run legal:check` | Red by design: 38 owner TODOs (see below) |
+| Legal pages (S-50, S-51) | U (markdown reader, pages), B (28 checks: text from docs/legal, no source notes, links, no outside request, 200 % text size, table labels, TODO markers visible), `npm run legal:check` | Pages covered. `legal:check` is red by design: 38 owner TODOs (see below) |
 
 ## Open gaps
 
-1. **Drawbridge look and timing.** The e2e now plays w2-l04 in Chrome with motion on. It wraps `open()` and `close()` of the real bridge module and `engine.openBridge`, so it proves that the lift runs after the answer and that sentence 2 waits more than 2.5 s. It does not check how the leaves look. Finding closed by PR #122: the old 3.2 s beat was shorter than the lift (about 4.3 s), so the next sentence replaced the bridge before the leaves were down. The beat is now 4.5 s and the check is hard: with the old beat it fails (4 checks), with the new beat it passes. The check also needs the scene ready before the answer: an answer that comes before the scene is ready runs no lift.
+1. **Drawbridge look and timing.** The e2e now plays w2-l04 in Chrome with motion on. It wraps `open()` and `close()` of the real bridge module and `engine.openBridge`, so it proves that the lift runs after the answer and that sentence 2 waits more than 2.5 s. It does not check how the leaves look. Finding closed by PR #122: the old 3.2 s beat was shorter than the lift (about 4.3 s), so the next sentence replaced the bridge before the leaves were down. The next sentence now waits for the end of the lift (with a 20 s cap). The check is hard: with the old beat it failed (4 checks), with the fix it passes, also on the slow CI runner. The check also needs the scene ready before the answer: an answer that comes before the scene is ready runs no lift.
 2. **Release blocker: `legal:check` is red.** 38 owner facts are still open in `docs/legal`. The legal pages must not ship with these TODOs.
 3. **Mobile apps.** I did not run `mobile.yml`, build iOS or Android, or test the Capacitor wrap, the deep-link return, the native share sheet, or Sign in with Apple on a device.
 4. **Performance (NFR-01).** No frame-rate or first-load measurement on a reference device. The unit and e2e tests do not measure it.
@@ -70,3 +72,4 @@ Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a 
 - Real CI runs on GitHub are the gate that the architect counts. This report shows the local run on the same commit.
 - Test data and fakes are in `backend/tests/conftest.py`, `frontend/tests/e2e.mjs`, and `frontend/tests/journeys.mjs`.
 - S-50 return wish (checked on develop `59b168a`): Not now on `/delete-account` clears the wish, a later normal sign-in from `/settings` lands on `/settings`, a wish that is 11 minutes old is ignored, and a wish that is 9 minutes old is used. The unit tests in `authStorage.test.js` cover the same rules at the storage level. The earlier known gap (an abandoned "Sign in and delete" leaves the wish) is closed.
+- Follow-up F-TIME (the `loop.js` time step clamp, UI) is in `docs/delivery/state.json`. It is not tested and not in scope for this release: on a slow runner the frame-driven lift runs slower than wall time, and the app now waits for the lift to end.
