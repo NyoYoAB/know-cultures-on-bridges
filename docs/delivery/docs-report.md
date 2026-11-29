@@ -1,10 +1,23 @@
 # Documentation report
 
-Made 2026-11-29T04:57:12.595Z by `docs-check.mjs` with Mermaid render.
+Made 2026-11-29T05:00:19.156Z by `docs-check.mjs` with Mermaid render.
 
 | Docs | Errors | Warnings | Prose words | Mermaid diagrams | Words per diagram |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 48 | 211 | 1414 | 34267 | 21 | 1632 |
+| 48 | 210 | 1415 | 34327 | 21 | 1635 |
+
+## Exemptions from the STE sentence-length rule
+
+Decision of the Organiser. These files keep their wording. The sentence-length errors in them are known and accepted.
+
+| Files | Reason |
+| :--- | :--- |
+| `docs/legal/*` | Owner drafts. The app renders them. Only the owner changes the text. |
+| `docs/delivery/*` records (requirements, ADRs, plan, state, test and docs reports) | Design and decision records. A rewrite could change a decision. |
+| `content/review/*` | Generated review packs for the owner. |
+| `compliance/REPORT.md` | Generated audit report. It quotes other files. |
+
+The Mermaid error at `docs/delivery/architecture.md` (sign-in sequence) is fixed: a semicolon in a Note ended the statement.
 
 ## Files
 
@@ -34,16 +47,16 @@ Made 2026-11-29T04:57:12.595Z by `docs-check.mjs` with Mermaid render.
 | `docs/delivery/adr/0007-audio-and-on-device-tts.md` | 0 | 4 | 155 | 0 |
 | `docs/delivery/adr/0008-first-party-opt-in-diagnostics.md` | 0 | 8 | 154 | 0 |
 | `docs/delivery/adr/0009-art-pipeline-vector-plus-procedural.md` | 2 | 3 | 282 | 0 |
-| `docs/delivery/architecture.md` | 12 | 113 | 1750 | 9 |
+| `docs/delivery/architecture.md` | 11 | 113 | 1750 | 9 |
 | `docs/delivery/brief.md` | 1 | 16 | 447 | 0 |
 | `docs/delivery/deployment.md` | 2 | 31 | 1050 | 0 |
-| `docs/delivery/docs-report.md` | 4 | 81 | 4658 | 0 |
+| `docs/delivery/docs-report.md` | 4 | 81 | 4617 | 0 |
 | `docs/delivery/follow-ups.md` | 1 | 16 | 27 | 0 |
 | `docs/delivery/plan.md` | 86 | 161 | 7110 | 1 |
 | `docs/delivery/requirements.md` | 15 | 76 | 1738 | 0 |
 | `docs/delivery/team-charter.md` | 0 | 2 | 231 | 0 |
 | `docs/delivery/test-plan.md` | 5 | 33 | 433 | 1 |
-| `docs/delivery/test-report.md` | 16 | 15 | 662 | 0 |
+| `docs/delivery/test-report.md` | 16 | 16 | 763 | 0 |
 | `docs/developer-guide.md` | 0 | 7 | 239 | 4 |
 | `docs/legal/README.md` | 0 | 3 | 53 | 0 |
 | `docs/legal/age-notice.md` | 2 | 5 | 142 | 0 |
@@ -120,7 +133,6 @@ Made 2026-11-29T04:57:12.595Z by `docs-check.mjs` with Mermaid render.
 - `docs/delivery/adr/0006-hosting-vercel-render-postgres.md:14` ste:sentence-length: 30 words (max 25 for a description): "Local development uses Postgres in Docker; fast unit tests use SQLite …"
 - `docs/delivery/adr/0009-art-pipeline-vector-plus-procedural.md:11` ste:sentence-length: 36 words (max 25 for a description): "Scenery and bridges: layered vector illustrations (SVG) made by the UI…"
 - `docs/delivery/adr/0009-art-pipeline-vector-plus-procedural.md:17` ste:sentence-length: 30 words (max 25 for a description): "If the user chooses to commission an illustrator or a composer, their …"
-- `docs/delivery/architecture.md:318` mermaid: render failed:     at async CdpPage.$eval (file:///C:/Users/Ninissa/AppData/Local/npm-cache/_npx/d62b6517736c1e35/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:467:20)     at async renderMermaid (file:///C:/Users/Ninissa/AppData/Local/npm-cache/_npx/d62b6517736c1e35/node_modules/@mermaid-js/mermaid-cli/src/index.js:480:22)     at fromText (https://mermaid-cli-intercept.invalid/C:/Users/Ninissa/AppData/Local/npm-cache/_npx/d62b6517736c1e35/node_modules/mermaid/dist/mermaid.esm.mjs:1327:17)
 - `docs/delivery/architecture.md:9` ste:sentence-length: 30 words (max 25 for a description): "A small FastAPI backend with Postgres keeps only optional sign-in iden…"
 - `docs/delivery/architecture.md:83` ste:sentence-length: 27 words (max 25 for a description): "Text is always real DOM text: it is sharp at every text size, it is re…"
 - `docs/delivery/architecture.md:138` ste:sentence-length: 28 words (max 25 for a description): "Every distractor of a crossing blank must differ from the answer in at…"
@@ -135,10 +147,10 @@ Made 2026-11-29T04:57:12.595Z by `docs-check.mjs` with Mermaid render.
 - `docs/delivery/brief.md:58` ste:sentence-length: 144 words (max 25 for a description): "create an amazing game stunning and beautiful for learning english thr…"
 - `docs/delivery/deployment.md:53` ste:sentence-length: 27 words (max 25 for a description): "Before real players sign in, move to a paid Render database, or to Neo…"
 - `docs/delivery/deployment.md:195` ste:sentence-length: 35 words (max 25 for a description): "It explains the in-app steps (Settings, Privacy and your data, Delete …"
-- `docs/delivery/docs-report.md:163` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
-- `docs/delivery/docs-report.md:166` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
-- `docs/delivery/docs-report.md:172` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
-- `docs/delivery/docs-report.md:207` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 29 words (max 25 for a description): "As a p…"
+- `docs/delivery/docs-report.md:162` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
+- `docs/delivery/docs-report.md:165` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
+- `docs/delivery/docs-report.md:171` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 30 words (max 25 for a description): "As a l…"
+- `docs/delivery/docs-report.md:206` ste:sentence-length: 26 words (max 25 for a description): "CODE ste:sentence-length: 29 words (max 25 for a description): "As a p…"
 - `docs/delivery/follow-ups.md:18` ste:sentence-length: 26 words (max 25 for a description): "Facts: each fact is checked against a source that allows fetching (Bri…"
 - `docs/delivery/plan.md:91` ste:sentence-length: 34 words (max 25 for a description): "As a developer on the team, I want a FastAPI and React (Vite) monorepo…"
 - `docs/delivery/plan.md:124` ste:sentence-length: 27 words (max 25 for a description): "As a test engineer, I want a test plan, backend fakes with no network,…"
@@ -261,7 +273,7 @@ Made 2026-11-29T04:57:12.595Z by `docs-check.mjs` with Mermaid render.
 - `docs/delivery/test-report.md:62` ste:sentence-length: 29 words (max 20 for a procedure step): "I did not run CODE, build iOS or Android, or test the Capacitor wrap, …"
 - `docs/delivery/test-report.md:66` ste:sentence-length: 22 words (max 20 for a procedure step): "The CI job "Backend on Postgres" runs the migrations and CODE on Postg…"
 - `docs/delivery/test-report.md:74` ste:sentence-length: 42 words (max 25 for a description): "S-50 return wish (checked on develop CODE): Not now on CODE clears the…"
-- `docs/delivery/test-report.md:75` ste:sentence-length: 33 words (max 25 for a description): "It is not tested and not in scope for this release: on a slow runner t…"
+- `docs/delivery/test-report.md:75` ste:sentence-length: 35 words (max 25 for a description): "After the fix, the CI browser log of PR #132 shows: leaves open at 125…"
 - `docs/legal/age-notice.md:18` ste:sentence-length: 26 words (max 25 for a description): "The game is not directed to children, so a neutral age screen is not r…"
 - `docs/legal/age-notice.md:20` ste:sentence-length: 29 words (max 25 for a description): "[TODO(owner): legal review - confirm that the notice is enough for the…"
 - `docs/legal/privacy-policy.md:15` ste:sentence-length: 27 words (max 25 for a description): "Your choices: play without an account; use Download my data or Delete …"

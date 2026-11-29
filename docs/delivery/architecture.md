@@ -330,7 +330,7 @@ sequenceDiagram
     App->>API: PUT /api/progress (all local progress)
     API-->>App: merged progress
     App->>App: save merged progress locally
-    Note over App,API: Later: on each level complete and on app resume,<br/>PUT again; failures retry with backoff. Play never waits.
+    Note over App,API: Later: on each level complete and on app resume,<br/>PUT again. Failures retry with backoff. Play never waits.
 ```
 
 ## AI design
