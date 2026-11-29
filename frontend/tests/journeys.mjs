@@ -248,7 +248,35 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check(`S50 forged return "${forged}" stays on this site and goes to /settings`, back.origin === `http://localhost:${WEB}` && back.pathname === '/settings', back.href);
         await context.close();
     }
-    // Known gap, reported to the owner: an abandoned "Sign in and delete" leaves the return wish behind (see the test report).
+    // An abandoned "Sign in and delete" must not send a later, normal sign-in to /settings/privacy.
+    reset();
+    {
+        const { page, context, pageErrors } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.getByTestId('signin-not-now').click();
+        await page.getByTestId('signin-sheet').waitFor({ state: 'hidden' });
+        check('S50 Not now on /delete-account clears the return wish', (await page.evaluate((k) => localStorage.getItem(k), RETURN_KEY)) === null);
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
+        const back = await finishLogin(page);
+        check('S50 a normal sign-in after Not now lands on /settings, not /settings/privacy', back.pathname === '/settings', back.href);
+        check('S50 no page errors after an abandoned sign-in', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+    // The wish expires after 10 minutes: age the time stamp, then sign in from another page.
+    for (const [label, ageMs, want] of [['11 minutes old', 11 * 60 * 1000, '/settings'], ['9 minutes old', 9 * 60 * 1000, '/settings/privacy']]) {
+        reset();
+        const { page, context } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.evaluate((age) => localStorage.setItem('kcb-return-to-at', String(Date.now() - age)), ageMs);
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
+        const back = await finishLogin(page);
+        check(`S50 a return wish ${label} sends the player to ${want}`, back.pathname === want, back.href);
+        await context.close();
+    }
     reset();
     {
         const { page, context, pageErrors } = await open({ path: '/settings' });
@@ -278,6 +306,12 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         const html = await page.getByTestId(testId).innerHTML();
         check(`S51 ${route} shows the first heading of ${file}`, h1.test(((await page.getByRole('heading', { level: 1 }).first().textContent()) ?? '').trim()));
         check(`S51 ${route} shows the section headings of ${file}`, (await page.getByRole('heading', { level: 2 }).count()) >= (source.match(/^## /gm) ?? []).length);
+        const TODO = /TODO\(owner\)/g;
+        const todos = (source.replace(/<!--[\s\S]*?-->/g, '').match(TODO) ?? []).length;
+        const shownTodos = (text.match(TODO) ?? []).length;
+        check(`S51 ${route} shows the owner TODO markers of the text (${todos}), so nobody can miss them`, shownTodos === todos, `shown ${shownTodos} of ${todos}`);
+        const unlabelled = await page.locator('.kc-legal__table:not([aria-label])').count();
+        check(`S51 ${route} every table box has a label`, unlabelled === 0, String(unlabelled));
         check(`S51 ${route} shows no HTML comment or source note`, comments.length > 0 && !html.includes('<!--') && comments.every((c) => !text.includes(c)), comments.join(' | '));
         check(`S51 ${route} shows no raw markdown marks (** or |---)`, !/\*\*|\|\s*-{3}/.test(text) && !text.includes('](') , text.match(/.{20}(\*\*|\]\().{20}/)?.[0] ?? '');
         check(`S51 ${route} links the deletion page and the accessibility page`, await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
