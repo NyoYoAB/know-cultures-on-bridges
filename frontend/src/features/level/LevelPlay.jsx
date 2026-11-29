@@ -82,7 +82,11 @@ export default function LevelPlay({ level }) {
     // driven by frames and takes longer on a slow device. The beat is then only the cap. The microtask runs after the
     // effect below has stored the lift of this event.
     if (lift && !settings.reducedMotion) {
-      Promise.resolve().then(() => (liftRef.current?.eventId === event.id ? liftRef.current.done : undefined)).then(go, go)
+      // No lift stored for this event: do nothing, the cap timer below ends the wait.
+      Promise.resolve().then(() => {
+        const r = liftRef.current
+        if (r?.eventId === event.id) r.done.then(go, go)
+      })
     }
     const timer = setTimeout(go, beat)
     return () => {
