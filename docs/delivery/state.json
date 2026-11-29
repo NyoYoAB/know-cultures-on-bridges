@@ -32,7 +32,8 @@
     "appleRevocation": "2026-11-23 user: re-confirm at deletion. No Apple token stored; delete flow takes a fresh Apple authorization code, exchanges it, revokes, then deletes. Revocation failure never blocks deletion (PII-free warning).",
     "ciBilling": "2026-11-23 Actions blocked by billing; 2026-11-24 resolved: user made the repo public",
     "moonArchOverlap": "2026-11-23: #105 merges first; then react rebases #101 and #106 and drops their copy of the moon-arch assertion in viewModel.test.js",
-    "worlds4and5": "approved by user 2026-11-23 (all 20 levels): \"i approve w4 and w5\""
+    "worlds4and5": "approved by user 2026-11-23 (all 20 levels): \"i approve w4 and w5\"",
+    "drawbridgeBeat": "2026-11-24 user: \"Let it finish\": beat after a lift derives from exported bridge animation constants (about 4.5 s); short beat for reduced motion and no-lift bridges"
   },
   "prelaunchUserTodos": [
     "Buy a domain and set up an email sender, then set EMAIL_SIGNIN_ENABLED=true",
@@ -119,38 +120,35 @@
     100,
     102,
     103,
-    110
-  ],
-  "open": [
+    110,
+    117,
+    116,
     111,
     113,
     115,
-    116,
-    117,
-    119
+    119,
+    120
   ],
-  "lastResume": "2026-11-23 architect resumes; spawned react + test; CI blocked by billing",
+  "open": [],
+  "lastResume": "2026-11-28 architect resumes after weekly usage limit; spawned react + test; CI works (repo public)",
   "releaseRisks": [
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "Organiser: create issue for S-51 (in-app privacy policy and terms pages; react after #116)",
-    "react: fix/drawbridge-beat after #117 (beat 3.2 s < lift 4.3 s, found by #119); then S-51 (#118)",
-    "merge order: #117, #116, #115, #119 (stacked on #115), drawbridge fix, S-51, then #111 #113",
-    "Organiser: create the issue for S-49 and spawn ui",
-    "test: final report #115 done",
-    "architect: compliance audit done (#113); critical/high all triaged; open: S-50 (web deletion page + iOS privacy manifest)",
-    "then Documentation Steward, then cicd release PR",
-    "user: listen to audio (F-19); fill legal owner TODOs"
+    "react: fix/drawbridge-beat (LevelPlay beat from bridge animation constants); test: make the drawbridge INFO line a hard check",
+    "react: S-51 (#118) in-app privacy policy and terms from docs/legal at build time",
+    "each PR: test PASS + green CI, updated with latest develop",
+    "then Documentation Steward (docs), then cicd release PR (S-48) into main; user merges",
+    "user: listen to audio (F-19); fill legal owner TODOs (legal:check red by design)"
   ],
   "owners": {
-    "architect": "#110 merge, final report, compliance audit, state.json",
-    "test": "#110, final test report",
-    "react": "idle",
+    "architect": "state.json, reviews, merges",
+    "react": "drawbridge beat fix, then S-51",
+    "test": "drawbridge hard check, verdicts",
     "notSpawned": "ui, cicd, docs"
   },
   "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval. Then #100 and #102 (user approved 2026-11-23).",
-  "develop": "3ea3fd1 (one red vitest: moon-arch mapping, fixed by #105)",
+  "develop": "59b168a (all open PRs merged)",
   "testVerdicts": {
     "78": "PASS",
     "82": "PASS",
@@ -167,7 +165,7 @@
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   },
-  "status": "2026-11-24: all story PRs merged into develop. Next: S-49 UI polish (needs ui), final test report, compliance audit, docs, release PR.",
+  "status": "2026-11-28: S-49, S-50, audit, test report, drawbridge e2e merged. Left: drawbridge beat fix, S-51, docs, release PR.",
   "lessons": [
     "PRs green alone can break together (#104 + #107): update each PR with the latest develop before its CI counts"
   ]

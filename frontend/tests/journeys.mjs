@@ -249,15 +249,20 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check(`S50 forged return "${forged}" stays on this site and goes to /settings`, back.origin === `http://localhost:${WEB}` && back.pathname === '/settings', back.href);
         await context.close();
     }
-    // The player pressed Sign in on the deletion page, then closed the sheet. A later ordinary sign-in must not jump to the privacy settings.
+    // An abandoned "Sign in and delete" must not send a later, normal sign-in to /settings/privacy.
     reset();
     {
-        const { page, context } = await open({ path: '/delete-account' });
+        const { page, context, pageErrors } = await open({ path: '/delete-account' });
         await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
         await page.getByTestId('signin-not-now').click();
+        await page.getByTestId('signin-sheet').waitFor({ state: 'hidden' });
+        check('S50 Not now on /delete-account clears the return wish', (await page.evaluate((k) => localStorage.getItem(k), RETURN_KEY)) === null);
         await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
         const back = await finishLogin(page);
-        check('S50 an abandoned Sign in and delete does not redirect a later ordinary sign-in', back.pathname === '/settings', `went to ${back.pathname}`);
+        check('S50 a normal sign-in after Not now lands on /settings, not /settings/privacy', back.pathname === '/settings', back.href);
+        check('S50 no page errors after an abandoned sign-in', pageErrors.length === 0, pageErrors.join('; '));
         await context.close();
     }
     // The wish expires after 10 minutes: age the time stamp, then sign in from another page.
