@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { CAMERA_MAX, CAMERA_MIN, DESIGN, SPAN, createCamera, fitScene, parallaxOffset } from './camera.js'
 import { hexToNumber, mix } from './color.js'
 import { createEmitter } from './emitter.js'
-import { createLoop } from './loop.js'
+import { MAX_STEP_MS, createLoop } from './loop.js'
 import { HIGH_MAX_P90_MS, MEDIUM_MAX_P90_MS, TIERS, WARMUP_FRAMES, createFrameProbe, percentile, pickTier, resolutionFor } from './quality.js'
 import { DECK, layoutSlots, toScreen } from './bridgeSlots.js'
 import { PLACEHOLDER_WORLDS, ridgeline } from './worlds.js'
@@ -167,7 +167,25 @@ describe('render loop', () => {
     loop.wake()
     queue.splice(0).forEach((cb) => cb(1000))
     queue.splice(0).forEach((cb) => cb(9000))
-    expect(Math.max(...dts)).toBeLessThanOrEqual(50)
+    expect(dts).toEqual([16.7, MAX_STEP_MS])
+  })
+  it('passes the real step of a slow frame (100 ms), not 50', () => {
+    const dts = []
+    const queue = []
+    const loop = createLoop({ raf: (cb) => queue.push(cb), caf: () => {}, step: (dt) => (dts.push(dt), { draw: true, again: true }), render: () => {} })
+    loop.wake()
+    for (const t of [1000, 1100, 1200]) queue.splice(0).forEach((cb) => cb(t))
+    expect(dts).toEqual([16.7, 100, 100])
+  })
+  it('clamps a 1 s gap (tab resume) to 250 ms', () => {
+    const dts = []
+    const queue = []
+    const loop = createLoop({ raf: (cb) => queue.push(cb), caf: () => {}, step: (dt) => (dts.push(dt), { draw: true, again: true }), render: () => {} })
+    loop.wake()
+    queue.splice(0).forEach((cb) => cb(1000))
+    queue.splice(0).forEach((cb) => cb(2000))
+    expect(MAX_STEP_MS).toBe(250)
+    expect(dts[1]).toBe(250)
   })
 })
 
