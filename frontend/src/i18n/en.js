@@ -66,7 +66,7 @@ export const en = {
   'settings.voice': 'Voice (read sentences aloud)',
   'settings.haptics': 'Vibration',
   'settings.saveError': 'Your settings could not be saved on this device.',
-  'legal.table': 'Table, scrollable',
+  'legal.tableLabel': 'Table, scrollable',
   'notFound.title': 'Page not found',
   'notFound.body': 'This page does not exist.',
   'notFound.home': 'Go to the home page',
