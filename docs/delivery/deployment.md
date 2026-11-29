@@ -64,6 +64,22 @@ Config file: `frontend/vercel.json` (build, SPA fallback, auth proxy, headers, C
 4. In Render, set `CORS_ORIGINS` and `APP_BASE_URL` to that URL (no trailing slash).
 5. In Google Cloud and in Apple Developer, add the redirect URIs `https://<vercel-domain>/api/auth/google/callback` and `https://<vercel-domain>/api/auth/apple/callback`.
 
+### Files outside the root directory (S-51)
+
+The app bundles `docs/legal/privacy-policy.md` and `docs/legal/terms.md` with the Vite `?raw` import (`frontend/src/features/legal/texts.jsx`). These files are outside `frontend/`, the Vercel root directory.
+
+| Check | Result |
+| :--- | :--- |
+| `npm run build` from `frontend` | Passes. Vite resolves the `?raw` import at build time. Build has no `fs` limit. |
+| `vite.config.js` | `server.fs.allow: [".."]` lets the dev server read the files. No other change is needed. |
+| Vercel | The project setting **Include source files outside of the Root Directory in the Build Step** is on by default. Keep it on. Vercel then clones the whole repository, so `docs/legal` is present at build time. |
+
+Rules:
+
+- Do not turn off that setting. The build then fails with an unresolved import.
+- Do not deploy with the Vercel CLI from inside `frontend/` only. Deploy from the repository root, or use the Git integration.
+- A change in `docs/legal` starts a new Vercel build only if the project is not limited by an "Ignored Build Step". Keep none.
+
 ### Backend origin in the file
 
 `vercel.json` cannot read environment variables. The origin `https://kcb-backend.onrender.com` is a placeholder: replace it with the real Render URL after the first backend deploy. It is in two places: the `/api/auth` rewrite and the CSP `connect-src`. Change both, then deploy again.
