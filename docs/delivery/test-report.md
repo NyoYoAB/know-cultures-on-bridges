@@ -1,6 +1,6 @@
 # Test report
 
-Owner: test engineer · Run on: develop at `be2b095` (after PR #122, the last story) · Date: 2026-11-29 · Sources: [test-plan.md](test-plan.md), [requirements.md](requirements.md)
+Owner: test engineer · Run on: develop at `5b8fea3` (after PR #132, the last change) · Date: 2026-11-29 · Sources: [test-plan.md](test-plan.md), [requirements.md](requirements.md)
 
 All results below come from one local run on Windows 11 (Node, Chrome with `playwright-core`, Python 3.14 in a venv). I ran the same commands as `.github/workflows/ci.yml` and `content.yml`. I did not trigger any workflow, and I did not run `mobile.yml`.
 
@@ -13,7 +13,7 @@ All results below come from one local run on Windows 11 (Node, Chrome with `play
 | Migrations | `alembic upgrade head`, then `downgrade base` | Pass (SQLite) |
 | Frontend lint | `npm run lint` | Pass |
 | Frontend types | `npm run typecheck` | Pass |
-| Frontend unit tests | `npm run test:coverage` | 370 passed in 42 files, 0 failed |
+| Frontend unit tests | `npm run test:coverage` | 372 passed in 42 files, 0 failed |
 | Frontend coverage | same run | 99.47 % statements, 96.19 % branches, 100 % functions, 100 % lines |
 | Frontend build | `npm run build` | Pass |
 | Browser e2e | `node tests/e2e.mjs` | 117 of 117 checks pass |
@@ -72,4 +72,4 @@ Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a 
 - Real CI runs on GitHub are the gate that the architect counts. This report shows the local run on the same commit.
 - Test data and fakes are in `backend/tests/conftest.py`, `frontend/tests/e2e.mjs`, and `frontend/tests/journeys.mjs`.
 - S-50 return wish (checked on develop `59b168a`): Not now on `/delete-account` clears the wish, a later normal sign-in from `/settings` lands on `/settings`, a wish that is 11 minutes old is ignored, and a wish that is 9 minutes old is used. The unit tests in `authStorage.test.js` cover the same rules at the storage level. The earlier known gap (an abandoned "Sign in and delete" leaves the wish) is closed.
-- Follow-up F-TIME (the `loop.js` time step clamp, UI) is in `docs/delivery/state.json`. It is not tested and not in scope for this release: on a slow runner the frame-driven lift runs slower than wall time, and the app now waits for the lift to end.
+- F-TIME (PR #132, `loop.js` step cap from 50 to 250 ms) is done. Before the fix the frame-driven lift ran slower than wall time on the slow CI runner: about 11 s from the answer to sentence 2. After the fix, the CI browser log of PR #132 shows: leaves open at 1257 ms, `close()` starts at 3090 ms and ends at 4908 ms, sentence 2 at 5506 ms (all from the answer). On my machine the same marks are 677, 2493, 4311 and 4499 ms. The unit tests cover a 100 ms step (passed as it is) and a 1 s gap (clamped to 250 ms). I ran the backend, content, and legal checks on `be2b095`. PR #132 changed only `loop.js` and its test. I re-ran the frontend unit tests with coverage (372 passed, coverage unchanged) and the e2e (117 of 117) on the PR head `063b948`.
