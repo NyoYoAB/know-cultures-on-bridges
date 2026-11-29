@@ -306,6 +306,12 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         const html = await page.getByTestId(testId).innerHTML();
         check(`S51 ${route} shows the first heading of ${file}`, h1.test(((await page.getByRole('heading', { level: 1 }).first().textContent()) ?? '').trim()));
         check(`S51 ${route} shows the section headings of ${file}`, (await page.getByRole('heading', { level: 2 }).count()) >= (source.match(/^## /gm) ?? []).length);
+        const TODO = /TODO\(owner\)/g;
+        const todos = (source.replace(/<!--[\s\S]*?-->/g, '').match(TODO) ?? []).length;
+        const shownTodos = (text.match(TODO) ?? []).length;
+        check(`S51 ${route} shows the owner TODO markers of the text (${todos}), so nobody can miss them`, shownTodos === todos, `shown ${shownTodos} of ${todos}`);
+        const unlabelled = await page.locator('.kc-legal__table:not([aria-label])').count();
+        check(`S51 ${route} every table box has a label`, unlabelled === 0, String(unlabelled));
         check(`S51 ${route} shows no HTML comment or source note`, comments.length > 0 && !html.includes('<!--') && comments.every((c) => !text.includes(c)), comments.join(' | '));
         check(`S51 ${route} shows no raw markdown marks (** or |---)`, !/\*\*|\|\s*-{3}/.test(text) && !text.includes('](') , text.match(/.{20}(\*\*|\]\().{20}/)?.[0] ?? '');
         check(`S51 ${route} links the deletion page and the accessibility page`, await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
