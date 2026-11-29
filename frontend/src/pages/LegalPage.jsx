@@ -1,11 +1,11 @@
-import { t } from '../i18n/index.js'
 import RelatedLinks from '../components/RelatedLinks.jsx'
+import { TermsText } from '../features/legal/texts.jsx'
 
+/** The terms of use: the text of docs/legal/terms.md. */
 export default function LegalPage() {
   return (
     <section data-testid="legal-page">
-      <h1>{t('legal.title')}</h1>
-      <p>{t('legal.placeholder')}</p>
+      <TermsText />
       <RelatedLinks />
     </section>
   )

@@ -292,4 +292,58 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check('S50 no page errors', pageErrors.length === 0, pageErrors.join('; '));
         await context.close();
     }
+
+    // ---------------- S-51: the privacy policy and the terms come from docs/legal and show in the app.
+    const LEGAL = path.resolve(import.meta.dirname, '../../docs/legal');
+    const mdOf = (name) => fs.readFileSync(path.join(LEGAL, name), 'utf8');
+    for (const [route, file, testId, h1] of [['/privacy', 'privacy-policy.md', 'privacy-page', /^privacy policy$/i], ['/legal', 'terms.md', 'legal-page', /^terms/i]]) {
+        reset();
+        const source = mdOf(file);
+        const comments = [...source.matchAll(/<!--([\s\S]*?)-->/g)].map((m) => m[1].trim().split('\n')[0].trim().slice(0, 40));
+        const { page, context, pageErrors } = await open({ path: route });
+        await page.getByTestId(testId).waitFor();
+        const text = (await page.getByTestId(testId).textContent()) ?? '';
+        const html = await page.getByTestId(testId).innerHTML();
+        check(`S51 ${route} shows the first heading of ${file}`, h1.test(((await page.getByRole('heading', { level: 1 }).first().textContent()) ?? '').trim()));
+        check(`S51 ${route} shows the section headings of ${file}`, (await page.getByRole('heading', { level: 2 }).count()) >= (source.match(/^## /gm) ?? []).length);
+        const TODO = /TODO\(owner\)/g;
+        const todos = (source.replace(/<!--[\s\S]*?-->/g, '').match(TODO) ?? []).length;
+        const shownTodos = (text.match(TODO) ?? []).length;
+        check(`S51 ${route} shows the owner TODO markers of the text (${todos}), so nobody can miss them`, shownTodos === todos, `shown ${shownTodos} of ${todos}`);
+        const unlabelled = await page.locator('.kc-legal__table:not([aria-label])').count();
+        check(`S51 ${route} every table box has a label`, unlabelled === 0, String(unlabelled));
+        check(`S51 ${route} shows no HTML comment or source note`, comments.length > 0 && !html.includes('<!--') && comments.every((c) => !text.includes(c)), comments.join(' | '));
+        check(`S51 ${route} shows no raw markdown marks (** or |---)`, !/\*\*|\|\s*-{3}/.test(text) && !text.includes('](') , text.match(/.{20}(\*\*|\]\().{20}/)?.[0] ?? '');
+        check(`S51 ${route} links the deletion page and the accessibility page`, await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
+        check(`S51 ${route} makes no request to another site or to the API for the text`, state.external.length === 0 && !state.calls.some((c) => /legal|privacy-policy|terms/i.test(c)), [...state.external, ...state.calls].join(', '));
+        const bad = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')).filter((h) => !h || /^(javascript|data):/i.test(h) || /\.md(#|$)/i.test(h)));
+        check(`S51 ${route} has no link that is empty, a script link, or a raw .md file`, bad.length === 0, bad.join(', '));
+        check(`S51 ${route} injects no script or raw element from the text`, await page.getByTestId(testId).locator('script, iframe, img, style').count() === 0);
+        // 200 % text size: the text reflows, nothing leaves the screen sideways, the page does not scroll sideways.
+        await page.setViewportSize({ width: 390, height: 800 });
+        await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+        await page.waitForTimeout(300);
+        const overflow = await page.evaluate(() => ({ doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, body: document.body.scrollWidth - document.documentElement.clientWidth }));
+        check(`S51 ${route} at 200 % text size does not scroll sideways (390 px wide)`, overflow.doc <= 1 && overflow.body <= 1, JSON.stringify(overflow));
+        const tables = await page.locator('.kc-legal__table').count();
+        for (let i = 0; i < tables; i++) {
+            const t = page.locator('.kc-legal__table').nth(i);
+            check(`S51 ${route} table ${i + 1} scrolls inside its own box and the box takes focus`, (await t.evaluate((e) => getComputedStyle(e).overflowX === 'auto' && e.tabIndex === 0)) && (await t.evaluate((e) => e.scrollWidth - e.clientWidth >= 0)));
+        }
+        check(`S51 ${route} no page errors`, pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+    // The links in the sign-in sheet and in the settings reach the pages.
+    reset();
+    {
+        const { page, context } = await open({ path: '/settings' });
+        await page.getByTestId('settings-page').waitFor();
+        check('S51 settings link to the privacy policy and the terms', await page.locator('a[href="/privacy"]').count() >= 1 && await page.locator('a[href="/legal"]').count() >= 1);
+        await page.getByTestId('sign-in-button').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.getByTestId('signin-sheet').getByRole('link', { name: /privacy/i }).click();
+        await page.getByTestId('privacy-page').waitFor();
+        check('S51 the sign-in sheet privacy link opens the policy text', page.url().endsWith('/privacy') && (await page.getByTestId('privacy-page').locator('table').count()) > 0);
+        await context.close();
+    }
 }
