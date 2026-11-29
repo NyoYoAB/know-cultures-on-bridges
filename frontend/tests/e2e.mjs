@@ -90,8 +90,8 @@ const signedInUser = () => {
     return { token, stored: JSON.stringify({ user: { id: 'u1', name: 'Sam Lee' }, token }) };
 };
 
-const open = async ({ storage = {}, path: startPath = '/' } = {}) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' });
+const open = async ({ storage = {}, path: startPath = '/', reducedMotion = 'reduce', setup } = {}) => {
+    const context = await browser.newContext({ reducedMotion });
     context.setDefaultTimeout(5000);
     context.setDefaultNavigationTimeout(45000);  // the first page load compiles the app
     await context.route(`${API_ORIGIN}/**`, mockApi);  // before the first page load
@@ -101,6 +101,7 @@ const open = async ({ storage = {}, path: startPath = '/' } = {}) => {
         state.external.push(route.request().url());
         return route.abort('blockedbyclient');
     });
+    if (setup) await setup(context);  // a check can add its own routes before the first page load
     const page = await context.newPage();
     const pageErrors = [];
     page.on('pageerror', (e) => pageErrors.push(e.message));

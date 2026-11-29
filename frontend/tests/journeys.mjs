@@ -214,6 +214,7 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         await context.close();
     }
 
+
     // ---------------- S-50: the public deletion page, the accessibility page, and the return place after sign-in.
     const RETURN_KEY = 'kcb-return-to';
     /** A sign-in that ends: the backend sends the player to /auth/success with the token and the nonce in the fragment. */
@@ -248,7 +249,30 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check(`S50 forged return "${forged}" stays on this site and goes to /settings`, back.origin === `http://localhost:${WEB}` && back.pathname === '/settings', back.href);
         await context.close();
     }
-    // Known gap, reported to the owner: an abandoned "Sign in and delete" leaves the return wish behind (see the test report).
+    // The player pressed Sign in on the deletion page, then closed the sheet. A later ordinary sign-in must not jump to the privacy settings.
+    reset();
+    {
+        const { page, context } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-not-now').click();
+        await page.goto(`http://localhost:${WEB}/settings`);
+        const back = await finishLogin(page);
+        check('S50 an abandoned Sign in and delete does not redirect a later ordinary sign-in', back.pathname === '/settings', `went to ${back.pathname}`);
+        await context.close();
+    }
+    // The wish expires after 10 minutes: age the time stamp, then sign in from another page.
+    for (const [label, ageMs, want] of [['11 minutes old', 11 * 60 * 1000, '/settings'], ['9 minutes old', 9 * 60 * 1000, '/settings/privacy']]) {
+        reset();
+        const { page, context } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.evaluate((age) => localStorage.setItem('kcb-return-to-at', String(Date.now() - age)), ageMs);
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
+        const back = await finishLogin(page);
+        check(`S50 a return wish ${label} sends the player to ${want}`, back.pathname === want, back.href);
+        await context.close();
+    }
     reset();
     {
         const { page, context, pageErrors } = await open({ path: '/settings' });
@@ -262,6 +286,88 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         await page.goto(`http://localhost:${WEB}/legal`);
         check('S50 /legal links the deletion page and the accessibility page', await page.locator('a[href="/delete-account"]').count() >= 1 && await page.locator('a[href="/accessibility"]').count() >= 1);
         check('S50 no page errors', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+
+    // ---------------- Drawbridge (w2-l04): the leaves rise and come down, and the next sentence waits for it.
+    // The scene is a canvas, so the check wraps open() and close() of the real bridge module as the browser loads it.
+    // The context has no reduced motion: with reduced motion the app uses a short beat of 300 ms.
+    const mark = (name) => `(window.__bridge ??= []).push(['${name}', performance.now()])`;
+    /** Serve one module of the app with a few lines added, so that the check can see when the scene acts. */
+    const patchModule = (context, glob, edits) => context.route(glob, async (route) => {
+        const response = await route.fetch();
+        let body = await response.text();
+        for (const [pattern, replacement] of edits) {
+            if (!pattern.test(body)) throw new Error(`${glob} no longer holds ${pattern}: update the drawbridge check`);
+            body = body.replace(pattern, replacement);
+        }
+        await route.fulfill({ response, body });
+    });
+    const watchBridge = async (context) => {
+        // The scene is ready when the bridge of the sentence is on the screen (showBridge ends).
+        await patchModule(context, '**/src/scene/engine/engine.js*', [
+            [/flushAnchors\(\)\s*return anchorsOnScreen\(\)/, `flushAnchors(); ${mark('scene.ready')}; return anchorsOnScreen()`],
+            [/openBridge: \(\) => current\?\.bridge\.open\?\.\(\) \?\? Promise\.resolve\(\)/, `openBridge: () => { ${mark('engine.openBridge')}; return current?.bridge.open?.() ?? Promise.resolve() }`],
+        ]);
+        // The leaves of the real bridge: open() and close() record when they start.
+        await patchModule(context, '**/src/scene/bridges/bridge.js*', [
+            [/async open\(\) \{/, `async open() { ${mark('open')};`],
+            [/async close\(\) \{/, `async close() { ${mark('close')};`],
+            [/await openTo\(0\)/, `await openTo(0); ${mark('close.end')}`],
+        ]);
+    };
+
+    /** Seed a player who finished every level before `levelId`, so that it is unlocked. */
+    const seedBefore = async (page, levelId) => {
+        await page.evaluate(async (id) => {
+            const { allLevels } = await import('/src/services/content/levels.js');
+            const { saveProgress } = await import('/src/storage/index.js');
+            const levels = {};
+            for (const l of allLevels) {
+                if (l.id === id) break;
+                levels[l.id] = { bestStars: 3, firstCompletedAt: '2026-01-01T00:00:00.000Z' };
+            }
+            await saveProgress({ levels, tutorialDone: true });
+        }, levelId);
+    };
+    const marks = (page) => page.evaluate(() => window.__bridge ?? []);
+
+    for (const [levelId, drawbridge] of [['w2-l04', true], ['w1-l01', false]]) {
+        reset();
+        const level = readLevel(levelId);
+        check(`DRAW ${levelId} sentence 1 ${drawbridge ? 'has a drawbridge' : 'has no drawbridge'}`, (level.sentences[0].bridge === 'drawbridge') === drawbridge, level.sentences[0].bridge);
+        const { page, context, pageErrors } = await open({ path: '/settings', reducedMotion: 'no-preference', setup: watchBridge });
+        await seedBefore(page, levelId);
+        await page.goto(`http://localhost:${WEB}/level/${levelId}`);
+        await page.getByTestId('level-page').waitFor();
+        check(`DRAW ${levelId} is unlocked by the seeded progress`, await page.getByTestId('level-locked').count() === 0);
+        // Answer only when the scene shows the bridge. An earlier answer reaches no engine and no lift runs.
+        await page.waitForFunction(() => window.__bridge?.some(([n]) => n === 'scene.ready'), null, { timeout: 20000 });
+        await page.getByTestId('blank-1').click();
+        await page.locator('[data-testid^="choice-"]').first().waitFor();
+        const t0 = await page.evaluate(() => performance.now());
+        await answerOpenBlank(page, level.blanks[0].answer);
+        await page.getByTestId('sentence-s2').waitFor({ timeout: 10000 });
+        const shown = await page.evaluate(() => performance.now());
+        const waited = shown - t0;
+        const events = await marks(page);
+        const at = (name) => events.find(([n]) => n === name)?.[1];
+        const names = events.map(([n]) => n).filter((n) => n !== 'scene.ready');
+        if (drawbridge) {
+            check(`DRAW ${levelId} the app asks the engine to open the bridge, then the leaves open and close`, names.join() === 'engine.openBridge,open,close,close.end', names.join());
+            check(`DRAW ${levelId} the lift starts after the answer`, at('engine.openBridge') >= t0, JSON.stringify({ t0, events }));
+            check(`DRAW ${levelId} the leaves start to open before sentence 2 shows`, at('open') < shown, JSON.stringify({ shown, events }));
+            // The lift is 0.65 s plank + 1.8 s open + 1.8 s close, about 4.25 s. The beat is 4.5 s (timing.js).
+            check(`DRAW ${levelId} sentence 2 appears only after close() has ended`, at('close.end') !== undefined && shown >= at('close.end'), JSON.stringify({ shown, events }));
+            check(`DRAW ${levelId} sentence 2 follows the end of close() by less than 1 s`, shown - at('close.end') < 1000, `${Math.round(shown - at('close.end'))} ms`);
+            check(`DRAW ${levelId} the lift takes at least 3.5 s (the leaves really move)`, at('close.end') - at('open') > 3500, `${Math.round(at('close.end') - at('open'))} ms`);
+            check(`DRAW ${levelId} sentence 2 does not wait too long (under 7 s)`, waited < 7000, `${Math.round(waited)} ms`);
+            console.log(`INFO ${levelId} open start ${Math.round(at('open') - t0)} ms, close start ${Math.round(at('close') - t0)} ms, close end ${Math.round(at('close.end') - t0)} ms, sentence 2 at ${Math.round(waited)} ms`);
+        } else {
+            check(`DRAW ${levelId} (no drawbridge) the bridge does not open or close`, names.length === 0, names.join());
+            check(`DRAW ${levelId} (no drawbridge) sentence 2 comes after the short beat (under 2.5 s)`, waited < 2500, `${Math.round(waited)} ms`);
+        }
+        check(`DRAW ${levelId} no page errors`, pageErrors.length === 0, pageErrors.join('; '));
         await context.close();
     }
 }
