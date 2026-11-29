@@ -7,7 +7,7 @@ import AccessibilityPage from './AccessibilityPage.jsx'
 afterEach(cleanup)
 
 describe('AccessibilityPage', () => {
-  it('states the target, the known limits, the date and the owner contact marker', () => {
+  it('states the target, the known limits, the date and the owner contact', () => {
     render(
       <MemoryRouter>
         <AccessibilityPage />
@@ -17,6 +17,6 @@ describe('AccessibilityPage', () => {
     expect(screen.getByText(/We aim for WCAG 2\.2 level AA/)).toBeTruthy()
     expect(screen.getByText('Known limits')).toBeTruthy()
     expect(screen.getByText(/24 November 2026/)).toBeTruthy()
-    expect(screen.getByText(/TODO\(owner\): contact email/)).toBeTruthy()
+    expect(screen.getByText(/younesabaroudi.inpt@gmail.com/)).toBeTruthy()
   })
 })
