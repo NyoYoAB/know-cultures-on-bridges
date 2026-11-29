@@ -2,9 +2,9 @@
 
 **DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23
 
-<!-- Every "TODO(owner)" marker blocks the release check (npm run legal:check). -->
+<!-- Every open owner marker blocks the release check (npm run legal:check). -->
 
-These terms apply when you play Know Cultures on Bridges ("the game") on the web, on iOS, or on Android. The game is run by [TODO(owner): legal name] ("we", "us"), [TODO(owner): postal address]. Contact: [TODO(owner): contact email].
+These terms apply when you play Know Cultures on Bridges ("the game") on the web, on iOS, or on Android. The game is run by Younes Abaroudi ("we", "us"), Silverado Drive, Houston, TX 77077, USA. Contact: younesabaroudi.inpt@gmail.com.
 
 By playing, you accept these terms. If you do not accept them, do not use the game.
 
@@ -28,7 +28,7 @@ We can suspend or delete an account that abuses the service (for example, automa
 
 ## 4. The game content
 
-The game teaches English with sentences, word lists, facts about cultures and bridges, pictures, music, and sounds. Each level names the source of its cultural fact. We check the facts with care, but the game is a learning game, not a reference work. Tell us about mistakes at [TODO(owner): contact email].
+The game teaches English with sentences, word lists, facts about cultures and bridges, pictures, music, and sounds. Each level names the source of its cultural fact. We check the facts with care, but the game is a learning game, not a reference work. Tell us about mistakes at younesabaroudi.inpt@gmail.com.
 
 **Licence to you:** we give you a personal, non-exclusive, non-transferable licence to use the game and its content for your own learning, not for commercial use. All other rights stay with us or with our licensors.
 
@@ -60,7 +60,7 @@ If you got the game from the Apple App Store or Google Play, the store's terms a
 
 ## 10. Law and disputes
 
-[TODO(owner): governing law and courts, for example the law of the country where the operator lives. Consumers keep the protection of the mandatory law of their country of residence.]
+These terms are governed by the laws of the State of Texas, USA. The courts of Texas have jurisdiction. If you are a consumer, you keep the protection of the mandatory law of your country of residence, and you can also bring a claim in the courts where you live.
 
 ## 11. Changes to these terms
 
@@ -68,4 +68,4 @@ We can update these terms. The date at the top shows the latest version. We tell
 
 ## 12. Contact
 
-[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): contact email]
+Younes Abaroudi · Silverado Drive, Houston, TX 77077, USA · younesabaroudi.inpt@gmail.com
