@@ -9,6 +9,9 @@
  * @param {() => void} deps.render
  * @param {() => boolean} [deps.isHidden]
  */
+/** Longest step in ms. Above 4 fps a tween still follows wall time; a longer gap (tab resume) must not make the scene jump. */
+export const MAX_STEP_MS = 250
+
 export function createLoop({ raf, caf, step, render, isHidden = () => false }) {
   let id = 0
   let last = 0
@@ -24,8 +27,8 @@ export function createLoop({ raf, caf, step, render, isHidden = () => false }) {
       last = 0
       return
     }
-    // Clamp dt: after a long pause or a slow frame the scene must not jump.
-    const dt = last ? Math.min(now - last, 50) : 16.7
+    // Clamp dt: after a long pause the scene must not jump. A slow frame (20 fps and below) keeps its real time.
+    const dt = last ? Math.min(now - last, MAX_STEP_MS) : 16.7
     last = now
     const { draw, again } = step(dt, now)
     if (draw || dirty) {
