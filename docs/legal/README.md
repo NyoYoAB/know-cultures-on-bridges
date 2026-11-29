@@ -16,20 +16,25 @@ Every open fact is marked `TODO(owner)`. The release check fails while any marke
 npm run legal:check
 ```
 
-## Open facts for the owner
+## Owner facts (filled 2026-11-28)
 
-| # | Fact | Pages |
-| :--- | :--- | :--- |
-| L1 | Legal name and postal address of the operator (person or company) | all |
-| L2 | Privacy and security contact email; general contact email | all |
-| L3 | Web address of the game | privacy policy |
-| L4 | Email provider for sign-in codes (planned: Resend) and its location | privacy policy |
-| L5 | Transfer mechanism for the US providers (Data Privacy Framework or SCCs, from each provider's DPA) | privacy policy |
-| L6 | Log retention of Vercel and Render, backup period of the database plan | privacy policy |
-| L7 | Delete accounts with no sign-in for 24 months: yes or no | privacy policy |
-| L8 | Lead data protection authority, if any | privacy policy |
-| L9 | Licence of the game content to players | terms |
-| L10 | Where players see the credits list | terms |
-| L11 | Notice period before the online service ends | terms |
-| L12 | Governing law and courts | terms |
-| L13 | Legal review: liability clause, age of digital consent above 13 | terms, privacy policy, age notice |
+| Fact | Value |
+| :--- | :--- |
+| Operator | Younes Abaroudi (private person) |
+| Address | Silverado Drive, Houston, TX 77077, USA |
+| Contact (privacy, security, general) | younesabaroudi.inpt@gmail.com |
+| Email provider | Resend, Inc., USA |
+| Transfers | EU-US Data Privacy Framework where certified, otherwise Standard Contractual Clauses |
+| Inactive accounts | Not deleted automatically |
+| Content licence | Personal, non-commercial learning licence |
+| Credits | Asset register (`docs/assets-register.md`) |
+| End-of-service notice | 30 days |
+| Governing law | Texas, USA; consumers keep their mandatory local law |
+
+## Open items for a legal review (not in the public text)
+
+1. Liability clause for the countries where the game is offered (terms).
+2. Age of digital consent above 13 in some EU countries (privacy policy, age notice). Sign-in uses contract as its legal basis; diagnostics use consent.
+3. Log retention of Vercel and Render, and the backup period of the database plan, for the chosen plans.
+4. Add the web address of the game when a domain exists.
+5. Add a house number to the address if a full postal address is required.

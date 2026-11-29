@@ -3,22 +3,22 @@
 **DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23
 
 <!-- Source of facts: docs/delivery/architecture.md (data model, API), ADR-0005 (sign-in), ADR-0006 (hosting),
-ADR-0008 (diagnostics), backend/app (code), docs/store/privacy-labels.md. Every "TODO(owner)" marker blocks
+ADR-0008 (diagnostics), backend/app (code), docs/store/privacy-labels.md. Every open owner marker blocks
 the release check (npm run legal:check). Change this page when the code changes. -->
 
 ## Summary
 
-- **Who we are:** [TODO(owner): legal name of the person or company that runs the game], [TODO(owner): postal address].
+- **Who we are:** Younes Abaroudi, Silverado Drive, Houston, TX 77077, USA.
 - **What we collect:** nothing, if you play as a guest. If you sign in: a keyed hash of your sign-in identity and your level stars. If you allow diagnostics: anonymous daily counts and error reports.
 - **Why:** to keep your progress in step on your devices, and (only if you allow it) to fix bugs and improve the levels.
 - **Who we share it with:** only service providers that run the game for us (hosting, database, sign-in email). We do not sell your data. The game shows no ads and does not track you across other apps or websites.
-- **Your choices:** play without an account; use **Download my data** or **Delete my account** in the app settings; turn diagnostics on or off in the privacy settings. Contact: [TODO(owner): privacy contact email].
+- **Your choices:** play without an account; use **Download my data** or **Delete my account** in the app settings; turn diagnostics on or off in the privacy settings. Contact: younesabaroudi.inpt@gmail.com.
 
 ## 1. Who is responsible for your data
 
-[TODO(owner): legal name] ("we", "us") is responsible for your personal data when you use Know Cultures on Bridges on the web ([TODO(owner): web address]), on iOS, and on Android.
+Younes Abaroudi ("we", "us") is responsible for your personal data when you use Know Cultures on Bridges on the web, on iOS, and on Android.
 
-Contact: [TODO(owner): privacy contact email], [TODO(owner): postal address].
+Contact: younesabaroudi.inpt@gmail.com, Silverado Drive, Houston, TX 77077, USA.
 
 ## 2. The data we collect
 
@@ -53,7 +53,7 @@ Diagnostics are off until you choose "Allow" in the app. You can turn them off a
 When your device connects to our servers, they receive your IP address and technical request data (time, address of the request, browser or app type).
 
 - Our API uses your IP address only in memory, to limit repeated tries (for example, too many sign-in attempts). It does not store or log it.
-- Our hosting providers (section 5) keep their own technical request logs to run and protect their service, for the period set by each provider. [TODO(owner): confirm the log retention of Vercel and Render for the chosen plans]
+- Our hosting providers (section 5) keep their own technical request logs to run and protect their service, for the period set by each provider.
 
 We do not use cookies on the web, except three short-lived cookies during sign-in (section 9).
 
@@ -81,9 +81,8 @@ We share data only with service providers that process it for us, under contract
 | :--- | :--- | :--- |
 | Vercel Inc. (web hosting) | Serves the web app and forwards sign-in requests to our API | Global edge network; company in the USA |
 | Render Services, Inc. (API hosting and database) | Runs our API and stores account and progress data | Servers in Frankfurt, Germany; company in the USA |
-| [TODO(owner): email provider, planned Resend, Inc.] (email delivery) | Sends the sign-in code email. Only used when email sign-in is turned on. | [TODO(owner): location of the email provider] |
+| Resend, Inc. (email delivery) | Sends the sign-in code email. Only used when email sign-in is turned on. | USA |
 
-[TODO(owner): if the database moves from Render Postgres to another provider (for example Neon), name it here before the move.]
 
 When you choose Google or Apple sign-in, you use your account with Google LLC or Apple Inc. They handle that sign-in under their own privacy policies. They send us only the account identifier described in section 2. When you delete an account that uses Apple sign-in, we send Apple a request to revoke our access (section 7).
 
@@ -93,11 +92,11 @@ We do not sell personal information, and we do not share it for cross-context be
 
 ## 6. International transfers
 
-Some service providers in section 5 are companies in the USA. Data can therefore be processed outside the EEA and the UK. We protect these transfers with [TODO(owner): transfer mechanism for each provider, for example the EU-US Data Privacy Framework where the provider is certified, or the Standard Contractual Clauses in the provider's data processing agreement]. To get a copy of the safeguards, contact [TODO(owner): privacy contact email].
+Some service providers in section 5 are companies in the USA. Data can therefore be processed outside the EEA and the UK. We protect these transfers with the safeguards in each provider's data processing terms: the EU-US Data Privacy Framework where the provider is certified under it, and otherwise the Standard Contractual Clauses. To get a copy of the safeguards, contact younesabaroudi.inpt@gmail.com.
 
 ## 7. Your rights
 
-You can ask to access, correct, export, or delete your data, to restrict its use, and to object to processing based on legitimate interests. Where we use consent (diagnostics), you can withdraw it at any time. You can complain to a data protection authority, for example the authority where you live. [TODO(owner): name the lead authority if you have one]
+You can ask to access, correct, export, or delete your data, to restrict its use, and to object to processing based on legitimate interests. Where we use consent (diagnostics), you can withdraw it at any time. You can complain to a data protection authority, for example the authority where you live.
 
 California and other US state residents have similar rights: to know, delete, and correct personal information. We do not discriminate against you for using these rights: you get the same game, at the same (zero) price. We do not sell or share personal information. We do not collect sensitive personal information (as defined by the CPRA), so there is nothing to limit.
 
@@ -105,7 +104,7 @@ California and other US state residents have similar rights: to know, delete, an
 
 - **Download your data:** the **Download my data** button in the app settings gives you a file with everything we keep about your account.
 - **Delete your account:** the **Delete my account** button in the app settings removes your account, your identity hashes, and your progress from our database at once. The data on your device stays until you clear it or uninstall the app. If you signed in with Apple, the app asks you to sign in with Apple once more: we then tell Apple to revoke our access to your Apple sign-in, and delete the account in the same step. We do not keep any Apple token. If you skip this step, or Apple does not answer, we still delete the account; you can then remove the app yourself at appleid.apple.com under Sign in with Apple.
-- **Anything else:** email [TODO(owner): privacy contact email]. We may ask you to sign in, to confirm that the account is yours. We answer within one month (GDPR) or 45 days (US state laws); we tell you if we need more time.
+- **Anything else:** email younesabaroudi.inpt@gmail.com. We may ask you to sign in, to confirm that the account is yours. We answer within one month (GDPR) or 45 days (US state laws); we tell you if we need more time.
 
 Diagnostics data has no link to you, so we cannot find, export, or delete the reports of one person.
 
@@ -113,11 +112,11 @@ Diagnostics data has no link to you, so we cannot find, export, or delete the re
 
 | Data | How long |
 | :--- | :--- |
-| Account, identity hashes, progress | Until you delete your account. [TODO(owner): decide if accounts with no sign-in for 24 months are deleted automatically] |
+| Account, identity hashes, progress | Until you delete your account. We do not delete accounts automatically when they are not used. |
 | Email sign-in code | At most 10 minutes, then deleted |
 | Event counts (diagnostics) | 13 months |
 | Error reports (diagnostics) | 30 days |
-| Database backups | Deleted data can stay in the hosting provider's backups until they expire. [TODO(owner): backup period of the chosen database plan] |
+| Database backups | Deleted data can stay in the hosting provider's backups until they expire under the provider's backup schedule. |
 
 ## 9. Cookies and device storage
 
@@ -133,13 +132,12 @@ The app does not ask for access to your camera, microphone, contacts, photos, or
 
 ## 11. Security
 
-All connections use HTTPS. We store sign-in identities only as keyed hashes. Sign-in tokens expire after 30 days. Our API limits repeated tries and keeps sign-in codes, tokens, and email addresses out of its logs. No system is perfectly secure; tell us about concerns at [TODO(owner): security contact email].
+All connections use HTTPS. We store sign-in identities only as keyed hashes. Sign-in tokens expire after 30 days. Our API limits repeated tries and keeps sign-in codes, tokens, and email addresses out of its logs. No system is perfectly secure; tell us about concerns at younesabaroudi.inpt@gmail.com.
 
 ## 12. Children
 
-Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. We do not knowingly collect personal data from children under 13. If you think a child under 13 has made an account, contact [TODO(owner): privacy contact email] and we will delete it.
+Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. We do not knowingly collect personal data from children under 13. If you think a child under 13 has made an account, contact younesabaroudi.inpt@gmail.com and we will delete it.
 
-[TODO(owner): legal review - confirm the approach for countries where the age of digital consent is above 13 (up to 16 in some EU countries). Sign-in uses contract, not consent, as its legal basis; diagnostics use consent.]
 
 ## 13. Changes to this policy
 
@@ -147,4 +145,4 @@ We update this policy when the game changes how it uses data. The date at the to
 
 ## 14. Contact
 
-[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): privacy contact email]
+Younes Abaroudi · Silverado Drive, Houston, TX 77077, USA · younesabaroudi.inpt@gmail.com

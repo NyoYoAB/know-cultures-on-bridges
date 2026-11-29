@@ -187,7 +187,7 @@ export const en = {
   'a11y.limit2': 'The voice that reads words aloud uses the voices of your device. Quality and languages depend on your device.',
   'a11y.limit3': 'The content has not had a full test with a screen reader on every device.',
   'a11y.date': 'This statement was written on 24 November 2026.',
-  'a11y.contact': 'To report a problem or ask for help: [TODO(owner): contact email]',
+  'a11y.contact': 'To report a problem or ask for help: younesabaroudi.inpt@gmail.com',
   'a11y.link': 'Accessibility statement',
   'delpage.link': 'Delete your account',
   'related.label': 'Related pages',
