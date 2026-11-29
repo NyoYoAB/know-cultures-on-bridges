@@ -248,7 +248,35 @@ export async function journeys({ open, check, reset, state, WEB, signedInUser, A
         check(`S50 forged return "${forged}" stays on this site and goes to /settings`, back.origin === `http://localhost:${WEB}` && back.pathname === '/settings', back.href);
         await context.close();
     }
-    // Known gap, reported to the owner: an abandoned "Sign in and delete" leaves the return wish behind (see the test report).
+    // An abandoned "Sign in and delete" must not send a later, normal sign-in to /settings/privacy.
+    reset();
+    {
+        const { page, context, pageErrors } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.getByTestId('signin-not-now').click();
+        await page.getByTestId('signin-sheet').waitFor({ state: 'hidden' });
+        check('S50 Not now on /delete-account clears the return wish', (await page.evaluate((k) => localStorage.getItem(k), RETURN_KEY)) === null);
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
+        const back = await finishLogin(page);
+        check('S50 a normal sign-in after Not now lands on /settings, not /settings/privacy', back.pathname === '/settings', back.href);
+        check('S50 no page errors after an abandoned sign-in', pageErrors.length === 0, pageErrors.join('; '));
+        await context.close();
+    }
+    // The wish expires after 10 minutes: age the time stamp, then sign in from another page.
+    for (const [label, ageMs, want] of [['11 minutes old', 11 * 60 * 1000, '/settings'], ['9 minutes old', 9 * 60 * 1000, '/settings/privacy']]) {
+        reset();
+        const { page, context } = await open({ path: '/delete-account' });
+        await page.getByTestId('delpage-sign-in').click();
+        await page.getByTestId('signin-sheet').waitFor();
+        await page.evaluate((age) => localStorage.setItem('kcb-return-to-at', String(Date.now() - age)), ageMs);
+        await page.goto(`http://localhost:${WEB}/settings`);
+        await page.getByTestId('settings-page').waitFor();
+        const back = await finishLogin(page);
+        check(`S50 a return wish ${label} sends the player to ${want}`, back.pathname === want, back.href);
+        await context.close();
+    }
     reset();
     {
         const { page, context, pageErrors } = await open({ path: '/settings' });

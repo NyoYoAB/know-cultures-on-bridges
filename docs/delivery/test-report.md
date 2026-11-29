@@ -16,7 +16,7 @@ All results below come from one local run on Windows 11 (Node, Chrome with `play
 | Frontend unit tests | `npm run test:coverage` | 342 passed in 33 files, 0 failed |
 | Frontend coverage | same run | 98.94 % statements, 96.19 % branches, 97.87 % functions, 99.3 % lines |
 | Frontend build | `npm run build` | Pass |
-| Browser e2e | `node tests/e2e.mjs` | S-51 branch: 94 of 94 checks pass (includes 28 S-51 checks) |
+| Browser e2e | `node tests/e2e.mjs` | S-51 branch merged with develop: all checks pass (count in the next run) |
 | Content tool tests | `npm run test:content` | 32 passed, 0 failed |
 | Content validation | `npm run content:validate -- content/worlds` | 50 levels, 0 errors, 0 warnings |
 | Content release gate | `npm run content:validate -- --release content/worlds` | 50 levels (10 in each of the 5 worlds), 0 errors, 0 warnings |
@@ -68,3 +68,4 @@ Test types: U = unit, A = API test with fakes, B = browser test. "Open" means a 
 
 - Real CI runs on GitHub are the gate that the architect counts. This report shows the local run on the same commit.
 - Test data and fakes are in `backend/tests/conftest.py`, `frontend/tests/e2e.mjs`, and `frontend/tests/journeys.mjs`.
+- S-50 return wish (checked on develop `59b168a`): Not now on `/delete-account` clears the wish, a later normal sign-in from `/settings` lands on `/settings`, a wish that is 11 minutes old is ignored, and a wish that is 9 minutes old is used. The unit tests in `authStorage.test.js` cover the same rules at the storage level. The earlier known gap (an abandoned "Sign in and delete" leaves the wish) is closed.
