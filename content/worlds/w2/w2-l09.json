@@ -1,0 +1,134 @@
+{
+  "id": "w2-l09",
+  "world": "w2",
+  "order": 9,
+  "cefr": "A2",
+  "title": "Yesterday by the River",
+  "hints": 2,
+  "grid": {
+    "cols": 9,
+    "rows": 7
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Yesterday the weather {b1} very warm.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s2",
+      "text": "My friends {b2} on the bridge at six.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s3",
+      "text": "The water felt {b3}, so nobody swam.",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s4",
+      "text": "Did you feel {b4} after the long walk?",
+      "bridge": "drawbridge"
+    },
+    {
+      "id": "s5",
+      "text": "We had a {b5} day by the river.",
+      "bridge": "drawbridge"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "was",
+      "dir": "down",
+      "row": 4,
+      "col": 2,
+      "options": [
+        "was",
+        "has",
+        "saw"
+      ],
+      "explain": {
+        "has": "\"Has\" is not used with an adjective like \"warm\". We say \"was very warm\".",
+        "saw": "\"Saw\" is the past of \"see\". Weather cannot see."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "were",
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "options": [
+        "were",
+        "well",
+        "here"
+      ],
+      "explain": {
+        "well": "\"Well\" means in a good way. The sentence needs the verb \"were\".",
+        "here": "\"Here\" is a place word. The sentence needs the verb \"were\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "cold",
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "options": [
+        "cold",
+        "coat",
+        "corn"
+      ],
+      "explain": {
+        "coat": "A coat is clothes. Water cannot feel like a coat.",
+        "corn": "Corn is a plant we eat. Water cannot feel like corn."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "tired",
+      "dir": "down",
+      "row": 2,
+      "col": 4,
+      "options": [
+        "tired",
+        "tried",
+        "tiger"
+      ],
+      "explain": {
+        "tried": "\"Tried\" is the past of \"try\". After \"feel\" we need a feeling word.",
+        "tiger": "A tiger is an animal. You cannot feel tiger after a walk."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "beautiful",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "beautiful",
+        "delicious",
+        "talkative"
+      ],
+      "explain": {
+        "delicious": "\"Delicious\" is for food that tastes good. A day cannot taste good.",
+        "talkative": "\"Talkative\" is for people who talk a lot. A day cannot talk."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Pont du Gard is an old Roman bridge that carried water.",
+    "source": "Pont du Gard, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pont_du_Gard",
+    "quote": "The Pont du Gard is an ancient Roman aqueduct bridge built in the first century AD to carry water",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

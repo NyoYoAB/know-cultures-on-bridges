@@ -1,0 +1,113 @@
+{
+  "id": "w1-l10",
+  "world": "w1",
+  "order": 10,
+  "cefr": "A1",
+  "title": "The Old Stone Bridge",
+  "hints": 3,
+  "grid": {
+    "cols": 5,
+    "rows": 9
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "This bridge is very {b1}.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s2",
+      "text": "It is made of {b2}.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s3",
+      "text": "Many people {b3} it every day.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s4",
+      "text": "The lanterns fly in the {b4} sky.",
+      "bridge": "moon-arch"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "old",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "old",
+        "cat",
+        "run"
+      ],
+      "explain": {
+        "cat": "A cat is an animal. Here we need an adjective.",
+        "run": "\"Run\" is a verb. Here we need an adjective."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "stone",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "stone",
+        "happy",
+        "seven"
+      ],
+      "explain": {
+        "happy": "\"Happy\" is an adjective. Here we need a material.",
+        "seven": "Seven is a number. Here we need a material."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "cross",
+      "dir": "down",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "cross",
+        "table",
+        "happy"
+      ],
+      "explain": {
+        "table": "A table is furniture. Here we need a verb.",
+        "happy": "\"Happy\" is an adjective. Here we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "night",
+      "dir": "down",
+      "row": 4,
+      "col": 3,
+      "options": [
+        "night",
+        "plate",
+        "drink"
+      ],
+      "explain": {
+        "plate": "A plate is for food. Here we need a time.",
+        "drink": "\"Drink\" is a verb. Here we need a time."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Zhaozhou Bridge is the oldest bridge in China that still stands.",
+    "source": "Anji Bridge (Zhaozhou Bridge), English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Anji_Bridge",
+    "quote": "it is the oldest standing bridge in China.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-20"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "w3-l01",
+  "world": "w3",
+  "order": 1,
+  "cefr": "A2",
+  "title": "The Thundering Water",
+  "hints": 2,
+  "grid": {
+    "cols": 11,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "We heard the {b1} long before we could see it.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s2",
+      "text": "The spray from the falls made our clothes completely {b2}.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s3",
+      "text": "Tendai was {b3} than me, so he walked to the edge.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s4",
+      "text": "Last summer my family {b4} the falls for the first time.",
+      "bridge": "steel-arch-falls"
+    },
+    {
+      "id": "s5",
+      "text": "The {b5} of the water was louder than thunder.",
+      "bridge": "steel-arch-falls"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "waterfall",
+      "dir": "across",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "waterfall",
+        "nightfall",
+        "butterfly"
+      ],
+      "explain": {
+        "nightfall": "Nightfall is the time when it gets dark. It makes no sound.",
+        "butterfly": "A butterfly is a small insect. You cannot hear it from far away."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "wet",
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "options": [
+        "wet",
+        "dry",
+        "hot"
+      ],
+      "explain": {
+        "dry": "Dry means with no water. Spray makes clothes wet.",
+        "hot": "Spray is cold water. It does not make clothes hot."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "braver",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "braver",
+        "slower",
+        "kinder"
+      ],
+      "explain": {
+        "slower": "Being slower does not explain why he walked to the edge. That needs courage.",
+        "kinder": "Being kinder does not explain why he walked to the edge. That needs courage."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "visited",
+      "dir": "across",
+      "row": 3,
+      "col": 4,
+      "options": [
+        "visited",
+        "invited",
+        "existed"
+      ],
+      "explain": {
+        "invited": "You invite people to a party. You cannot invite a waterfall.",
+        "existed": "\"Existed\" means was real. It cannot have an object like \"the falls\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "noise",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "noise",
+        "noisy",
+        "north"
+      ],
+      "explain": {
+        "noisy": "\"Noisy\" is an adjective. After \"the\" we need the noun \"noise\".",
+        "north": "North is a direction. It cannot be louder than thunder."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Victoria Falls is on the Zambezi River.",
+    "source": "Victoria Falls, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Victoria_Falls",
+    "quote": "is a waterfall on the Zambezi River, located on the border between Zambia and Zimbabwe.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

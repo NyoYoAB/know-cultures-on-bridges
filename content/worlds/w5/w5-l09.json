@@ -1,0 +1,197 @@
+{
+  "id": "w5-l09",
+  "world": "w5",
+  "order": 9,
+  "cefr": "B2",
+  "title": "The Busy Bridge",
+  "hints": 1,
+  "grid": {
+    "cols": 12,
+    "rows": 9
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "More than a hundred thousand people are {b1} to cross this bridge every day.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s2",
+      "text": "If the bridge were closed, the whole city would {b2} to a stop.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s3",
+      "text": "The bridge {b3} in the news when a ship nearly hit it last year.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s4",
+      "text": "Tariq, whose office is on the other side, {b4} by bus every morning.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s5",
+      "text": "Traffic is heavy during the day; {b5}, the bridge is quiet at night.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s6",
+      "text": "A new bridge is being {b6} further down the river to reduce traffic.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s7",
+      "text": "Local newspapers have {b7} many stories about the people who work on it.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s8",
+      "text": "Sana sells flowers at a stall that her mother {b8} thirty years ago.",
+      "bridge": "many-arch-stone"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "estimated",
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "options": [
+        "estimated",
+        "estimates",
+        "irritated"
+      ],
+      "explain": {
+        "estimates": "After \"are\" and before \"to\" we need a past participle.",
+        "irritated": "Irritated means a bit angry. The sentence is about a number of people."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "grind",
+      "dir": "down",
+      "row": 2,
+      "col": 10,
+      "options": [
+        "grind",
+        "grain",
+        "grins"
+      ],
+      "explain": {
+        "grain": "\"Grain\" is a noun, like rice or wheat. After \"would\" we need a verb.",
+        "grins": "After \"would\" we use the base form, with no -s."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "appeared",
+      "dir": "down",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "appeared",
+        "happened",
+        "apparent"
+      ],
+      "explain": {
+        "happened": "Events happen. A bridge does not \"happen in the news\".",
+        "apparent": "\"Apparent\" is an adjective. After \"The bridge\" we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "commutes",
+      "dir": "down",
+      "row": 1,
+      "col": 8,
+      "options": [
+        "commutes",
+        "commuted",
+        "comments"
+      ],
+      "explain": {
+        "commuted": "\"Every morning\" shows a habit now, so we need the present.",
+        "comments": "To comment is to give your opinion. Tariq travels to work."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "however",
+      "dir": "down",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "however",
+        "whoever",
+        "because"
+      ],
+      "explain": {
+        "whoever": "\"Whoever\" means \"any person who\". Here we need a word that shows contrast.",
+        "because": "\"Because\" gives a reason. It cannot stand alone between punctuation like this."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "planned",
+      "dir": "across",
+      "row": 0,
+      "col": 0,
+      "options": [
+        "planned",
+        "plunged",
+        "pleased"
+      ],
+      "explain": {
+        "plunged": "To plunge is to fall or jump suddenly. A new bridge is being prepared.",
+        "pleased": "Pleased means happy. A bridge cannot feel happy."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "published",
+      "dir": "across",
+      "row": 8,
+      "col": 3,
+      "options": [
+        "published",
+        "publicity",
+        "publicize"
+      ],
+      "explain": {
+        "publicity": "\"Publicity\" is a noun. After \"have\" we need a past participle.",
+        "publicize": "After \"have\" we need the past participle, not the base form."
+      }
+    },
+    {
+      "id": "b8",
+      "answer": "opened",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "opened",
+        "orders",
+        "closed"
+      ],
+      "explain": {
+        "orders": "\"Thirty years ago\" is the past, so the present \"orders\" does not fit.",
+        "closed": "If her mother closed it, Sana could not sell flowers there now."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Howrah Bridge in Kolkata, India, is the busiest cantilever bridge in the world.",
+    "source": "Howrah Bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Howrah_Bridge",
+    "quote": "easily making it the busiest cantilever bridge in the world",
+    "status": "verified",
+    "checked": "2026-11-22"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

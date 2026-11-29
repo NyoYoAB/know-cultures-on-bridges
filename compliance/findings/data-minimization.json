@@ -1,0 +1,210 @@
+{
+  "skill": "data-minimization",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:48.554Z",
+  "summary": {
+    "critical": 5,
+    "high": 4,
+    "medium": 2,
+    "low": 0,
+    "info": 0,
+    "total": 11,
+    "needsHumanReview": 7
+  },
+  "findings": [
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/camera.js",
+      "line": 6,
+      "evidence": "/** How far the camera can move, in design px. A layer with speed s moves s * SPAN across the full pan. */",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/engine-logic.test.js",
+      "line": 87,
+      "evidence": "it('snaps in reduced motion and stops a running pan when it turns on', () => {",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/engine.js",
+      "line": 353,
+      "evidence": "* Frame anchors: pan the camera so the sentence and the listed anchor IDs are all inside the view.",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 77,
+      "evidence": "<button onClick={run('Pan right', (e) => e.panTo(1))}>Pan right</button>",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 78,
+      "evidence": "<button onClick={run('Pan left', (e) => e.panTo(0))}>Pan left</button>",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-002",
+      "title": "Personal data or secrets written to logs",
+      "severity": "high",
+      "file": "backend/app/routers/auth_apple.py",
+      "line": 234,
+      "evidence": "logger.warning(\"Apple token revocation failed (%s); account deleted anyway\", reason)",
+      "message": "Personal data or secrets written to logs",
+      "fix": "Log identifiers (user ID, request ID), not content. Add a redaction layer for known keys (password, token, authorization, email, phone). Never log full request bodies or headers in production.",
+      "refs": [
+        "GDPR Art. 5(1)(c),(f)",
+        "GDPR Art. 32",
+        "OWASP Logging Cheat Sheet"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-002",
+      "title": "Personal data or secrets written to logs",
+      "severity": "high",
+      "file": "backend/app/routers/me.py",
+      "line": 100,
+      "evidence": "log.warning(\"Apple token not revoked: the player skipped the re-confirm step\")",
+      "message": "Personal data or secrets written to logs",
+      "fix": "Log identifiers (user ID, request ID), not content. Add a redaction layer for known keys (password, token, authorization, email, phone). Never log full request bodies or headers in production.",
+      "refs": [
+        "GDPR Art. 5(1)(c),(f)",
+        "GDPR Art. 32",
+        "OWASP Logging Cheat Sheet"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-001",
+      "title": "Special-category or sensitive personal data field",
+      "severity": "high",
+      "file": "frontend/src/features/level/LevelPlay.jsx",
+      "line": 166,
+      "evidence": "Promise.race([done, new Promise((r) => setTimeout(r, lastOfWorld ? 7000 : lift ? 5000 : 1600))]).then(() => setResultEventId(event.id))",
+      "message": "Special-category or sensitive personal data field",
+      "fix": "Confirm the purpose and legal basis (GDPR Art. 9 condition, explicit consent where required). Remove the field if not strictly needed; otherwise encrypt it, restrict access, and set a retention period. CPRA: honor \"limit the use of my sensitive personal information\".",
+      "refs": [
+        "GDPR Art. 9",
+        "GDPR Art. 5(1)(c)",
+        "CPRA sensitive personal information, Cal. Civ. Code 1798.121, 1798.140(ae)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-001",
+      "title": "Special-category or sensitive personal data field",
+      "severity": "high",
+      "file": "frontend/src/scene/bridges/draw-more.js",
+      "line": 2,
+      "evidence": "// Shapes are abstract: no real landmark, flag or religious symbol (art rule in the world bible).",
+      "message": "Special-category or sensitive personal data field",
+      "fix": "Confirm the purpose and legal basis (GDPR Art. 9 condition, explicit consent where required). Remove the field if not strictly needed; otherwise encrypt it, restrict access, and set a retention period. CPRA: honor \"limit the use of my sensitive personal information\".",
+      "refs": [
+        "GDPR Art. 9",
+        "GDPR Art. 5(1)(c)",
+        "CPRA sensitive personal information, Cal. Civ. Code 1798.121, 1798.140(ae)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-003",
+      "title": "Personal data in a URL or query string",
+      "severity": "medium",
+      "file": "frontend/src/services/diagnostics/diagnostics.test.js",
+      "line": 43,
+      "evidence": "for (let i = 0; i < 8; i++) await d.reportError(new Error('boom https://a.example/x?token=1'))",
+      "message": "Personal data in a URL or query string",
+      "fix": "Send personal data in POST bodies or headers. URLs end up in server logs, browser history, analytics, and Referer headers. Use opaque, expiring tokens when a link must identify a person.",
+      "refs": [
+        "GDPR Art. 5(1)(f)",
+        "GDPR Art. 32",
+        "OWASP: Information exposure through query strings"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-003",
+      "title": "Personal data in a URL or query string",
+      "severity": "medium",
+      "file": "frontend/src/services/diagnostics/sanitize.test.js",
+      "line": 7,
+      "evidence": "expect(cleanText('GET https://api.example/x?email=a@b.co 500', 500)).toBe('GET https://api.example/x 500')",
+      "message": "Personal data in a URL or query string",
+      "fix": "Send personal data in POST bodies or headers. URLs end up in server logs, browser history, analytics, and Referer headers. Use opaque, expiring tokens when a link must identify a person.",
+      "refs": [
+        "GDPR Art. 5(1)(f)",
+        "GDPR Art. 32",
+        "OWASP: Information exposure through query strings"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    }
+  ]
+}

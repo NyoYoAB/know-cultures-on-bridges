@@ -9,7 +9,7 @@
       "soThat": "every teammate builds on the same layout",
       "acceptance": [
         "Given a fresh clone, when I run `npm run setup` and `npm run dev`, then the backend answers `/health` and the Vite app opens, on Windows and on Linux.",
-        "Given production settings without `JWT_SECRET` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.",
+        "Given production settings without `JWT_SECRET_KEY` or `IDENTITY_PEPPER`, when the backend starts, then it refuses to start.",
         "Given the frontend, when I run `npm test`, then Vitest runs, and `npm run lint` and `npm run build` pass.",
         "Given the repository, when I search it, then no secret is committed and `.env.example` files have placeholders only."
       ],
@@ -28,7 +28,8 @@
         "fastapi-react-scaffold"
       ],
       "dependsOn": [],
-      "issue": null
+      "issue": 1,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/1"
     },
     {
       "id": "S-02",
@@ -54,7 +55,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 2,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/2"
     },
     {
       "id": "S-03",
@@ -84,7 +86,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 3,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/3"
     },
     {
       "id": "S-04",
@@ -120,7 +123,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 4,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/4"
     },
     {
       "id": "S-05",
@@ -133,7 +137,7 @@
         "Given a level with two blanks that put different letters in one cell, when the validator runs, then it fails and names the level, the blanks and the cell.",
         "Given a blank with 2 or 5 options, a duplicate option, an answer missing from the options, or a distractor of a different length, then the validator fails with a clear message.",
         "Given a crossing blank whose distractor matches the answer at every crossing cell, then the validator fails (FR-02).",
-        "Given a level 4 or later with no crossing or a disconnected crossing graph, then the validator fails.",
+        "Given any level with no crossing, or a level 4 or later with a disconnected crossing graph, then the validator fails.",
         "Given a missing CEFR tag, fact source or distractor explanation, then the validator fails.",
         "Given the 5 worlds, when world averages of blanks, grid area, sentence length or CEFR rank fall from one world to the next, then the validator fails (FR-08).",
         "Given `--release`, when any level has `review.status` other than `approved`, then the validator fails.",
@@ -156,7 +160,8 @@
       "dependsOn": [
         "S-04"
       ],
-      "issue": null
+      "issue": 5,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/5"
     },
     {
       "id": "S-06",
@@ -184,7 +189,8 @@
       "dependsOn": [
         "S-05"
       ],
-      "issue": null
+      "issue": 6,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/6"
     },
     {
       "id": "S-07",
@@ -210,7 +216,8 @@
         "S-02",
         "S-05"
       ],
-      "issue": null
+      "issue": 7,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/7"
     },
     {
       "id": "S-08",
@@ -237,7 +244,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 8,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/8"
     },
     {
       "id": "S-09",
@@ -248,7 +256,7 @@
       "soThat": "I learn words and grammar at my level while I cross the bridges",
       "acceptance": [
         "Given the 10 level files of world 1, when `npm run content:validate` runs, then it passes with no errors.",
-        "Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given world 1, when the levels are reviewed, then every level has a CEFR tag in the A1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.",
         "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
         "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
         "Given the review pack `content/review/w1.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
@@ -270,7 +278,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 9,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/9"
     },
     {
       "id": "S-10",
@@ -281,7 +290,7 @@
       "soThat": "I learn words and grammar at my level while I cross the bridges",
       "acceptance": [
         "Given the 10 level files of world 2, when `npm run content:validate` runs, then it passes with no errors.",
-        "Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given world 2, when the levels are reviewed, then every level has a CEFR tag in the A1 to A2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.",
         "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
         "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
         "Given the review pack `content/review/w2.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
@@ -303,7 +312,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 10,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/10"
     },
     {
       "id": "S-11",
@@ -314,7 +324,7 @@
       "soThat": "I learn words and grammar at my level while I cross the bridges",
       "acceptance": [
         "Given the 10 level files of world 3, when `npm run content:validate` runs, then it passes with no errors.",
-        "Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given world 3, when the levels are reviewed, then every level has a CEFR tag in the A2 to B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.",
         "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
         "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
         "Given the review pack `content/review/w3.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
@@ -336,7 +346,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 11,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/11"
     },
     {
       "id": "S-12",
@@ -347,7 +358,7 @@
       "soThat": "I learn words and grammar at my level while I cross the bridges",
       "acceptance": [
         "Given the 10 level files of world 4, when `npm run content:validate` runs, then it passes with no errors.",
-        "Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given world 4, when the levels are reviewed, then every level has a CEFR tag in the B1 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.",
         "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
         "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
         "Given the review pack `content/review/w4.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
@@ -369,7 +380,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 12,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/12"
     },
     {
       "id": "S-13",
@@ -380,7 +392,7 @@
       "soThat": "I learn words and grammar at my level while I cross the bridges",
       "acceptance": [
         "Given the 10 level files of world 5, when `npm run content:validate` runs, then it passes with no errors.",
-        "Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty does not fall from level 1 to level 10 (blanks, grid area, sentence length).",
+        "Given world 5, when the levels are reviewed, then every level has a CEFR tag in the B1 to B2 band and difficulty trends upward across the world: for blanks and grid area, the average of levels 6 to 10 is at least the average of levels 1 to 5, and no level has a grid area more than 15 cells larger than the next level; sentence length stays in the world band of the writing guide.",
         "Given each distractor, when it is reviewed, then it has a short, kind explanation of why it is wrong.",
         "Given each level, when it completes, then it has one cultural fact with a cited source, and the fact follows the world bible rules.",
         "Given the review pack `content/review/w5.md`, when the Organiser sends it to the user, then the user can approve or comment on each level, and approved levels get `review.status = approved`."
@@ -402,7 +414,8 @@
         "S-06",
         "S-08"
       ],
-      "issue": null
+      "issue": 13,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/13"
     },
     {
       "id": "S-14",
@@ -437,7 +450,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 14,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/14"
     },
     {
       "id": "S-15",
@@ -468,7 +482,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 15,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/15"
     },
     {
       "id": "S-16",
@@ -495,7 +510,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 16,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/16"
     },
     {
       "id": "S-17",
@@ -523,7 +539,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 17,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/17"
     },
     {
       "id": "S-18",
@@ -550,7 +567,8 @@
       "dependsOn": [
         "S-15"
       ],
-      "issue": null
+      "issue": 18,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/18"
     },
     {
       "id": "S-19",
@@ -583,7 +601,8 @@
         "S-17",
         "S-18"
       ],
-      "issue": null
+      "issue": 19,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/19"
     },
     {
       "id": "S-20",
@@ -613,7 +632,8 @@
       "dependsOn": [
         "S-19"
       ],
-      "issue": null
+      "issue": 20,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/20"
     },
     {
       "id": "S-21",
@@ -649,7 +669,8 @@
       "dependsOn": [
         "S-14"
       ],
-      "issue": null
+      "issue": 21,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/21"
     },
     {
       "id": "S-22",
@@ -676,7 +697,8 @@
       "dependsOn": [
         "S-08"
       ],
-      "issue": null
+      "issue": 22,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/22"
     },
     {
       "id": "S-23",
@@ -714,7 +736,8 @@
         "S-01",
         "S-14"
       ],
-      "issue": null
+      "issue": 23,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/23"
     },
     {
       "id": "S-24",
@@ -757,7 +780,8 @@
         "S-21",
         "S-23"
       ],
-      "issue": null
+      "issue": 24,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/24"
     },
     {
       "id": "S-25",
@@ -785,7 +809,8 @@
       "dependsOn": [
         "S-24"
       ],
-      "issue": null
+      "issue": 25,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/25"
     },
     {
       "id": "S-26",
@@ -812,7 +837,8 @@
         "S-24",
         "S-09"
       ],
-      "issue": null
+      "issue": 26,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/26"
     },
     {
       "id": "S-27",
@@ -840,7 +866,8 @@
         "S-22",
         "S-23"
       ],
-      "issue": null
+      "issue": 27,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/27"
     },
     {
       "id": "S-28",
@@ -868,7 +895,8 @@
       "dependsOn": [
         "S-23"
       ],
-      "issue": null
+      "issue": 28,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/28"
     },
     {
       "id": "S-29",
@@ -905,7 +933,8 @@
       "dependsOn": [
         "S-01"
       ],
-      "issue": null
+      "issue": 29,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/29"
     },
     {
       "id": "S-30",
@@ -937,7 +966,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 30,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/30"
     },
     {
       "id": "S-31",
@@ -971,7 +1001,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 31,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/31"
     },
     {
       "id": "S-32",
@@ -983,7 +1014,9 @@
       "acceptance": [
         "Given the Apple flow with `form_post`, when the callback arrives, then the state and nonce are checked and the `id_token` is verified against Apple public keys (cached).",
         "Given a successful sign-in, then the identity is stored only as an HMAC of the Apple subject and a JWT returns as in the Google flow.",
-        "Given a forged or expired `id_token`, then sign-in fails with fixed text."
+        "Given a forged or expired `id_token`, then sign-in fails with fixed text.",
+        "Given a user with an Apple identity deletes the account, then the app asks for a fresh Sign in with Apple; the server exchanges that authorization code (ES256 client secret), revokes the refresh token (or access token) at Apple, and deletes the account in the same request. No Apple token is stored.",
+        "Given the Apple revocation fails, then the account is still deleted and a PII-free warning is logged. Users without an Apple identity see no change."
       ],
       "requirements": [
         "FR-10",
@@ -994,7 +1027,9 @@
       "files": [
         "backend/app/routers/auth_apple.py",
         "backend/app/services/apple_auth.py",
-        "backend/tests/test_auth_apple.py"
+        "backend/tests/test_auth_apple.py",
+        "backend/app/routers/me.py",
+        "backend/tests/test_me_delete_apple.py"
       ],
       "skills": [
         "google-oauth-jwt-auth"
@@ -1002,7 +1037,8 @@
       "dependsOn": [
         "S-30"
       ],
-      "issue": null
+      "issue": 32,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/32"
     },
     {
       "id": "S-33",
@@ -1030,7 +1066,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 33,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/33"
     },
     {
       "id": "S-34",
@@ -1061,7 +1098,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 34,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/34"
     },
     {
       "id": "S-35",
@@ -1074,7 +1112,9 @@
         "Given any response, then security headers are set and OpenAPI docs are off in production.",
         "Given a body over 64 KB, then the API returns 413.",
         "Given a request from an origin not in the allow list (web origin, `capacitor://localhost`, `https://localhost`), then CORS blocks it.",
-        "Given every request model, then all strings and lists have maximum lengths."
+        "Given every request model, then all strings and lists have maximum lengths.",
+        "Given the sign-in routes (/api/auth/google, /api/auth/google/callback, and later Apple), when one IP calls them more than 30 times in 15 minutes, then the API returns 429 with Retry-After (uses services/rate_limit.py from S-31).",
+        "Given any log line (app, uvicorn, host), then it holds no OAuth code, state, nonce, token, or email address."
       ],
       "requirements": [
         "NFR-02"
@@ -1094,7 +1134,8 @@
         "S-33",
         "S-34"
       ],
-      "issue": null
+      "issue": 35,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/35"
     },
     {
       "id": "S-36",
@@ -1133,7 +1174,8 @@
         "S-31",
         "S-32"
       ],
-      "issue": null
+      "issue": 36,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/36"
     },
     {
       "id": "S-37",
@@ -1169,7 +1211,8 @@
         "S-36",
         "S-38"
       ],
-      "issue": null
+      "issue": 38,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/38"
     },
     {
       "id": "S-38",
@@ -1200,7 +1243,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 37,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/37"
     },
     {
       "id": "S-39",
@@ -1211,7 +1255,7 @@
       "soThat": "signed-in players can sync",
       "acceptance": [
         "Given the Blueprint, when it is applied, then the API starts on `$PORT`, the health check passes, and migrations run before start.",
-        "Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET` and `IDENTITY_PEPPER` are generated.",
+        "Given secrets, when they are set, then they are only in Render (names as in the architecture), and `JWT_SECRET_KEY` and `IDENTITY_PEPPER` are generated.",
         "Given a bad deploy, when rollback is needed, then the runbook in the PR says how to roll back the service."
       ],
       "requirements": [
@@ -1229,7 +1273,8 @@
       "dependsOn": [
         "S-29"
       ],
-      "issue": null
+      "issue": 39,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/39"
     },
     {
       "id": "S-40",
@@ -1260,7 +1305,8 @@
         "S-28",
         "S-35"
       ],
-      "issue": null
+      "issue": 40,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/40"
     },
     {
       "id": "S-41",
@@ -1292,7 +1338,8 @@
         "S-28",
         "S-36"
       ],
-      "issue": null
+      "issue": 41,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/41"
     },
     {
       "id": "S-42",
@@ -1324,7 +1371,8 @@
         "S-41",
         "S-38"
       ],
-      "issue": null
+      "issue": 42,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/42"
     },
     {
       "id": "S-43",
@@ -1361,7 +1409,8 @@
         "S-26",
         "S-36"
       ],
-      "issue": null
+      "issue": 43,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/43"
     },
     {
       "id": "S-44",
@@ -1395,7 +1444,8 @@
         "S-25",
         "S-37"
       ],
-      "issue": null
+      "issue": 44,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/44"
     },
     {
       "id": "S-45",
@@ -1425,7 +1475,8 @@
         "S-24",
         "S-41"
       ],
-      "issue": null
+      "issue": 45,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/45"
     },
     {
       "id": "S-46",
@@ -1455,7 +1506,8 @@
         "S-43",
         "S-44"
       ],
-      "issue": null
+      "issue": 46,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/46"
     },
     {
       "id": "S-47",
@@ -1484,7 +1536,8 @@
       "dependsOn": [
         "S-46"
       ],
-      "issue": null
+      "issue": 47,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/47"
     },
     {
       "id": "S-48",
@@ -1512,7 +1565,121 @@
         "S-47",
         "S-45"
       ],
-      "issue": null
+      "issue": 48,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/48"
+    },
+    {
+      "id": "S-49",
+      "title": "Polish the app shell: nav, world map cards, favicon, choice tray in view, scene loading",
+      "role": "ui",
+      "asA": "player",
+      "iWant": "a styled, complete interface on every page",
+      "soThat": "the game looks finished and I can answer without scrolling",
+      "acceptance": [
+        "Given any page, when it renders, then the top nav (Home, Worlds, Settings) uses the design tokens: spaced items, no default blue underline, a visible current-page state, focus ring at least 3:1, and targets at least 44 x 44 px.",
+        "Given /worlds, when it renders, then the level cards use the kit styles (locked, open, done with stars), and the \"Next\" action is a styled button or link, not a default underlined link.",
+        "Given any page, when it loads, then /favicon.ico does not return 404 and index.html has <link rel=\"icon\"> pointing to the existing PWA icons.",
+        "Given a 834 x 747 window (and 1280 x 800, 390 x 844), when /level/w1-l01 opens, then the choice tray is fully visible without scrolling, together with the compact layout from #99.",
+        "Given the first load of a level, when the scene canvas is not ready yet, then a loading indicator shows (and respects reduced motion) until the first frame is drawn.",
+        "Given a toast is shown, when focus moves to a control at the bottom of the page, then the fixed toast region never hides the focused element (WCAG 2.4.11; compliance KB-012)."
+      ],
+      "requirements": [
+        "NFR-04",
+        "NFR-10",
+        "FR-14"
+      ],
+      "files": [
+        "frontend/src/components/",
+        "frontend/src/styles/",
+        "frontend/index.html",
+        "frontend/public/",
+        "frontend/src/pages/WorldMapPage.jsx",
+        "frontend/src/features/level/"
+      ],
+      "skills": [
+        "color-contrast",
+        "keyboard-navigation",
+        "frontend-design:frontend-design"
+      ],
+      "dependsOn": [
+        "S-14"
+      ],
+      "issue": 112,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/112"
+    },
+    {
+      "id": "S-50",
+      "title": "Add a public web page for account deletion (Google Play) and the iOS privacy manifest",
+      "role": "react",
+      "asA": "Android or iOS player",
+      "iWant": "to find how to delete my account without installing the app, and an app that declares its data use",
+      "soThat": "my rights work from the web and the store reviews pass",
+      "acceptance": [
+        "Given /delete-account on the web, when anyone opens it without signing in, then it explains the in-app steps (Settings > Privacy and your data > Delete my account), offers Sign in then delete on the web, says what is deleted and what stays (device data, provider backups), and links to the privacy policy.",
+        "Given the route, then it is listed for the Google Play Data safety form in docs/delivery/deployment.md.",
+        "Given the iOS project, then frontend/ios/App/App/PrivacyInfo.xcprivacy declares no tracking, the collected data types and the required-reason APIs used by the Capacitor plugins.",
+        "Given compliance findings DD-009 and SDK-006, when the audit runs again, then they are no longer detected.",
+        "Given /accessibility on the web, when anyone opens it, then a short accessibility statement gives the target (WCAG 2.2 AA), the known limits, the date and the contact TODO(owner) marker, and it is linked from the settings and the legal links (compliance BI-007)."
+      ],
+      "requirements": [
+        "FR-10",
+        "NFR-03"
+      ],
+      "files": [
+        "frontend/src/pages/DeleteAccountPage.jsx",
+        "frontend/src/App.jsx",
+        "frontend/src/i18n/en.js",
+        "frontend/ios/App/App/PrivacyInfo.xcprivacy",
+        "docs/delivery/deployment.md",
+        "frontend/src/pages/AccessibilityPage.jsx"
+      ],
+      "skills": [
+        "data-deletion-privacy-rights",
+        "third-party-sdk-audit",
+        "capacitor-mobile-wrap"
+      ],
+      "dependsOn": [
+        "S-33"
+      ],
+      "issue": 114,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/114"
+    },
+    {
+      "id": "S-51",
+      "title": "Show the privacy policy and terms in the app from docs/legal",
+      "role": "react",
+      "asA": "player or store reviewer",
+      "iWant": "to read the real privacy policy and terms in the app and on the web",
+      "soThat": "the store listing has a working privacy policy URL and players know their rights",
+      "acceptance": [
+        "Given /privacy and /legal (terms), when they open, then they show the text of docs/legal/privacy-policy.md and docs/legal/terms.md, bundled at build time (no runtime fetch to another site), with headings, lists, tables and links readable at 200 % text size.",
+        "Given the policy markdown has HTML comments (source notes), then they are not shown.",
+        "Given the pages, then they link to /delete-account and /accessibility, and the settings and sign-in sheet links reach them.",
+        "Given the text changes in docs/legal, when the app is built again, then the pages show the new text with no code change.",
+        "Given a markdown renderer, then it is a small allow-listed renderer or a build-time conversion with no raw HTML injection (no dangerouslySetInnerHTML of unsanitised input), and the CSP needs no change."
+      ],
+      "requirements": [
+        "NFR-03",
+        "NFR-11"
+      ],
+      "files": [
+        "frontend/src/pages/PrivacyPage.jsx",
+        "frontend/src/pages/LegalPage.jsx",
+        "frontend/src/features/legal/",
+        "frontend/vite.config.js",
+        "frontend/src/i18n/en.js"
+      ],
+      "skills": [
+        "privacy-policy",
+        "terms-of-service",
+        "keyboard-navigation"
+      ],
+      "dependsOn": [
+        "S-38",
+        "S-50"
+      ],
+      "issue": 118,
+      "url": "https://github.com/NyoYoAB/know-cultures-on-bridges/issues/118"
     }
   ]
 }

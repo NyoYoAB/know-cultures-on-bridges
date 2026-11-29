@@ -9,3 +9,28 @@ __pycache__/
 *.log
 .DS_Store
 .claude/settings.local.json
+*.py[cod]
+*.egg-info/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage/
+htmlcov/
+.idea/
+.vscode/
+Thumbs.db
+kcb-dev.db
+
+# Local git worktrees (team rule: all worktrees live in .worktrees/<name>)
+.worktrees/
+
+# Signing material and store keys: never commit
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+keystore.properties

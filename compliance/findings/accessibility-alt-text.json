@@ -1,0 +1,49 @@
+{
+  "skill": "accessibility-alt-text",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:49.528Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2,
+    "info": 0,
+    "total": 2,
+    "needsHumanReview": 2
+  },
+  "findings": [
+    {
+      "skill": "accessibility-alt-text",
+      "rule": "ALT-006",
+      "title": "Inline SVG has no accessible name and is not hidden",
+      "severity": "low",
+      "file": "frontend/src/components/ui/Toggle.jsx",
+      "line": 36,
+      "evidence": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3.2\" strokeLinecap=\"round\"> {checked ? <path d=\"M5 12.5l5 5 9-10\" /> : <path d=\"M7 7l",
+      "message": "Inline SVG has no accessible name and is not hidden",
+      "fix": "If the SVG is decorative, add aria-hidden=\"true\" focusable=\"false\". If it carries meaning, add role=\"img\" and aria-label (or a <title>).",
+      "refs": [
+        "WCAG 2.2 SC 1.1.1"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "rule": "ALT-008",
+      "title": "Audio element needs a transcript",
+      "severity": "low",
+      "file": "frontend/tools/audio/preview.html",
+      "line": 34,
+      "evidence": ".map(([id, label]) => `<div class=\"row\"><span>${label}</span><audio controls loop preload=\"none\" src=\"${base}music-${id}.mp3\"></audio></div>`)",
+      "message": "Audio element needs a transcript",
+      "fix": "Give a text transcript next to the player, or link to one.",
+      "refs": [
+        "WCAG 2.2 SC 1.2.1"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    }
+  ]
+}

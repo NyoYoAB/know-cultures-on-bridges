@@ -1,0 +1,113 @@
+{
+  "id": "w1-l07",
+  "world": "w1",
+  "order": 7,
+  "cefr": "A1",
+  "title": "My Family",
+  "hints": 3,
+  "grid": {
+    "cols": 6,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "My {b1} has a baby girl.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s2",
+      "text": "My {b2} and I are twins.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s3",
+      "text": "We {b3} dinner at seven.",
+      "bridge": "moon-arch"
+    },
+    {
+      "id": "s4",
+      "text": "Our dog sleeps in the {b4}.",
+      "bridge": "moon-arch"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "aunt",
+      "dir": "down",
+      "row": 4,
+      "col": 3,
+      "options": [
+        "aunt",
+        "rain",
+        "blue"
+      ],
+      "explain": {
+        "rain": "Rain is water from the sky. Here we need a person.",
+        "blue": "Blue is a colour. Here we need a person."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "sister",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "sister",
+        "orange",
+        "listen"
+      ],
+      "explain": {
+        "orange": "An orange is a fruit. Here we need a person.",
+        "listen": "\"Listen\" is a verb. Here we need a person."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "have",
+      "dir": "across",
+      "row": 4,
+      "col": 2,
+      "options": [
+        "have",
+        "tree",
+        "blue"
+      ],
+      "explain": {
+        "tree": "A tree is a plant. Here we need a verb.",
+        "blue": "Blue is a colour. Here we need a verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "garden",
+      "dir": "down",
+      "row": 0,
+      "col": 5,
+      "options": [
+        "garden",
+        "yellow",
+        "listen"
+      ],
+      "explain": {
+        "yellow": "Yellow is a colour. Here we need a place.",
+        "listen": "\"Listen\" is a verb. Here we need a place."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Some bamboo plants can grow almost one metre in one day.",
+    "source": "Bamboo, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bamboo",
+    "quote": "Certain species of bamboo can grow 91 centimeters (36 inches) within a 24-hour period.",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-20"
+  }
+}

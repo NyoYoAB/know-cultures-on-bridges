@@ -1,0 +1,176 @@
+{
+  "id": "w5-l02",
+  "world": "w5",
+  "order": 2,
+  "cefr": "B1",
+  "title": "Roots That Become a Bridge",
+  "hints": 1,
+  "grid": {
+    "cols": 10,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "These bridges are not built; they are slowly {b1} from the roots of trees.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s2",
+      "text": "If the villagers stopped caring for the roots, the bridge would slowly {b2}.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s3",
+      "text": "It can take fifteen years {b3} a root bridge is strong enough to walk on.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s4",
+      "text": "Arjun's grandfather is the man who {b4} the young roots across the river.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s5",
+      "text": "Unlike wooden bridges, root bridges actually become {b5} as the years go by.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s6",
+      "text": "Visitors are asked not to {b6} the roots or carve their names on them.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s7",
+      "text": "The bridge is used by children who {b7} to school on the other side.",
+      "bridge": "living-root"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "grown",
+      "dir": "down",
+      "row": 2,
+      "col": 9,
+      "options": [
+        "grown",
+        "blown",
+        "shown"
+      ],
+      "explain": {
+        "blown": "The wind blows things. Roots are not blown into a bridge.",
+        "shown": "To show is to let people see. It does not explain how the bridge is made."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "disappear",
+      "dir": "across",
+      "row": 3,
+      "col": 1,
+      "options": [
+        "disappear",
+        "disrepair",
+        "dissolved"
+      ],
+      "explain": {
+        "disrepair": "\"Disrepair\" is a noun. After \"would slowly\" we need a verb.",
+        "dissolved": "After \"would\" we use the base form, not the past."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "before",
+      "dir": "down",
+      "row": 2,
+      "col": 7,
+      "options": [
+        "before",
+        "unless",
+        "during"
+      ],
+      "explain": {
+        "unless": "\"Unless\" means \"if not\". It does not fit with \"fifteen years\".",
+        "during": "\"During\" is followed by a noun, not by a full sentence."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "guided",
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "guided",
+        "guests",
+        "guitar"
+      ],
+      "explain": {
+        "guests": "\"Guests\" is a noun. After \"who\" we need a verb.",
+        "guitar": "A guitar is a musical instrument. We need a verb here."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "stronger",
+      "dir": "across",
+      "row": 7,
+      "col": 1,
+      "options": [
+        "stronger",
+        "strongly",
+        "shortest"
+      ],
+      "explain": {
+        "strongly": "\"Strongly\" is an adverb. After \"become\" we need an adjective.",
+        "shortest": "We need a comparative to show change over time, not a superlative."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "damage",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "damage",
+        "manage",
+        "garage"
+      ],
+      "explain": {
+        "manage": "To manage is to control or organise. Visitors must not hurt the roots.",
+        "garage": "A garage is a place for cars. We need a verb here."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "travel",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "travel",
+        "trains",
+        "tracks"
+      ],
+      "explain": {
+        "trains": "With \"children\" we do not add -s to the verb.",
+        "tracks": "\"Tracks\" is a noun here. After \"who\" we need a verb."
+      }
+    }
+  ],
+  "fact": {
+    "text": "In Meghalaya, India, some bridges are grown from the living roots of trees.",
+    "source": "Living root bridge, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Living_root_bridge",
+    "quote": "in which rivers are spanned by bridges formed out of the roots of ficus plants",
+    "status": "verified",
+    "checked": "2026-11-22"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

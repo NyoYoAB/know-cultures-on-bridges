@@ -1,0 +1,2725 @@
+{
+  "tool": "production-compliance-audit",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:49.863Z",
+  "durationMs": 1879,
+  "profile": {
+    "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+    "generatedAt": "2026-11-24T06:40:48.420Z",
+    "fileCount": 519,
+    "stacks": [
+      "Android",
+      "Capacitor",
+      "FastAPI",
+      "PixiJS",
+      "React",
+      "iOS native"
+    ],
+    "platforms": {
+      "web": true,
+      "mobile": true,
+      "desktop": false,
+      "api": true,
+      "game": true,
+      "ui": true
+    },
+    "signals": {
+      "payments": false,
+      "subscriptions": true,
+      "analytics": false,
+      "ads": false,
+      "auth": true,
+      "email": true,
+      "sms": true,
+      "forms": true,
+      "ugcReviews": true,
+      "children": true,
+      "ai": true,
+      "location": true,
+      "uploads": true,
+      "cookies": false,
+      "marketingClaims": true
+    },
+    "evidence": {
+      "subscriptions": [
+        "frontend/src/utils/api.js:7",
+        "frontend/src/utils/api.js:42"
+      ],
+      "auth": [
+        ".github/workflows/mobile.yml:158",
+        "backend/app/config.py:20",
+        "backend/app/config.py:54"
+      ],
+      "email": [
+        "backend/app/config.py:47",
+        "backend/app/config.py:127",
+        "backend/app/config.py:128"
+      ],
+      "sms": [
+        "frontend/ios/App/App/AppDelegate.swift:15"
+      ],
+      "forms": [
+        "frontend/src/components/ui/Slider.jsx:18",
+        "frontend/src/features/account/SignInSheet.jsx:93",
+        "frontend/src/features/account/SignInSheet.jsx:96"
+      ],
+      "ugcReviews": [
+        "docs/delivery/state.json:19",
+        "frontend/src/components/game/labels.js:44",
+        "frontend/src/components/ui/Stars.jsx:2"
+      ],
+      "children": [
+        "content/worlds/w1/w1-l01.json:43",
+        "frontend/src/assets/audio/audio-manifest.json:41",
+        "frontend/tools/audio/music.mjs:3"
+      ],
+      "ai": [
+        "docs/delivery/state.json:13"
+      ],
+      "location": [
+        "frontend/vercel.json:17"
+      ],
+      "uploads": [
+        ".github/workflows/ci.yml:111",
+        ".github/workflows/mobile.yml:3",
+        ".github/workflows/mobile.yml:5"
+      ],
+      "marketingClaims": [
+        "content/tools/layout.mjs:138",
+        "content/tools/layout.mjs:142",
+        "content/tools/layout.mjs:144"
+      ]
+    },
+    "jurisdictionHints": {
+      "locales": [
+        "en"
+      ],
+      "currencies": [
+        "USD"
+      ]
+    },
+    "note": "Signals are heuristic. Confirm business model, target audience, and target markets with the owner before you rely on them."
+  },
+  "applicability": [
+    {
+      "skill": "business-information",
+      "area": "Business and legal",
+      "phase": 1,
+      "status": "applies",
+      "reason": "the product has a user-facing surface",
+      "installed": true
+    },
+    {
+      "skill": "data-minimization",
+      "area": "Privacy",
+      "phase": 1,
+      "status": "applies",
+      "reason": "personal data is collected",
+      "installed": true
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "area": "Privacy and security",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product has dependencies",
+      "installed": true
+    },
+    {
+      "skill": "asset-licensing",
+      "area": "Intellectual property",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product ships code and usually fonts or media",
+      "installed": true
+    },
+    {
+      "skill": "claims-verification",
+      "area": "Consumer protection",
+      "phase": 1,
+      "status": "applies",
+      "reason": "marketing claims detected",
+      "installed": true
+    },
+    {
+      "skill": "cookie-consent",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "not-detected",
+      "reason": "no trackers detected",
+      "installed": true
+    },
+    {
+      "skill": "form-consent",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "applies",
+      "reason": "forms detected",
+      "installed": true
+    },
+    {
+      "skill": "unsubscribe-mechanism",
+      "area": "Privacy and marketing",
+      "phase": 2,
+      "status": "applies",
+      "reason": "email or SMS sending detected",
+      "installed": true
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "applies",
+      "reason": "accounts detected",
+      "installed": true
+    },
+    {
+      "skill": "childrens-privacy-age-consent",
+      "area": "Privacy and safety",
+      "phase": 2,
+      "status": "applies",
+      "reason": "child-directed signals detected",
+      "installed": true
+    },
+    {
+      "skill": "dark-pattern-prevention",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "pricing-transparency",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "payments or subscriptions detected",
+      "installed": true
+    },
+    {
+      "skill": "review-authenticity",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "reviews, ratings, or testimonials detected",
+      "installed": true
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "color-contrast",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "keyboard-navigation",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "web or desktop UI detected",
+      "installed": true
+    },
+    {
+      "skill": "cookie-policy",
+      "area": "Privacy documents",
+      "phase": 5,
+      "status": "confirm",
+      "reason": "check for cookies and storage at runtime",
+      "installed": true
+    },
+    {
+      "skill": "privacy-policy",
+      "area": "Privacy documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "personal data processing detected",
+      "installed": true
+    },
+    {
+      "skill": "terms-of-service",
+      "area": "Legal documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "accounts, payments, user content, AI, or an API detected",
+      "installed": true
+    },
+    {
+      "skill": "refund-policy",
+      "area": "Consumer protection documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "payments detected",
+      "installed": true
+    }
+  ],
+  "skills": [
+    {
+      "skill": "business-information",
+      "phase": 1,
+      "status": "applies",
+      "reason": "the product has a user-facing surface",
+      "ran": true,
+      "ms": 48,
+      "rules": 7,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 1
+      }
+    },
+    {
+      "skill": "data-minimization",
+      "phase": 1,
+      "status": "applies",
+      "reason": "personal data is collected",
+      "ran": true,
+      "ms": 73,
+      "rules": 13,
+      "summary": {
+        "critical": 5,
+        "high": 4,
+        "medium": 2,
+        "low": 0,
+        "info": 0,
+        "total": 11,
+        "needsHumanReview": 7
+      }
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product has dependencies",
+      "ran": true,
+      "ms": 400,
+      "rules": 8,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0,
+        "total": 2,
+        "needsHumanReview": 2
+      }
+    },
+    {
+      "skill": "asset-licensing",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product ships code and usually fonts or media",
+      "ran": true,
+      "ms": 89,
+      "rules": 9,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "info": 0,
+        "total": 2,
+        "needsHumanReview": 2
+      }
+    },
+    {
+      "skill": "claims-verification",
+      "phase": 1,
+      "status": "applies",
+      "reason": "marketing claims detected",
+      "ran": true,
+      "ms": 88,
+      "rules": 12,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 41,
+        "low": 0,
+        "info": 0,
+        "total": 41,
+        "needsHumanReview": 41
+      }
+    },
+    {
+      "skill": "cookie-consent",
+      "phase": 2,
+      "status": "not-detected",
+      "reason": "no trackers detected",
+      "ran": false,
+      "skippedReason": "not detected (use --all to run)"
+    },
+    {
+      "skill": "form-consent",
+      "phase": 2,
+      "status": "applies",
+      "reason": "forms detected",
+      "ran": true,
+      "ms": 20,
+      "rules": 10,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "info": 0,
+        "total": 4,
+        "needsHumanReview": 4
+      }
+    },
+    {
+      "skill": "unsubscribe-mechanism",
+      "phase": 2,
+      "status": "applies",
+      "reason": "email or SMS sending detected",
+      "ran": true,
+      "ms": 56,
+      "rules": 9,
+      "summary": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 0
+      }
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "phase": 2,
+      "status": "applies",
+      "reason": "accounts detected",
+      "ran": true,
+      "ms": 45,
+      "rules": 9,
+      "summary": {
+        "critical": 0,
+        "high": 2,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "total": 3,
+        "needsHumanReview": 3
+      }
+    },
+    {
+      "skill": "childrens-privacy-age-consent",
+      "phase": 2,
+      "status": "applies",
+      "reason": "child-directed signals detected",
+      "ran": true,
+      "ms": 20,
+      "rules": 8,
+      "summary": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 1
+      }
+    },
+    {
+      "skill": "dark-pattern-prevention",
+      "phase": 3,
+      "status": "applies",
+      "reason": "user interface detected",
+      "ran": true,
+      "ms": 64,
+      "rules": 12,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 1
+      }
+    },
+    {
+      "skill": "pricing-transparency",
+      "phase": 3,
+      "status": "applies",
+      "reason": "payments or subscriptions detected",
+      "ran": true,
+      "ms": 60,
+      "rules": 10,
+      "summary": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "info": 0,
+        "total": 2,
+        "needsHumanReview": 2
+      }
+    },
+    {
+      "skill": "review-authenticity",
+      "phase": 3,
+      "status": "applies",
+      "reason": "reviews, ratings, or testimonials detected",
+      "ran": true,
+      "ms": 51,
+      "rules": 10,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "total": 0,
+        "needsHumanReview": 0
+      }
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "ran": true,
+      "ms": 12,
+      "rules": 12,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "info": 0,
+        "total": 2,
+        "needsHumanReview": 2
+      }
+    },
+    {
+      "skill": "color-contrast",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "ran": true,
+      "ms": 40,
+      "rules": 6,
+      "summary": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 0
+      }
+    },
+    {
+      "skill": "keyboard-navigation",
+      "phase": 4,
+      "status": "applies",
+      "reason": "web or desktop UI detected",
+      "ran": true,
+      "ms": 15,
+      "rules": 13,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 1
+      }
+    },
+    {
+      "skill": "cookie-policy",
+      "phase": 5,
+      "status": "confirm",
+      "reason": "check for cookies and storage at runtime",
+      "ran": true,
+      "ms": 198,
+      "rules": 6,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 1,
+        "info": 0,
+        "total": 1,
+        "needsHumanReview": 0
+      }
+    },
+    {
+      "skill": "privacy-policy",
+      "phase": 5,
+      "status": "applies",
+      "reason": "personal data processing detected",
+      "ran": true,
+      "ms": 8,
+      "rules": 7,
+      "summary": {
+        "critical": 0,
+        "high": 20,
+        "medium": 15,
+        "low": 0,
+        "info": 0,
+        "total": 35,
+        "needsHumanReview": 17
+      }
+    },
+    {
+      "skill": "terms-of-service",
+      "phase": 5,
+      "status": "applies",
+      "reason": "accounts, payments, user content, AI, or an API detected",
+      "ran": true,
+      "ms": 14,
+      "rules": 7,
+      "summary": {
+        "critical": 0,
+        "high": 10,
+        "medium": 4,
+        "low": 1,
+        "info": 0,
+        "total": 15,
+        "needsHumanReview": 5
+      }
+    },
+    {
+      "skill": "refund-policy",
+      "phase": 5,
+      "status": "applies",
+      "reason": "payments detected",
+      "ran": true,
+      "ms": 20,
+      "rules": 9,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "info": 0,
+        "total": 0,
+        "needsHumanReview": 0
+      }
+    }
+  ],
+  "summary": {
+    "critical": 5,
+    "high": 40,
+    "medium": 70,
+    "low": 9,
+    "info": 0,
+    "total": 124,
+    "needsHumanReview": 89
+  },
+  "findings": [
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/camera.js",
+      "line": 6,
+      "evidence": "/** How far the camera can move, in design px. A layer with speed s moves s * SPAN across the full pan. */",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/engine-logic.test.js",
+      "line": 87,
+      "evidence": "it('snaps in reduced motion and stops a running pan when it turns on', () => {",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/engine/engine.js",
+      "line": 353,
+      "evidence": "* Frame anchors: pan the camera so the sentence and the listed anchor IDs are all inside the view.",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 77,
+      "evidence": "<button onClick={run('Pan right', (e) => e.panTo(1))}>Pan right</button>",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-007",
+      "title": "Raw payment card data handled by the application",
+      "severity": "critical",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 78,
+      "evidence": "<button onClick={run('Pan left', (e) => e.panTo(0))}>Pan left</button>",
+      "message": "Raw payment card data handled by the application",
+      "fix": "Never store or log full card numbers or security codes. Use the payment provider's hosted fields or checkout so card data never touches your servers (keeps PCI DSS scope minimal). Store only provider tokens and last-4 digits.",
+      "refs": [
+        "PCI DSS v4.0.1 Req. 3.3–3.5",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "childrens-privacy-age-consent",
+      "rule": "CH-007",
+      "title": "Precise geolocation in a product with child signals",
+      "severity": "high",
+      "file": null,
+      "line": null,
+      "evidence": "location: frontend/vercel.json:17",
+      "message": "Precise geolocation in a product with child signals",
+      "fix": "Keep geolocation off by default for children, show an obvious sign when location is tracked, and revert to off after each session (AADC standard 10). Precise geolocation is personal information under COPPA.",
+      "refs": [
+        "UK ICO Age Appropriate Design Code (Children's Code) standard 10",
+        "COPPA Rule, 16 CFR Part 312 (amended 2025) §312.2 (personal information)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "color-contrast",
+      "rule": "CC-002",
+      "title": "Inline style fails WCAG AA contrast",
+      "severity": "high",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 100,
+      "evidence": "#fff on rgb(0 0 0 / 0.35) over #fbf6ec = 2.61:1, needs 4.5:1",
+      "message": "Inline style fails WCAG AA contrast",
+      "fix": "Move the colors to design tokens that pass, or change them to reach 4.5:1 (3:1 for large text).",
+      "refs": [
+        "WCAG 2.2 SC 1.4.3"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-004",
+      "title": "Deletion does not reach processors and third-party services",
+      "severity": "high",
+      "file": "backend/app/config.py",
+      "line": 58,
+      "evidence": "deletion found; vendors in code (e.g. email_provider: str = \"console\" # console | resend) without vendor deletion calls",
+      "message": "Deletion does not reach processors and third-party services",
+      "fix": "On deletion, also delete or request deletion at each processor holding the user's data (payment customer, email/CRM contact, analytics user, support tickets, file storage, search index, AI vendor logs). Use templates/deletion-orchestrator.mjs to register one step per system.",
+      "refs": [
+        "GDPR Art. 17(1), 19, 28(3)(g)",
+        "CCPA/CPRA Cal. Civ. Code 1798.100–1798.130; CCPA Regulations 11 CCR 7020–7028 1798.105(c) (notify service providers and contractors)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-009",
+      "title": "Android app without a web account-deletion URL",
+      "severity": "high",
+      "file": null,
+      "line": null,
+      "evidence": "Android app with accounts; no deletion web page or route found",
+      "message": "Android app without a web account-deletion URL",
+      "fix": "Google Play requires a web link where users can request account and data deletion without reinstalling the app, declared in the Data safety form. Publish a page (for example /delete-account) that explains the steps and data retained.",
+      "refs": [
+        "Google Play User Data policy: account deletion (web resource requirement)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-001",
+      "title": "Special-category or sensitive personal data field",
+      "severity": "high",
+      "file": "frontend/src/features/level/LevelPlay.jsx",
+      "line": 166,
+      "evidence": "Promise.race([done, new Promise((r) => setTimeout(r, lastOfWorld ? 7000 : lift ? 5000 : 1600))]).then(() => setResultEventId(event.id))",
+      "message": "Special-category or sensitive personal data field",
+      "fix": "Confirm the purpose and legal basis (GDPR Art. 9 condition, explicit consent where required). Remove the field if not strictly needed; otherwise encrypt it, restrict access, and set a retention period. CPRA: honor \"limit the use of my sensitive personal information\".",
+      "refs": [
+        "GDPR Art. 9",
+        "GDPR Art. 5(1)(c)",
+        "CPRA sensitive personal information, Cal. Civ. Code 1798.121, 1798.140(ae)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-001",
+      "title": "Special-category or sensitive personal data field",
+      "severity": "high",
+      "file": "frontend/src/scene/bridges/draw-more.js",
+      "line": 2,
+      "evidence": "// Shapes are abstract: no real landmark, flag or religious symbol (art rule in the world bible).",
+      "message": "Special-category or sensitive personal data field",
+      "fix": "Confirm the purpose and legal basis (GDPR Art. 9 condition, explicit consent where required). Remove the field if not strictly needed; otherwise encrypt it, restrict access, and set a retention period. CPRA: honor \"limit the use of my sensitive personal information\".",
+      "refs": [
+        "GDPR Art. 9",
+        "GDPR Art. 5(1)(c)",
+        "CPRA sensitive personal information, Cal. Civ. Code 1798.121, 1798.140(ae)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-002",
+      "title": "Personal data or secrets written to logs",
+      "severity": "high",
+      "file": "backend/app/routers/auth_apple.py",
+      "line": 234,
+      "evidence": "logger.warning(\"Apple token revocation failed (%s); account deleted anyway\", reason)",
+      "message": "Personal data or secrets written to logs",
+      "fix": "Log identifiers (user ID, request ID), not content. Add a redaction layer for known keys (password, token, authorization, email, phone). Never log full request bodies or headers in production.",
+      "refs": [
+        "GDPR Art. 5(1)(c),(f)",
+        "GDPR Art. 32",
+        "OWASP Logging Cheat Sheet"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-002",
+      "title": "Personal data or secrets written to logs",
+      "severity": "high",
+      "file": "backend/app/routers/me.py",
+      "line": 100,
+      "evidence": "log.warning(\"Apple token not revoked: the player skipped the re-confirm step\")",
+      "message": "Personal data or secrets written to logs",
+      "fix": "Log identifiers (user ID, request ID), not content. Add a redaction layer for known keys (password, token, authorization, email, phone). Never log full request bodies or headers in production.",
+      "refs": [
+        "GDPR Art. 5(1)(c),(f)",
+        "GDPR Art. 32",
+        "OWASP Logging Cheat Sheet"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "pricing-transparency",
+      "rule": "PT-001",
+      "title": "Free trial without renewal price and timing nearby (if it converts to paid automatically)",
+      "severity": "high",
+      "file": "docs/delivery/skills-catalog.md",
+      "line": 42,
+      "evidence": "| `stripe-subscription-billing` | user | Add a Stripe subscription to a FastAPI and React app, with a free trial that needs no card, Stripe Checkout, the Customer Portal, a signed ",
+      "message": "Free trial without renewal price and timing nearby (if it converts to paid automatically)",
+      "fix": "First confirm whether the trial converts to a paid plan automatically. If it does, next to the trial offer state the price after the trial, the billing interval, when the first charge happens, and how to cancel.",
+      "refs": [
+        "US ROSCA 15 U.S.C. 8403",
+        "California Automatic Renewal Law (Bus. & Prof. Code 17600 ff.)",
+        "EU Consumer Rights Directive 2011/83/EU Art. 6(1)(e),(o)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 3,
+      "evidence": "**DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 6,
+      "evidence": "ADR-0008 (diagnostics), backend/app (code), docs/store/privacy-labels.md. Every \"TODO(owner)\" marker blocks",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 11,
+      "evidence": "- **Who we are:** [TODO(owner): legal name of the person or company that runs the game], [TODO(owner): postal address].",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 15,
+      "evidence": "- **Your choices:** play without an account; use **Download my data** or **Delete my account** in the app settings; turn diagnostics on or off in the privacy settings. Contact: [TO",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 19,
+      "evidence": "[TODO(owner): legal name] (\"we\", \"us\") is responsible for your personal data when you use Know Cultures on Bridges on the web ([TODO(owner): web address]), on iOS, and on Android.",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 21,
+      "evidence": "Contact: [TODO(owner): privacy contact email], [TODO(owner): postal address].",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 56,
+      "evidence": "- Our hosting providers (section 5) keep their own technical request logs to run and protect their service, for the period set by each provider. [TODO(owner): confirm the log reten",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 84,
+      "evidence": "| [TODO(owner): email provider, planned Resend, Inc.] (email delivery) | Sends the sign-in code email. Only used when email sign-in is turned on. | [TODO(owner): location of the em",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 86,
+      "evidence": "[TODO(owner): if the database moves from Render Postgres to another provider (for example Neon), name it here before the move.]",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 96,
+      "evidence": "Some service providers in section 5 are companies in the USA. Data can therefore be processed outside the EEA and the UK. We protect these transfers with [TODO(owner): transfer mec",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 100,
+      "evidence": "You can ask to access, correct, export, or delete your data, to restrict its use, and to object to processing based on legitimate interests. Where we use consent (diagnostics), you",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 108,
+      "evidence": "- **Anything else:** email [TODO(owner): privacy contact email]. We may ask you to sign in, to confirm that the account is yours. We answer within one month (GDPR) or 45 days (US s",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 116,
+      "evidence": "| Account, identity hashes, progress | Until you delete your account. [TODO(owner): decide if accounts with no sign-in for 24 months are deleted automatically] |",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 120,
+      "evidence": "| Database backups | Deleted data can stay in the hosting provider's backups until they expire. [TODO(owner): backup period of the chosen database plan] |",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 136,
+      "evidence": "All connections use HTTPS. We store sign-in identities only as keyed hashes. Sign-in tokens expire after 30 days. Our API limits repeated tries and keeps sign-in codes, tokens, and",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 140,
+      "evidence": "Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. ",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 142,
+      "evidence": "[TODO(owner): legal review - confirm the approach for countries where the age of digital consent is above 13 (up to 16 in some EU countries). Sign-in uses contract, not consent, as",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-004",
+      "title": "Unresolved placeholder or TODO in the privacy policy",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 150,
+      "evidence": "[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): privacy contact email]",
+      "message": "Unresolved placeholder or TODO in the privacy policy",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "GDPR Art. 12(1) (clear and plain language)"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-005",
+      "title": "Code processes data the privacy policy does not mention",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "SMS / phone: code evidence frontend/ios/App/App/AppDelegate.swift:15",
+      "message": "Code processes data the privacy policy does not mention",
+      "fix": "Describe the processing (purpose, data, recipients, legal basis) in the policy, or stop the processing. Check the vendor inventory for names.",
+      "refs": [
+        "GDPR Art. 5(1)(a)",
+        "GDPR Art. 13(1)(c),(e)",
+        "FTC Act Section 5 (privacy promises must be true)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-005",
+      "title": "Code processes data the privacy policy does not mention",
+      "severity": "high",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 1,
+      "evidence": "AI providers / automated processing: code evidence docs/delivery/state.json:13",
+      "message": "Code processes data the privacy policy does not mention",
+      "fix": "Describe the processing (purpose, data, recipients, legal basis) in the policy, or stop the processing. Check the vendor inventory for names.",
+      "refs": [
+        "GDPR Art. 5(1)(a)",
+        "GDPR Art. 13(1)(c),(e)",
+        "FTC Act Section 5 (privacy promises must be true)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 3,
+      "evidence": "**DRAFT - [LEGAL REVIEW REQUIRED]** · Last updated: 2026-11-23",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 5,
+      "evidence": "<!-- Every \"TODO(owner)\" marker blocks the release check (npm run legal:check). -->",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 7,
+      "evidence": "These terms apply when you play Know Cultures on Bridges (\"the game\") on the web, on iOS, or on Android. The game is run by [TODO(owner): legal name] (\"we\", \"us\"), [TODO(owner): po",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 31,
+      "evidence": "The game teaches English with sentences, word lists, facts about cultures and bridges, pictures, music, and sounds. Each level names the source of its cultural fact. We check the f",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 33,
+      "evidence": "**Licence to you:** [TODO(owner): choose the licence for the game content. Proposal: we give you a personal, non-exclusive, non-transferable licence to use the game and its content",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 35,
+      "evidence": "Some pictures, sounds, music, and fonts come from other creators under their own licences (for example CC0 or the SIL Open Font License). [TODO(owner): decide where players can see",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 51,
+      "evidence": "We work to keep the game available, but we do not promise that it is always available or free of errors. Guest progress is stored only on your device; clearing your browser data or",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 55,
+      "evidence": "The game is free and provided \"as is\", to the extent the law permits. Nothing in these terms limits rights that you have under the consumer law of your country and that cannot be e",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 63,
+      "evidence": "[TODO(owner): governing law and courts, for example the law of the country where the operator lives. Consumers keep the protection of the mandatory law of their country of residenc",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-004",
+      "title": "Unresolved placeholder or TODO in the terms",
+      "severity": "high",
+      "file": "docs/legal/terms.md",
+      "line": 71,
+      "evidence": "[TODO(owner): legal name] · [TODO(owner): postal address] · [TODO(owner): contact email]",
+      "message": "Unresolved placeholder or TODO in the terms",
+      "fix": "Replace with confirmed facts or remove the sentence before publishing.",
+      "refs": [
+        "EU E-Commerce Directive Art. 10"
+      ],
+      "needsHumanReview": false,
+      "confidence": "high"
+    },
+    {
+      "skill": "unsubscribe-mechanism",
+      "rule": "UN-002",
+      "title": "List-Unsubscribe without one-click List-Unsubscribe-Post",
+      "severity": "high",
+      "file": "docs/delivery/skills-catalog.md",
+      "line": 46,
+      "evidence": "| `unsubscribe-mechanism` | user | Implement easy, immediate, and reliable opt-out for marketing email, newsletters, SMS, and push notifications — visible unsubscribe links, RFC 80",
+      "message": "List-Unsubscribe without one-click List-Unsubscribe-Post",
+      "fix": "Add \"List-Unsubscribe-Post: List-Unsubscribe=One-Click\" and accept a POST to the unsubscribe URL that unsubscribes without login or further steps (RFC 8058). The URL must carry a signed token.",
+      "refs": [
+        "RFC 8058",
+        "Google and Yahoo bulk sender requirements (2024): one-click unsubscribe, honored within 2 days"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "content/bible/worlds.md",
+      "line": 73,
+      "evidence": "3. **Small and kind.** One or two short sentences at the level's CEFR. No ranking of cultures (\"the best\", \"the most primitive\"), no \"all people in X do Y\".",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/adr/0007-audio-and-on-device-tts.md",
+      "line": 13,
+      "evidence": "- Web and iOS: Web Speech API (`speechSynthesis`) with the best available `en-*` voice (prefer enhanced `en-GB` or `en-US` voices).",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 487,
+      "evidence": "| On-device TTS voice quality varies | Weak pronunciation on some devices | Pick the best English voice available; show the sentence text always; test on reference devices |",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 104,
+      "evidence": "\"Given 0 mistakes and 0 hints, then 3 stars; 1 or 2 (mistakes + hints), then 2 stars; more, then 1 star; and a replay keeps the best stars.\",",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 853,
+      "evidence": "\"Given a completed sentence, when the player taps the speak control, then the sentence is spoken with the best English voice on the device (Web Speech on web and iOS, the TTS plugi",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 156,
+      "evidence": "- [ ] Given 0 mistakes and 0 hints, then 3 stars; 1 or 2 (mistakes + hints), then 2 stars; more, then 1 star; and a replay keeps the best stars.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 561,
+      "evidence": "- [ ] Given a completed sentence, when the player taps the speak control, then the sentence is spoken with the best English voice on the device (Web Speech on web and iOS, the TTS ",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 78,
+      "evidence": "- Given a replay with a better result, when the level completes, then the best star count is kept.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 40,
+      "evidence": "| Game progress | When the app syncs | The best stars for each level, the date you first completed it, and whether you finished the tutorial. |",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-003",
+      "title": "Superlative or comparative claim",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 23,
+      "evidence": "- \"Fluent in X days\", test scores, \"proven\", \"best\", \"number one\", or any result promise.",
+      "message": "Superlative or comparative claim",
+      "fix": "Keep objective proof (independent benchmark, market data with date and source, price comparison method) or rephrase as opinion that is clearly puffery. Comparative claims must be verifiable.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Art. 6–7, 12",
+        "EU Comparative Advertising Directive 2006/114/EC Art. 4"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/adr/0008-first-party-opt-in-diagnostics.md",
+      "line": 7,
+      "evidence": "Analytics must be anonymous and opt-in (NFR-03). Crash and error reporting is needed (NFR-08). Players are 13+.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 386,
+      "evidence": "- Consent: diagnostics are off by default; the player opts in on a settings screen with \"Allow\" and \"No thanks\" equally visible (`cookie-consent`, `form-consent`). The app sets no ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/architecture.md",
+      "line": 387,
+      "evidence": "- Age: 13+ stated at first launch and in the terms (`childrens-privacy-age-consent`); no ads, no behavioural tracking, no social features.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1053,
+      "evidence": "\"Given deletion, when the logs are checked, then a deletion record has no personal data.\"",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1077,
+      "evidence": "\"iWant\": \"anonymous daily counts and scrubbed error reports from players who opt in\",",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.json",
+      "line": 1226,
+      "evidence": "\"Given the terms, then they state the 13+ age rule, free use with no ads, and the content licence.\",",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 665,
+      "evidence": "- [ ] Given deletion, when the logs are checked, then a deletion record has no personal data.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 669,
+      "evidence": "**As a** product team, **I want** anonymous daily counts and scrubbed error reports from players who opt in, **so that** we find hard levels and bugs without tracking anyone.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/plan.md",
+      "line": 751,
+      "evidence": "- [ ] Given the terms, then they state the 13+ age rule, free use with no ads, and the content licence.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 161,
+      "evidence": "| NFR-03 | Privacy | Minimum data: only optional sign-in identity and progress. Analytics are anonymous and opt-in with consent (GDPR-style). Account deletion removes server data. ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 173,
+      "evidence": "- In: FR-01 to FR-17, about 5 worlds and about 50 levels, A1 to B2, web plus iOS and Android, 2.5D visuals, music, effects and pronunciation, guest play with optional sign-in, free",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 176,
+      "evidence": "- Payments, subscriptions, ads (user chose free, no ads).",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 198,
+      "evidence": "| A10 Analytics are anonymous and opt-in, GDPR-style consent. | User |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/requirements.md",
+      "line": 231,
+      "evidence": "- Q7 Business: \"Free, no ads (Recommended)\"",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/delivery/test-plan.md",
+      "line": 108,
+      "evidence": "| NFR-03 | Diagnostics off by default and sent only after consent; export returns all user data; delete removes all rows; no email stored; no cookies except OAuth state | A, E |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/age-notice.md",
+      "line": 18,
+      "evidence": "Guest play collects no personal data, has no ads, no chat, and no user-generated content. Sign-in is optional and keeps only a keyed hash of the identity and level stars. The game ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 12,
+      "evidence": "- **What we collect:** nothing, if you play as a guest. If you sign in: a keyed hash of your sign-in identity and your level stars. If you allow diagnostics: anonymous daily counts",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 14,
+      "evidence": "- **Who we share it with:** only service providers that run the game for us (hosting, database, sign-in email). We do not sell your data. The game shows no ads and does not track y",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 92,
+      "evidence": "We do not sell personal information, and we do not share it for cross-context behavioural advertising.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 102,
+      "evidence": "California and other US state residents have similar rights: to know, delete, and correct personal information. We do not discriminate against you for using these rights: you get t",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/privacy-policy.md",
+      "line": 140,
+      "evidence": "Know Cultures on Bridges is for players aged 13 and over. The sign-in screen and the terms say that the game is for players aged 13 and over. Guest play collects no personal data. ",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 15,
+      "evidence": "## 2. Free to play, no ads",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 17,
+      "evidence": "The game is free. It has no ads, no in-app purchases, and no paid features. If this ever changes, we will tell you in the game and update these terms before the change applies.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/age-rating.md",
+      "line": 3,
+      "evidence": "The product is for ages 13 and up (NFR-03). The content has no violence, no gambling, no user-generated content, and no ads. Check each answer against the final content before subm",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/age-rating.md",
+      "line": 26,
+      "evidence": "| Google Play | Target audience: 13 and over (not \"for children\"). Complete the IARC questionnaire with the table above. Declare no ads. |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 16,
+      "evidence": "| C10 | Free to play, with no ads | No ad SDK in [sdk-audit.md](sdk-audit.md), no purchase code in the app | at release |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 18,
+      "evidence": "| C12 | Sends no data unless you sign in or share anonymous diagnostics | Data inventory and diagnostics API (S-29, S-34), [privacy-labels.md](privacy-labels.md) | at release |",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/claims-register.md",
+      "line": 24,
+      "evidence": "- \"Fully private\" or \"no tracking\" without the exact condition in C12.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/listing.md",
+      "line": 28,
+      "evidence": "- Free to play, with no ads.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/listing.md",
+      "line": 30,
+      "evidence": "Know Cultures on Bridges is for ages 13 and up. It sends no data about you unless you sign in or choose to share anonymous diagnostics. See the privacy policy for details.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "claims-verification",
+      "rule": "CL-012",
+      "title": "Privacy promise that the code must keep",
+      "severity": "medium",
+      "file": "docs/store/README.md",
+      "line": 19,
+      "evidence": "- No price, no purchase button, no ads, and no privacy claim beyond what the register proves.",
+      "message": "Privacy promise that the code must keep",
+      "fix": "Check the promise against the code and SDK inventory (third-party-sdk-audit, data-minimization). A privacy promise that the product breaks is a deceptive claim; align the product or the wording.",
+      "refs": [
+        "FTC Act Section 5 and FTC Policy Statement Regarding Advertising Substantiation (1984) (privacy promise enforcement)",
+        "CCPA \"sell\"/\"share\" definitions, Cal. Civ. Code 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "dark-pattern-prevention",
+      "rule": "DP-003",
+      "title": "Countdown or deadline: verify that it is real and does not reset",
+      "severity": "medium",
+      "file": "frontend/src/scene/engine/engine.js",
+      "line": 170,
+      "evidence": "let draw = animators.size > 0 // an animator that ends in this frame still changed the picture",
+      "message": "Countdown or deadline: verify that it is real and does not reset",
+      "fix": "Tie the deadline to a real end date stored server-side. It must not restart on reload or per visitor, and the offer must actually end.",
+      "refs": [
+        "FTC staff report \"Bringing Dark Patterns to Light\" (Sept 2022)",
+        "EU Unfair Commercial Practices Directive 2005/29/EC Annex I no. 7"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "rule": "DD-007",
+      "title": "No privacy rights request intake or tracking (deadlines, verification, log)",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "no request model or table found",
+      "message": "No privacy rights request intake or tracking (deadlines, verification, log)",
+      "fix": "Track every rights request (type, received, identity verified, due date, extended, completed, outcome) to meet GDPR (one month, +2 months) and CCPA (acknowledge in 10 business days, answer in 45 days, +45) deadlines; keep CCPA request records for 24 months. See templates/dsr-api-contract.md.",
+      "refs": [
+        "GDPR Art. 12(3)",
+        "11 CCR 7021 (timelines), 7101 (record-keeping)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-003",
+      "title": "Personal data in a URL or query string",
+      "severity": "medium",
+      "file": "frontend/src/services/diagnostics/diagnostics.test.js",
+      "line": 43,
+      "evidence": "for (let i = 0; i < 8; i++) await d.reportError(new Error('boom https://a.example/x?token=1'))",
+      "message": "Personal data in a URL or query string",
+      "fix": "Send personal data in POST bodies or headers. URLs end up in server logs, browser history, analytics, and Referer headers. Use opaque, expiring tokens when a link must identify a person.",
+      "refs": [
+        "GDPR Art. 5(1)(f)",
+        "GDPR Art. 32",
+        "OWASP: Information exposure through query strings"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "data-minimization",
+      "rule": "DM-003",
+      "title": "Personal data in a URL or query string",
+      "severity": "medium",
+      "file": "frontend/src/services/diagnostics/sanitize.test.js",
+      "line": 7,
+      "evidence": "expect(cleanText('GET https://api.example/x?email=a@b.co 500', 500)).toBe('GET https://api.example/x 500')",
+      "message": "Personal data in a URL or query string",
+      "fix": "Send personal data in POST bodies or headers. URLs end up in server logs, browser history, analytics, and Referer headers. Use opaque, expiring tokens when a link must identify a person.",
+      "refs": [
+        "GDPR Art. 5(1)(f)",
+        "GDPR Art. 32",
+        "OWASP: Information exposure through query strings"
+      ],
+      "needsHumanReview": false,
+      "confidence": "medium"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/features/account/SignInSheet.jsx",
+      "line": 96,
+      "evidence": "<input type=\"email\" name=\"email\" autoComplete=\"email\" inputMode=\"email\" required value={email} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/features/account/SignInSheet.jsx",
+      "line": 122,
+      "evidence": "<input type=\"text\" name=\"code\" autoComplete=\"one-time-code\" inputMode=\"numeric\" pattern=\"[0-9]{6}\" maxLength={6} required value={code} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/pages/SettingsPage.jsx",
+      "line": 44,
+      "evidence": "<input type=\"checkbox\" checked={settings[key]} onChange={(e) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "form-consent",
+      "rule": "FC-009",
+      "title": "Input without a programmatic label",
+      "severity": "medium",
+      "file": "frontend/src/scene/playground/ScenePlayground.jsx",
+      "line": 89,
+      "evidence": "<input type=\"checkbox\" checked={reduced} onChange={(ev) =>",
+      "message": "Input without a programmatic label",
+      "fix": "Associate a visible <label for=\"id\"> (or wrap the input in <label>). Placeholders are not labels. Consent checkboxes especially need their text as the label.",
+      "refs": [
+        "WCAG 2.2 SC 1.3.1, 3.3.2, 4.1.2"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "pricing-transparency",
+      "rule": "PT-007",
+      "title": "Subscriptions found but no \"cancel anytime\"/how-to-cancel text near pricing",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "subscription signals at frontend/src/utils/api.js:7, frontend/src/utils/api.js:42",
+      "message": "Subscriptions found but no \"cancel anytime\"/how-to-cancel text near pricing",
+      "fix": "On the pricing and checkout pages, state the renewal terms and exactly how to cancel.",
+      "refs": [
+        "US ROSCA 15 U.S.C. 8403",
+        "California Automatic Renewal Law (Bus. & Prof. Code 17600 ff.)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: controller identity and contact",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: categories of personal data",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: legal bases (GDPR)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: international transfers",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: retention periods",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: data subject rights",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: how to exercise rights",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: right to complain to an authority",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: children",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: changes to the policy",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: effective / last updated date",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: sensitive personal information (CPRA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: \"Do Not Sell or Share\" / opt-out method (CCPA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-003",
+      "title": "Privacy policy appears to miss a required topic",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "missing: non-discrimination (CCPA)",
+      "message": "Privacy policy appears to miss a required topic",
+      "fix": "Add the missing section (references/required-disclosures.md lists the contents per law). Legal review decides final wording.",
+      "refs": [
+        "GDPR Art. 13",
+        "GDPR Art. 14",
+        "CCPA/CPRA, Cal. Civ. Code 1798.130(a)(5) and 11 CCR 7011"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "privacy-policy",
+      "rule": "PP-006",
+      "title": "Privacy policy last-updated date is older than 12 months or missing",
+      "severity": "medium",
+      "file": "docs/store/privacy-labels.md",
+      "line": 1,
+      "evidence": "no last-updated date found",
+      "message": "Privacy policy last-updated date is older than 12 months or missing",
+      "fix": "Review the policy against the current product and update the date. CCPA requires an update at least every 12 months.",
+      "refs": [
+        "CCPA, Cal. Civ. Code 1798.130(a)(5)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "missing: who the operator is (legal entity, contact)",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "missing: limitation of liability",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "product has subscriptions; missing: subscription renewal and cancellation",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-003",
+      "title": "Terms appear to miss a standard topic",
+      "severity": "medium",
+      "file": "docs/legal/terms.md",
+      "line": 1,
+      "evidence": "product has ai; missing: AI features and outputs",
+      "message": "Terms appear to miss a standard topic",
+      "fix": "Add the missing section (references/clauses.md explains each). Legal review decides final wording.",
+      "refs": [
+        "references/clauses.md"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "rule": "SDK-006",
+      "title": "iOS project with third-party SDKs but no privacy manifest",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "iOS project found; no PrivacyInfo.xcprivacy",
+      "message": "iOS project with third-party SDKs but no privacy manifest",
+      "fix": "Add PrivacyInfo.xcprivacy for the app (tracking domains, collected data types, required-reason APIs) and update SDKs to versions that ship their own manifests. Apple requires this for App Store submissions since 1 May 2024.",
+      "refs": [
+        "Apple: Privacy manifest files; Describing use of required reason API"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "rule": "ALT-006",
+      "title": "Inline SVG has no accessible name and is not hidden",
+      "severity": "low",
+      "file": "frontend/src/components/ui/Toggle.jsx",
+      "line": 36,
+      "evidence": "<svg viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3.2\" strokeLinecap=\"round\"> {checked ? <path d=\"M5 12.5l5 5 9-10\" /> : <path d=\"M7 7l",
+      "message": "Inline SVG has no accessible name and is not hidden",
+      "fix": "If the SVG is decorative, add aria-hidden=\"true\" focusable=\"false\". If it carries meaning, add role=\"img\" and aria-label (or a <title>).",
+      "refs": [
+        "WCAG 2.2 SC 1.1.1"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "rule": "ALT-008",
+      "title": "Audio element needs a transcript",
+      "severity": "low",
+      "file": "frontend/tools/audio/preview.html",
+      "line": 34,
+      "evidence": ".map(([id, label]) => `<div class=\"row\"><span>${label}</span><audio controls loop preload=\"none\" src=\"${base}music-${id}.mp3\"></audio></div>`)",
+      "message": "Audio element needs a transcript",
+      "fix": "Give a text transcript next to the player, or link to one.",
+      "refs": [
+        "WCAG 2.2 SC 1.2.1"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "asset-licensing",
+      "rule": "AL-005",
+      "title": "Media assets without a credits file or asset register",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "73 media files, e.g. frontend/android/app/src/main/res/drawable/splash.png, frontend/android/app/src/main/res/drawable-land-hdpi/splash.png, frontend/android/app/src/main/res/drawa",
+      "message": "Media assets without a credits file or asset register",
+      "fix": "Create compliance/asset-register.md (templates/asset-register.md) and list each third-party image, icon set, font, sound, video, and model with its source and license. Mark assets made in-house or by contractors (with the assignment of rights).",
+      "refs": [
+        "Copyright law: you need a license or ownership for every asset you distribute"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "asset-licensing",
+      "rule": "AL-007",
+      "title": "Third-party brand logo or store badge in assets",
+      "severity": "low",
+      "file": "frontend/resources/store/app-store-icon-1024.png",
+      "line": null,
+      "evidence": "app-store-icon-1024.png",
+      "message": "Third-party brand logo or store badge in assets",
+      "fix": "Use official brand assets and follow each brand's guidelines (for example Apple \"Download on the App Store\" and Google Play badge guidelines, payment network marks). Do not alter logos or imply endorsement.",
+      "refs": [
+        "Trademark law; Apple Marketing Guidelines; Google Play badge guidelines; Visa/Mastercard brand standards"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "business-information",
+      "rule": "BI-007",
+      "title": "Accessibility statement missing for a consumer product",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "no accessibility statement found",
+      "message": "Accessibility statement missing for a consumer product",
+      "fix": "Publish an accessibility statement (standard used, known limitations, contact for problems, enforcement procedure where required). The European Accessibility Act requires service providers to publish information on how services meet accessibility requirements.",
+      "refs": [
+        "European Accessibility Act, Directive (EU) 2019/882 Annex V (applies from 28 June 2025)",
+        "EU Web Accessibility Directive (EU) 2016/2102 (public sector)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "cookie-policy",
+      "rule": "CP-006",
+      "title": "Cookie set without Secure / HttpOnly / SameSite attributes",
+      "severity": "low",
+      "file": "backend/app/routers/auth_apple.py",
+      "line": 86,
+      "evidence": "response.set_cookie(",
+      "message": "Cookie set without Secure / HttpOnly / SameSite attributes",
+      "fix": "Set Secure and SameSite on every cookie, and HttpOnly on session and auth cookies. Prefer the __Host- prefix for session cookies.",
+      "refs": [
+        "OWASP Session Management Cheat Sheet",
+        "GDPR Art. 32"
+      ],
+      "needsHumanReview": false,
+      "confidence": "low"
+    },
+    {
+      "skill": "keyboard-navigation",
+      "rule": "KB-012",
+      "title": "Sticky or fixed element may hide the focused element",
+      "severity": "low",
+      "file": "frontend/src/components/ui/ui.css",
+      "line": 263,
+      "evidence": "position: fixed;",
+      "message": "Sticky or fixed element may hide the focused element",
+      "fix": "Add scroll-padding-top (equal to the sticky header height) on html, and check that focused items are not fully covered (SC 2.4.11).",
+      "refs": [
+        "WCAG 2.2 SC 2.4.11"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "terms-of-service",
+      "rule": "TOS-007",
+      "title": "Terms acceptance not recorded with a version",
+      "severity": "low",
+      "file": null,
+      "line": null,
+      "evidence": "accounts exist; no stored terms acceptance found",
+      "message": "Terms acceptance not recorded with a version",
+      "fix": "Store the accepted terms version and timestamp per user (terms_version, terms_accepted_at), and ask again when material changes take effect.",
+      "refs": [
+        "Evidence of assent (contract formation)"
+      ],
+      "needsHumanReview": true,
+      "confidence": "low"
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "rule": "SDK-001",
+      "title": "Tracking or data-sharing SDK found: confirm purpose, consent, contract, and disclosure",
+      "severity": "low",
+      "file": "frontend/src/scene/character/character.js",
+      "line": 165,
+      "evidence": "code frontend/src/scene/character/character.js:165 if (dead || st.anim !== 'idle' || isReduced() || !tier().ambientDrift) { | code frontend/src/scene/character/character.js:263 if ",
+      "message": "Support chat / CRM widget (support-chat; EU consent: likely-required) — Load on interaction (click to chat) to avoid pre-consent tracking. HubSpot tracking code is analytics/marketing.",
+      "fix": "Record the SDK in the vendor register (templates/vendor-register.md): purpose, data sent, legal basis/consent gating, DPA, transfer mechanism, retention, and privacy-policy and app-store-label disclosure. Remove SDKs nobody can justify.",
+      "refs": [
+        "GDPR Art. 28 (processors), Art. 44–49 (transfers)",
+        "ePrivacy Directive 2002/58/EC Art. 5(3)",
+        "CCPA sale/share, Cal. Civ. Code 1798.120, 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    }
+  ]
+}

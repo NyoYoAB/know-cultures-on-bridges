@@ -1,0 +1,155 @@
+{
+  "id": "w3-l08",
+  "world": "w3",
+  "order": 8,
+  "cefr": "B1",
+  "title": "A Day at the Lake",
+  "hints": 2,
+  "grid": {
+    "cols": 7,
+    "rows": 9
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Lake Victoria is so {b1} that it looks like the sea.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s2",
+      "text": "Nia is going to {b2} if the water is warm enough.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s3",
+      "text": "We {b3} a small boat for the whole afternoon.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s4",
+      "text": "The fishermen came {b4} with their nets full of fish.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s5",
+      "text": "There is no wind, so this is the {b5} day of the week.",
+      "bridge": "ferry-dock"
+    },
+    {
+      "id": "s6",
+      "text": "Please do not leave any {b6} on the beach.",
+      "bridge": "ferry-dock"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "large",
+      "dir": "down",
+      "row": 4,
+      "col": 1,
+      "options": [
+        "large",
+        "lodge",
+        "loose"
+      ],
+      "explain": {
+        "lodge": "A lodge is a small house. Here we need a word for size.",
+        "loose": "Loose means not tight. Here we need a word for size."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "swim",
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "options": [
+        "swim",
+        "trim",
+        "swap"
+      ],
+      "explain": {
+        "trim": "To trim is to cut a little. Warm water is for swimming.",
+        "swap": "To swap is to change one thing for another. Warm water is for swimming."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "rented",
+      "dir": "across",
+      "row": 8,
+      "col": 0,
+      "options": [
+        "rented",
+        "roared",
+        "rained"
+      ],
+      "explain": {
+        "roared": "To roar is to make a loud sound, like a lion. You rent a boat.",
+        "rained": "Only the sky can rain. You rent a boat."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "back",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "back",
+        "bank",
+        "bark"
+      ],
+      "explain": {
+        "bank": "A bank is a place for money, or the side of a river. We say \"came back\".",
+        "bark": "Bark is the skin of a tree, or the sound of a dog. We say \"came back\"."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "calmest",
+      "dir": "across",
+      "row": 5,
+      "col": 0,
+      "options": [
+        "calmest",
+        "coldest",
+        "busiest"
+      ],
+      "explain": {
+        "coldest": "No wind does not make a day cold. It makes the water calm.",
+        "busiest": "No wind does not make a day busy. It makes the water calm."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "plastic",
+      "dir": "across",
+      "row": 2,
+      "col": 0,
+      "options": [
+        "plastic",
+        "placing",
+        "planets"
+      ],
+      "explain": {
+        "placing": "\"Placing\" is a verb form. After \"any\" we need a thing, like \"plastic\".",
+        "planets": "Planets are in space. They are not on the beach."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Lake Victoria covers more land than any other lake in Africa.",
+    "source": "Lake Victoria, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Lake_Victoria",
+    "quote": "Lake Victoria is Africa's largest lake by area",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

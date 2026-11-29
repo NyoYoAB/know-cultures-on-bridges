@@ -1,0 +1,197 @@
+{
+  "id": "w5-l07",
+  "world": "w5",
+  "order": 7,
+  "cefr": "B2",
+  "title": "The Wettest Hills",
+  "hints": 1,
+  "grid": {
+    "cols": 11,
+    "rows": 10
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Every year, this green area {b1} more rain than almost anywhere else on Earth.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s2",
+      "text": "If the roots were cut, the whole bridge would {b2} into the river.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s3",
+      "text": "On these wet mountain paths, you really need shoes {b3} have a good grip.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s4",
+      "text": "Heavy clouds are {b4} by the mountains, so they drop their rain here.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s5",
+      "text": "Noor would {b5} the rain more if she had a better umbrella.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s6",
+      "text": "The villagers have {b6} clever ways to live with the rain for centuries.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s7",
+      "text": "Moss and ferns {b7} on every stone because the air is always damp.",
+      "bridge": "living-root"
+    },
+    {
+      "id": "s8",
+      "text": "Tourists who arrive in the dry months are often {b8} that the hills stay green.",
+      "bridge": "living-root"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "receives",
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "receives",
+        "reserves",
+        "releases"
+      ],
+      "explain": {
+        "reserves": "To reserve is to book. Nobody books rain.",
+        "releases": "To release is to let go. The area gets the rain."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "collapse",
+      "dir": "across",
+      "row": 3,
+      "col": 0,
+      "options": [
+        "collapse",
+        "collides",
+        "colleges"
+      ],
+      "explain": {
+        "collides": "After \"would\" we use the base form, with no -s.",
+        "colleges": "\"Colleges\" is a noun. After \"would\" we need a verb."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "which",
+      "dir": "across",
+      "row": 9,
+      "col": 2,
+      "options": [
+        "which",
+        "until",
+        "since"
+      ],
+      "explain": {
+        "until": "\"Until\" is about time. Here we describe the shoes.",
+        "since": "\"Since\" is about time or reason. Here we describe the shoes."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "trapped",
+      "dir": "across",
+      "row": 6,
+      "col": 2,
+      "options": [
+        "trapped",
+        "clapped",
+        "trading"
+      ],
+      "explain": {
+        "clapped": "People clap their hands. Mountains cannot clap.",
+        "trading": "After \"are\" and before \"by\" we need a past participle."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "enjoy",
+      "dir": "down",
+      "row": 0,
+      "col": 9,
+      "options": [
+        "enjoy",
+        "annoy",
+        "ready"
+      ],
+      "explain": {
+        "annoy": "If the rain annoyed her, a better umbrella would not change it.",
+        "ready": "\"Ready\" is an adjective. After \"would\" we need a verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "invented",
+      "dir": "down",
+      "row": 0,
+      "col": 7,
+      "options": [
+        "invented",
+        "imported",
+        "involved"
+      ],
+      "explain": {
+        "imported": "To import is to bring from another country. The villagers made their own ways.",
+        "involved": "We say \"involved in\" something. It does not fit \"clever ways\"."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "flourish",
+      "dir": "down",
+      "row": 2,
+      "col": 3,
+      "options": [
+        "flourish",
+        "feverish",
+        "floating"
+      ],
+      "explain": {
+        "feverish": "Feverish means hot and ill. Plants are not ill.",
+        "floating": "Plants on a stone do not float, and we need a verb after \"ferns\"."
+      }
+    },
+    {
+      "id": "b8",
+      "answer": "surprised",
+      "dir": "across",
+      "row": 0,
+      "col": 2,
+      "options": [
+        "surprised",
+        "surpassed",
+        "supported"
+      ],
+      "explain": {
+        "surpassed": "To surpass is to be better than. We need a feeling here.",
+        "supported": "To support is to help or hold up. We need a feeling here."
+      }
+    }
+  ],
+  "fact": {
+    "text": "Mawsynram in India is said to be the wettest place on Earth, but a town in Colombia may be wetter.",
+    "source": "Mawsynram, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Mawsynram",
+    "quote": "It is reportedly the wettest place on Earth",
+    "status": "verified",
+    "checked": "2026-11-22"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

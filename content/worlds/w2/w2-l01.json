@@ -1,0 +1,113 @@
+{
+  "id": "w2-l01",
+  "world": "w2",
+  "order": 1,
+  "cefr": "A1",
+  "title": "Morning in the Old Town",
+  "hints": 2,
+  "grid": {
+    "cols": 7,
+    "rows": 8
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Lena is {b1} to the bakery now.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s2",
+      "text": "The shop opens at eight in the {b2}.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s3",
+      "text": "A small {b3} is sailing under the bridge.",
+      "bridge": "canal-step"
+    },
+    {
+      "id": "s4",
+      "text": "Lena is {b4} because the sun is out.",
+      "bridge": "canal-step"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "walking",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "walking",
+        "working",
+        "wishing"
+      ],
+      "explain": {
+        "working": "You work at a place. \"To the bakery\" needs a word for going.",
+        "wishing": "You wish for something. \"To the bakery\" needs a word for going."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "morning",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "morning",
+        "meaning",
+        "warning"
+      ],
+      "explain": {
+        "meaning": "A meaning is what a word says. It is not a time of day.",
+        "warning": "A warning tells you about danger. It is not a time of day."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "boat",
+      "dir": "across",
+      "row": 1,
+      "col": 3,
+      "options": [
+        "boat",
+        "bear",
+        "bell"
+      ],
+      "explain": {
+        "bear": "A bear is an animal. It cannot sail.",
+        "bell": "A bell rings. It cannot sail."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "happy",
+      "dir": "down",
+      "row": 3,
+      "col": 1,
+      "options": [
+        "happy",
+        "heavy",
+        "dirty"
+      ],
+      "explain": {
+        "heavy": "Heavy is about weight. The sun does not make you heavy.",
+        "dirty": "Dirty means not clean. The sun does not make you dirty."
+      }
+    }
+  ],
+  "fact": {
+    "text": "In Venice, Italy, more than 400 bridges link parts of the city.",
+    "source": "Venice, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Venice",
+    "quote": "portions of the city are linked by 472 bridges",
+    "status": "verified",
+    "checked": "2026-11-20"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-21"
+  }
+}

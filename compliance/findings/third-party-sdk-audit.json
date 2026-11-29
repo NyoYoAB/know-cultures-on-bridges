@@ -1,0 +1,51 @@
+{
+  "skill": "third-party-sdk-audit",
+  "coreVersion": "1.1.0",
+  "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+  "generatedAt": "2026-11-24T06:40:48.962Z",
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 1,
+    "info": 0,
+    "total": 2,
+    "needsHumanReview": 2
+  },
+  "findings": [
+    {
+      "skill": "third-party-sdk-audit",
+      "rule": "SDK-006",
+      "title": "iOS project with third-party SDKs but no privacy manifest",
+      "severity": "medium",
+      "file": null,
+      "line": null,
+      "evidence": "iOS project found; no PrivacyInfo.xcprivacy",
+      "message": "iOS project with third-party SDKs but no privacy manifest",
+      "fix": "Add PrivacyInfo.xcprivacy for the app (tracking domains, collected data types, required-reason APIs) and update SDKs to versions that ship their own manifests. Apple requires this for App Store submissions since 1 May 2024.",
+      "refs": [
+        "Apple: Privacy manifest files; Describing use of required reason API"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "rule": "SDK-001",
+      "title": "Tracking or data-sharing SDK found: confirm purpose, consent, contract, and disclosure",
+      "severity": "low",
+      "file": "frontend/src/scene/character/character.js",
+      "line": 165,
+      "evidence": "code frontend/src/scene/character/character.js:165 if (dead || st.anim !== 'idle' || isReduced() || !tier().ambientDrift) { | code frontend/src/scene/character/character.js:263 if ",
+      "message": "Support chat / CRM widget (support-chat; EU consent: likely-required) — Load on interaction (click to chat) to avoid pre-consent tracking. HubSpot tracking code is analytics/marketing.",
+      "fix": "Record the SDK in the vendor register (templates/vendor-register.md): purpose, data sent, legal basis/consent gating, DPA, transfer mechanism, retention, and privacy-policy and app-store-label disclosure. Remove SDKs nobody can justify.",
+      "refs": [
+        "GDPR Art. 28 (processors), Art. 44–49 (transfers)",
+        "ePrivacy Directive 2002/58/EC Art. 5(3)",
+        "CCPA sale/share, Cal. Civ. Code 1798.120, 1798.140"
+      ],
+      "needsHumanReview": true,
+      "confidence": "medium"
+    }
+  ]
+}

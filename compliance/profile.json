@@ -1,0 +1,261 @@
+{
+  "profile": {
+    "root": "C:\\Users\\Ninissa\\projects\\know-cultures-on-bridges\\.worktrees\\audit",
+    "generatedAt": "2026-11-24T06:35:57.822Z",
+    "fileCount": 519,
+    "stacks": [
+      "Android",
+      "Capacitor",
+      "FastAPI",
+      "PixiJS",
+      "React",
+      "iOS native"
+    ],
+    "platforms": {
+      "web": true,
+      "mobile": true,
+      "desktop": false,
+      "api": true,
+      "game": true,
+      "ui": true
+    },
+    "signals": {
+      "payments": false,
+      "subscriptions": true,
+      "analytics": false,
+      "ads": false,
+      "auth": true,
+      "email": true,
+      "sms": true,
+      "forms": true,
+      "ugcReviews": true,
+      "children": true,
+      "ai": true,
+      "location": true,
+      "uploads": true,
+      "cookies": false,
+      "marketingClaims": true
+    },
+    "evidence": {
+      "subscriptions": [
+        "frontend/src/utils/api.js:7",
+        "frontend/src/utils/api.js:42"
+      ],
+      "auth": [
+        ".github/workflows/mobile.yml:158",
+        "backend/app/config.py:20",
+        "backend/app/config.py:54"
+      ],
+      "email": [
+        "backend/app/config.py:47",
+        "backend/app/config.py:127",
+        "backend/app/config.py:128"
+      ],
+      "sms": [
+        "frontend/ios/App/App/AppDelegate.swift:15"
+      ],
+      "forms": [
+        "frontend/src/components/ui/Slider.jsx:18",
+        "frontend/src/features/account/SignInSheet.jsx:93",
+        "frontend/src/features/account/SignInSheet.jsx:96"
+      ],
+      "ugcReviews": [
+        "docs/delivery/state.json:19",
+        "frontend/src/components/game/labels.js:44",
+        "frontend/src/components/ui/Stars.jsx:2"
+      ],
+      "children": [
+        "content/worlds/w1/w1-l01.json:43",
+        "frontend/src/assets/audio/audio-manifest.json:41",
+        "frontend/tools/audio/music.mjs:3"
+      ],
+      "ai": [
+        "docs/delivery/state.json:13"
+      ],
+      "location": [
+        "frontend/vercel.json:17"
+      ],
+      "uploads": [
+        ".github/workflows/ci.yml:111",
+        ".github/workflows/mobile.yml:3",
+        ".github/workflows/mobile.yml:5"
+      ],
+      "marketingClaims": [
+        "content/tools/layout.mjs:138",
+        "content/tools/layout.mjs:142",
+        "content/tools/layout.mjs:144"
+      ]
+    },
+    "jurisdictionHints": {
+      "locales": [
+        "en"
+      ],
+      "currencies": [
+        "USD"
+      ]
+    },
+    "note": "Signals are heuristic. Confirm business model, target audience, and target markets with the owner before you rely on them."
+  },
+  "applicability": [
+    {
+      "skill": "business-information",
+      "area": "Business and legal",
+      "phase": 1,
+      "status": "applies",
+      "reason": "the product has a user-facing surface",
+      "installed": true
+    },
+    {
+      "skill": "data-minimization",
+      "area": "Privacy",
+      "phase": 1,
+      "status": "applies",
+      "reason": "personal data is collected",
+      "installed": true
+    },
+    {
+      "skill": "third-party-sdk-audit",
+      "area": "Privacy and security",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product has dependencies",
+      "installed": true
+    },
+    {
+      "skill": "asset-licensing",
+      "area": "Intellectual property",
+      "phase": 1,
+      "status": "applies",
+      "reason": "every product ships code and usually fonts or media",
+      "installed": true
+    },
+    {
+      "skill": "claims-verification",
+      "area": "Consumer protection",
+      "phase": 1,
+      "status": "applies",
+      "reason": "marketing claims detected",
+      "installed": true
+    },
+    {
+      "skill": "cookie-consent",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "not-detected",
+      "reason": "no trackers detected",
+      "installed": true
+    },
+    {
+      "skill": "form-consent",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "applies",
+      "reason": "forms detected",
+      "installed": true
+    },
+    {
+      "skill": "unsubscribe-mechanism",
+      "area": "Privacy and marketing",
+      "phase": 2,
+      "status": "applies",
+      "reason": "email or SMS sending detected",
+      "installed": true
+    },
+    {
+      "skill": "data-deletion-privacy-rights",
+      "area": "Privacy",
+      "phase": 2,
+      "status": "applies",
+      "reason": "accounts detected",
+      "installed": true
+    },
+    {
+      "skill": "childrens-privacy-age-consent",
+      "area": "Privacy and safety",
+      "phase": 2,
+      "status": "applies",
+      "reason": "child-directed signals detected",
+      "installed": true
+    },
+    {
+      "skill": "dark-pattern-prevention",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "pricing-transparency",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "payments or subscriptions detected",
+      "installed": true
+    },
+    {
+      "skill": "review-authenticity",
+      "area": "Consumer protection",
+      "phase": 3,
+      "status": "applies",
+      "reason": "reviews, ratings, or testimonials detected",
+      "installed": true
+    },
+    {
+      "skill": "accessibility-alt-text",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "color-contrast",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "user interface detected",
+      "installed": true
+    },
+    {
+      "skill": "keyboard-navigation",
+      "area": "Accessibility",
+      "phase": 4,
+      "status": "applies",
+      "reason": "web or desktop UI detected",
+      "installed": true
+    },
+    {
+      "skill": "cookie-policy",
+      "area": "Privacy documents",
+      "phase": 5,
+      "status": "confirm",
+      "reason": "check for cookies and storage at runtime",
+      "installed": true
+    },
+    {
+      "skill": "privacy-policy",
+      "area": "Privacy documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "personal data processing detected",
+      "installed": true
+    },
+    {
+      "skill": "terms-of-service",
+      "area": "Legal documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "accounts, payments, user content, AI, or an API detected",
+      "installed": true
+    },
+    {
+      "skill": "refund-policy",
+      "area": "Consumer protection documents",
+      "phase": 5,
+      "status": "applies",
+      "reason": "payments detected",
+      "installed": true
+    }
+  ]
+}

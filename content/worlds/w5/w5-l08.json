@@ -1,0 +1,197 @@
+{
+  "id": "w5-l08",
+  "world": "w5",
+  "order": 8,
+  "cefr": "B2",
+  "title": "Words That Travelled",
+  "hints": 1,
+  "grid": {
+    "cols": 12,
+    "rows": 10
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "Many English words, such as \"algebra\", were {b1} from other languages long ago.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s2",
+      "text": "If you studied old maps, you would {b2} how trade routes linked cities.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s3",
+      "text": "In the past, scholars in Baghdad {b3} many books from Greek into Arabic.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s4",
+      "text": "An algorithm is a set of steps {b4} a computer follows to solve a problem.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s5",
+      "text": "Zara has recently {b5} a popular podcast about the history of science and maths.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s6",
+      "text": "New ideas moved with spices, silk and tea {b6} the long trade routes.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s7",
+      "text": "The great library was {b7} by scholars and students from many different countries.",
+      "bridge": "many-arch-stone"
+    },
+    {
+      "id": "s8",
+      "text": "Although these books are centuries old, they have been {b8} in perfect condition.",
+      "bridge": "many-arch-stone"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "borrowed",
+      "dir": "down",
+      "row": 0,
+      "col": 6,
+      "options": [
+        "borrowed",
+        "borrower",
+        "followed"
+      ],
+      "explain": {
+        "borrower": "\"Borrower\" is a person, a noun. After \"were\" we need a past participle.",
+        "followed": "To follow is to come after. Words were taken from other languages."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "understand",
+      "dir": "across",
+      "row": 3,
+      "col": 2,
+      "options": [
+        "understand",
+        "understood",
+        "undertaken"
+      ],
+      "explain": {
+        "understood": "After \"would\" we use the base form, not the past.",
+        "undertaken": "After \"would\" we use the base form, not the past participle."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "translated",
+      "dir": "down",
+      "row": 0,
+      "col": 10,
+      "options": [
+        "translated",
+        "translator",
+        "transplant"
+      ],
+      "explain": {
+        "translator": "\"Translator\" is a person, a noun. After \"scholars\" we need a verb.",
+        "transplant": "You transplant plants or organs, not books."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "that",
+      "dir": "down",
+      "row": 3,
+      "col": 8,
+      "options": [
+        "that",
+        "what",
+        "when"
+      ],
+      "explain": {
+        "what": "\"What\" cannot follow a noun like \"steps\" here.",
+        "when": "\"When\" is about time. Here we describe the steps."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "launched",
+      "dir": "across",
+      "row": 9,
+      "col": 3,
+      "options": [
+        "launched",
+        "launches",
+        "launcher"
+      ],
+      "explain": {
+        "launches": "After \"has\" we need the past participle, not \"launches\".",
+        "launcher": "\"Launcher\" is a noun. After \"has recently\" we need a verb."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "along",
+      "dir": "down",
+      "row": 0,
+      "col": 3,
+      "options": [
+        "along",
+        "aloud",
+        "above"
+      ],
+      "explain": {
+        "aloud": "\"Aloud\" means with your voice. Ideas did not speak.",
+        "above": "Ideas did not fly above the routes. They moved on them."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "visited",
+      "dir": "across",
+      "row": 7,
+      "col": 0,
+      "options": [
+        "visited",
+        "visitor",
+        "invited"
+      ],
+      "explain": {
+        "visitor": "\"Visitor\" is a person, a noun. After \"was\" we need a past participle.",
+        "invited": "People invite guests, but a library cannot be invited."
+      }
+    },
+    {
+      "id": "b8",
+      "answer": "preserved",
+      "dir": "down",
+      "row": 1,
+      "col": 0,
+      "options": [
+        "preserved",
+        "presented",
+        "pressured"
+      ],
+      "explain": {
+        "presented": "To present is to show or give. The books were kept safe.",
+        "pressured": "To pressure is to push someone to do something. Books cannot feel pressure."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The word \"algorithm\" comes from the name of the scholar al-Khwarizmi.",
+    "source": "Algorithm, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Algorithm",
+    "quote": "alghoarismi or algoritmi is the Latinization of Al-Khwarizmi's name",
+    "status": "verified",
+    "checked": "2026-11-22"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

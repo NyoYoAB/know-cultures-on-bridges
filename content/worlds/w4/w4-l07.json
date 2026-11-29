@@ -1,0 +1,176 @@
+{
+  "id": "w4-l07",
+  "world": "w4",
+  "order": 7,
+  "cefr": "B1",
+  "title": "Rainforest River",
+  "hints": 1,
+  "grid": {
+    "cols": 11,
+    "rows": 6
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "text": "If we {b1} down too many trees, the forest will disappear.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s2",
+      "text": "Scientists have {b2} hundreds of new kinds of plants in this forest.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s3",
+      "text": "We must {b3} the river clean for the animals that live in it.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s4",
+      "text": "Please {b4} off the lights when you leave the forest cabin.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s5",
+      "text": "Our guide {b5} us not to feed the monkeys near the bridge.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s6",
+      "text": "Plastic bottles can {b6} in the forest for hundreds of years.",
+      "bridge": "log-forest"
+    },
+    {
+      "id": "s7",
+      "text": "Have you ever {b7} a pink river dolphin in the wild?",
+      "bridge": "log-forest"
+    }
+  ],
+  "blanks": [
+    {
+      "id": "b1",
+      "answer": "cut",
+      "dir": "down",
+      "row": 0,
+      "col": 4,
+      "options": [
+        "cut",
+        "put",
+        "let"
+      ],
+      "explain": {
+        "put": "We put things down on a table. Trees fall when people use saws.",
+        "let": "\"Let down\" means to make someone sad. It is not about trees."
+      }
+    },
+    {
+      "id": "b2",
+      "answer": "discovered",
+      "dir": "across",
+      "row": 0,
+      "col": 1,
+      "options": [
+        "discovered",
+        "discounted",
+        "determined"
+      ],
+      "explain": {
+        "discounted": "Discounted means cheaper in a shop. Plants in a forest have no price.",
+        "determined": "Determined means you really want to do something. It does not fit with \"plants\"."
+      }
+    },
+    {
+      "id": "b3",
+      "answer": "keep",
+      "dir": "across",
+      "row": 4,
+      "col": 0,
+      "options": [
+        "keep",
+        "hold",
+        "take"
+      ],
+      "explain": {
+        "hold": "You hold things in your hands. You cannot hold a river.",
+        "take": "We do not say \"take the river clean\". Use a different verb."
+      }
+    },
+    {
+      "id": "b4",
+      "answer": "switch",
+      "dir": "across",
+      "row": 2,
+      "col": 1,
+      "options": [
+        "switch",
+        "twitch",
+        "button"
+      ],
+      "explain": {
+        "twitch": "To twitch is to move suddenly. Your eye can twitch, but lights cannot.",
+        "button": "\"Button\" is a noun. After \"Please\" we need a verb."
+      }
+    },
+    {
+      "id": "b5",
+      "answer": "warned",
+      "dir": "across",
+      "row": 5,
+      "col": 5,
+      "options": [
+        "warned",
+        "warmed",
+        "worked"
+      ],
+      "explain": {
+        "warmed": "To warm is to make hot. The guide gave us a message.",
+        "worked": "We do not say \"worked us not to\". The guide told us of a danger."
+      }
+    },
+    {
+      "id": "b6",
+      "answer": "remain",
+      "dir": "down",
+      "row": 0,
+      "col": 8,
+      "options": [
+        "remain",
+        "remind",
+        "repair"
+      ],
+      "explain": {
+        "remind": "To remind is to help someone remember. Plastic stays in the forest.",
+        "repair": "To repair is to fix. Plastic does not fix anything."
+      }
+    },
+    {
+      "id": "b7",
+      "answer": "seen",
+      "dir": "down",
+      "row": 2,
+      "col": 1,
+      "options": [
+        "seen",
+        "been",
+        "said"
+      ],
+      "explain": {
+        "been": "You cannot be a dolphin. The question asks if you watched one.",
+        "said": "You say words. You cannot say a dolphin."
+      }
+    }
+  ],
+  "fact": {
+    "text": "The Amazon River carries more water than any other river in the world.",
+    "source": "Amazon River, English Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Amazon_River",
+    "quote": "largest river in the world by discharge volume of water",
+    "status": "verified",
+    "checked": "2026-11-21"
+  },
+  "review": {
+    "status": "approved",
+    "editor": "user (project owner)",
+    "date": "2026-11-23"
+  }
+}

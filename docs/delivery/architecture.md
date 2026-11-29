@@ -198,7 +198,7 @@ The validator (`content/tools/validate.mjs`) uses the game core, so the app and 
 | Answer | Answer is not lower-case letters `a-z`; answer not in options |
 | Options | Fewer than 3 or more than 4; duplicates; exactly one option is the answer |
 | Grid | A blank runs outside the grid; two blanks put different letters in one cell; two parallel blanks touch and make an unintended word |
-| Crossing | Levels 4+: fewer than one crossing; the crossing graph is not connected (levels 4+) |
+| Crossing | Any level: no crossing (FR-01). Levels 4+: the crossing graph is not connected (only w1 levels 1 to 3 may have an unlinked blank) |
 | Distractors | A distractor has a different length from the answer; a distractor of a crossing blank matches the answer at every crossing cell (FR-02) |
 | Explanations | A distractor has no explanation |
 | CEFR | Tag missing; tag lower than the world minimum; tag decreases by more than one band inside a world |
@@ -294,18 +294,20 @@ Base path `/api`. JSON only. All bodies have Pydantic limits (max lengths, max l
 
 | Method | Path | Request | Response | Auth |
 | :--- | :--- | :--- | :--- | :--- |
-| GET | `/health` | none | `{"status":"ok"}` | none |
+| GET | `/health` | none | `{"status":"healthy"}` | none |
 | GET | `/api/auth/google?nonce=&platform=web\|native` | query | 302 to Google, state cookie | none |
 | GET | `/api/auth/google/callback` | Google code, state | 302 to `/auth/success#token=…&nonce=…` or app deep link | state cookie |
 | GET | `/api/auth/apple?nonce=&platform=` | query | 302 to Apple | none |
-| POST | `/api/auth/apple/callback` | form_post: code, id_token, state | 302 as for Google | state cookie |
+| POST | `/api/auth/apple/callback` | form_post: code, id_token, state | 303 as for Google. In a deletion re-confirm: revoke the Apple token, delete the account, 303 to `<auth end>/deleted` (or `<auth end>/delete-error`, account kept) | state cookie |
+| GET | `/api/auth/apple/delete?ticket=` | query (10-minute deletion ticket) | 302 to Apple; state, nonce and ticket cookies | ticket |
 | POST | `/api/auth/email/start` | `{"email": str<=254}` | 202 always (no account enumeration) | none, rate limited 3/15 min per email hash and 10/h per IP |
 | POST | `/api/auth/email/verify` | `{"email", "code": 6 digits}` | `{"token": jwt}` or 400 | none, max 5 attempts per code |
 | GET | `/api/me` | none | `{"userId", "providers": ["google"], "createdAt"}` | Bearer |
 | GET | `/api/progress` | none | `{"levels":[{"levelId","bestStars","firstCompletedAt"}], "tutorialDone", "serverTime"}` | Bearer |
 | PUT | `/api/progress` | `{"levels":[…] (max 500), "tutorialDone"}` | merged state, same shape as GET | Bearer |
 | GET | `/api/me/export` | none | JSON file of all server data for the user | Bearer |
-| DELETE | `/api/me` | `{"confirm": "DELETE"}` | 204; all rows removed in one transaction | Bearer |
+| DELETE | `/api/me` | `{"confirm": "DELETE", "appleRevocation"?: "skipped"}` | 204; all rows removed in one transaction. 409 `apple_reconfirm_required` for a player with an Apple identity when the server has the Apple key, unless `appleRevocation` is `"skipped"` | Bearer |
+| POST | `/api/me/delete/apple` | `{"confirm": "DELETE", "nonce", "platform": "web" or "native"}` | `{"url"}` for the app to open; 409 `apple_reconfirm_not_needed` | Bearer, sign-in rate limit |
 | POST | `/api/diagnostics/events` | `{"events":[{"name","levelId?"}]}` (max 50, allow-listed names) | 204 | none, opt-in on the client, rate limited |
 | POST | `/api/diagnostics/errors` | `{"message","stack","appVersion","platform"}` | 204 | none, opt-in on the client, rate limited |
 
@@ -328,7 +330,7 @@ sequenceDiagram
     App->>API: PUT /api/progress (all local progress)
     API-->>App: merged progress
     App->>App: save merged progress locally
-    Note over App,API: Later: on each level complete and on app resume,<br/>PUT again; failures retry with backoff. Play never waits.
+    Note over App,API: Later: on each level complete and on app resume,<br/>PUT again. Failures retry with backoff. Play never waits.
 ```
 
 ## AI design
@@ -403,7 +405,7 @@ flowchart LR
 | Preview | Vercel preview per PR (guest play only; sign-in off) | none | none |
 | Production | Vercel | Render web service | Managed Postgres (Neon or Render Postgres, see ADR-0006) |
 
-Secret names (values never in Git): `JWT_SECRET`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
+Secret names (values never in Git): `JWT_SECRET_KEY`, `IDENTITY_PEPPER`, `DATABASE_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `EMAIL_API_KEY`, `EMAIL_FROM`, `FRONTEND_URL`, `ALLOWED_ORIGINS`, `APP_DEEP_LINK_URL`; mobile signing in GitHub: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`, `APPSTORE_CONNECT_API_KEY`, `IOS_CERTIFICATE_P12`, `IOS_PROFILE`.
 
 Rollback: Vercel instant rollback; Render "rollback to previous deploy"; Alembic migrations are additive in release 1 (no destructive change without a two-step migration); store apps use staged rollout (Play) and phased release (App Store). Because content ships in the app, a content fix needs a new web deploy and a new store build.
 

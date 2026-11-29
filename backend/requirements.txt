@@ -1,0 +1,14 @@
+# Exact versions, so that a build cannot change without a change in this file.
+# Other skills add their packages here (openai, pinecone, stripe, PyJWT...).
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+python-dotenv==1.2.4
+python-multipart==0.0.33
+pydantic==2.14.3
+pydantic-settings==2.16.2
+httpx==0.28.1
+SQLAlchemy==2.1.9
+alembic==1.20.1
+psycopg[binary]==3.3.9
+PyJWT==2.15.1
+cryptography==50.0.2  # RS256 for the Apple id_token (S-32)
