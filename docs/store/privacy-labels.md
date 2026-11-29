@@ -32,7 +32,7 @@ Tracking: none. The app does not ask for App Tracking Transparency.
 | Question | Answer |
 | :--- | :--- |
 | Does the app collect or share user data? | Collects: yes, optional. Shares: no. |
-| Data collected | Email address (optional), user IDs (optional), game progress as app activity (optional, linked, only with sign-in), app interactions for analytics (optional, opt-in), crash logs and diagnostics (optional, opt-in) |
+| Data collected | Email address (optional). User IDs (optional). Game progress as app activity (optional, linked, only with sign-in). App interactions for analytics (optional, opt-in). Crash logs and diagnostics (optional, opt-in). |
 | Is collection optional? | Yes, for all of it |
 | Is data encrypted in transit? | Yes (HTTPS) |
 | Can users ask for deletion? | Yes: in-app account deletion (S-33, S-37) and the web page `/delete-account` (full URL: [OWNER TO CONFIRM: web domain], see [deployment](../delivery/deployment.md)) |
