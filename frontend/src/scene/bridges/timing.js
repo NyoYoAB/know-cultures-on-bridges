@@ -8,7 +8,7 @@ export const DRAWBRIDGE_LIFT_MS = PLANK_LIGHT_MS + 2 * DRAWBRIDGE_LEG_MS
  * The most that the next sentence waits for a lift. The tween is driven by frames, so on a slow device the lift takes
  * longer than DRAWBRIDGE_LIFT_MS. The screen waits for the lift itself, and this cap only stops a stuck animation.
  */
-export const DRAWBRIDGE_CAP_MS = 10000
+export const DRAWBRIDGE_CAP_MS = 20000
 
 /** Beat in ms before the bridge changes after a correct answer. With a lift it is the cap: the lift ends it earlier. */
 export function sentenceBeatMs({ reducedMotion, lift }) {
