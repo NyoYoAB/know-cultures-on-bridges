@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { DRAWBRIDGE_BEAT_MS, DRAWBRIDGE_LIFT_MS, sentenceBeatMs } from './timing.js'
+import { DRAWBRIDGE_CAP_MS, DRAWBRIDGE_LIFT_MS, sentenceBeatMs } from './timing.js'
 
 describe('sentenceBeatMs', () => {
-  it('waits for the whole drawbridge lift', () => {
+  it('caps the wait for a lift above the whole lift, with room for a slow device', () => {
     expect(DRAWBRIDGE_LIFT_MS).toBe(4250)
-    expect(sentenceBeatMs({ reducedMotion: false, lift: true })).toBe(DRAWBRIDGE_BEAT_MS)
-    expect(DRAWBRIDGE_BEAT_MS).toBeGreaterThan(DRAWBRIDGE_LIFT_MS)
+    expect(sentenceBeatMs({ reducedMotion: false, lift: true })).toBe(DRAWBRIDGE_CAP_MS)
+    expect(DRAWBRIDGE_CAP_MS).toBeGreaterThanOrEqual(2 * DRAWBRIDGE_LIFT_MS)
   })
   it('keeps the short beat for a bridge without a lift', () => {
     expect(sentenceBeatMs({ reducedMotion: false, lift: false })).toBe(900)

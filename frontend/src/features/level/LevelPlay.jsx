@@ -48,6 +48,7 @@ export default function LevelPlay({ level }) {
 
   const sceneRef = useRef(null)
   const trayRef = useRef(null)
+  const liftRef = useRef(null) // { eventId, done }: the lift of the last correct answer, a promise that ends when the bridge is closed
   const { engine, anchors, failed } = useScene(sceneRef, level.world)
   const [resultEventId, setResultEventId] = useState(0)
 
@@ -73,8 +74,21 @@ export default function LevelPlay({ level }) {
     // A drawbridge that opens and closes needs a longer beat before the next sentence replaces it.
     const lift = event?.type === 'correct' && drawbridgeDone(level, session, displayId)
     const beat = event?.type === 'correct' ? sentenceBeatMs({ reducedMotion: settings.reducedMotion, lift }) : 0
-    const timer = setTimeout(() => setDisplayId(wanted.id), beat)
-    return () => clearTimeout(timer)
+    let live = true
+    const go = () => {
+      if (live) setDisplayId(wanted.id)
+    }
+    // With a lift the sentence changes when the lift has ended (open, then close), not after a fixed time: the lift is
+    // driven by frames and takes longer on a slow device. The beat is then only the cap. The microtask runs after the
+    // effect below has stored the lift of this event.
+    if (lift && !settings.reducedMotion) {
+      Promise.resolve().then(() => (liftRef.current?.eventId === event.id ? liftRef.current.done : undefined)).then(go, go)
+    }
+    const timer = setTimeout(go, beat)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wanted.id, displayId, event?.type, settings.reducedMotion])
   const sentence = useMemo(() => level.sentences.find((x) => x.id === displayId) ?? wanted, [level, displayId, wanted])
@@ -151,6 +165,7 @@ export default function LevelPlay({ level }) {
       const bridgeDone = lift
         ? Promise.resolve(lit).then(() => engine.openBridge?.()).then(() => engine.closeBridge?.()).catch(() => {})
         : Promise.resolve(lit)
+      liftRef.current = lift ? { eventId: event.id, done: bridgeDone } : null
       if (event.type === 'correct' && onBridge(selected)) bridgeDone.then(() => engine?.walkTo(selected)).catch(() => {})
       if (event.type === 'complete') {
         // At the end of the last level of a world, the world's signature moment plays too (engine.playSignature, #93).
