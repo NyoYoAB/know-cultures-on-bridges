@@ -20,4 +20,4 @@ Screenshots need the finished UI. The UI developer provides the frames. This fil
 4. A completed level with stars and a cultural fact.
 5. Settings with the sound and diagnostics choices.
 
-Rules: no real person, no third-party brand, no text claim that is not in the claims register, and alt text for each image in the listing.
+Rules: no real person and no third-party brand. Use no text claim that is not in the claims register. Give each image in the listing alt text.
