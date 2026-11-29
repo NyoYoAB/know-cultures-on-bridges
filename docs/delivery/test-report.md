@@ -16,7 +16,7 @@ All results below come from one local run on Windows 11 (Node, Chrome with `play
 | Frontend unit tests | `npm run test:coverage` | 342 passed in 33 files, 0 failed |
 | Frontend coverage | same run | 98.94 % statements, 96.19 % branches, 97.87 % functions, 99.3 % lines |
 | Frontend build | `npm run build` | Pass |
-| Browser e2e | `node tests/e2e.mjs` | see the run below |
+| Browser e2e | `node tests/e2e.mjs` | 117 of 117 checks pass (PR #122 merged with develop) |
 | Content tool tests | `npm run test:content` | 32 passed, 0 failed |
 | Content validation | `npm run content:validate -- content/worlds` | 50 levels, 0 errors, 0 warnings |
 | Content release gate | `npm run content:validate -- --release content/worlds` | 50 levels (10 in each of the 5 worlds), 0 errors, 0 warnings |
