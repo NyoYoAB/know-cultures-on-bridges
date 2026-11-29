@@ -9,7 +9,7 @@
     "owner": "NyoYoAB"
   },
   "mode": "team",
-  "phase": "5-build",
+  "phase": "6-release",
   "briefSource": "openai:gpt-5",
   "gates": {
     "requirements": "2026-11-20",
@@ -133,24 +133,26 @@
     124,
     126,
     127,
-    123
+    123,
+    122
   ],
-  "open": [],
+  "open": [
+    128
+  ],
   "lastResume": "2026-11-28 architect resumes after weekly usage limit; spawned react + test; CI works (repo public)",
   "releaseRisks": [
     "Render edge logs may retain the OAuth callback query string (code is single-use, short-lived); uvicorn access log disabled"
   ],
   "next": [
-    "merge #122 on test PASS + green CI, close #125",
-    "report build done to Organiser",
-    "then docs (Documentation Steward), then cicd release PR (S-48)",
+    "Organiser: start Documentation Steward (docs)",
+    "then cicd release PR (S-48) into main; user merges",
     "F-TIME follow-up (ui) after RC if needed",
-    "user: listen to audio (F-19); fill legal owner TODOs (legal:check red by design)"
+    "user: listen to audio (F-19); fill legal owner TODOs (legal:check red by design, release blocker)"
   ],
   "owners": {
-    "architect": "state.json, reviews, merges",
-    "react": "drawbridge beat fix, then S-51",
-    "test": "drawbridge hard check, verdicts",
+    "architect": "review docs PR, state.json",
+    "test": "final test-report update on develop",
+    "react": "idle",
     "notSpawned": "ui, cicd, docs"
   },
   "mergeOrder": "once CI is green and test passes: #105, #98, #99, #79, #78, #82, #85, #89, #101, #106 (rebase after #105), #104, #107, #108 (stacked on #107), #109, #103. #100 and #102 wait for user approval. Then #100 and #102 (user approved 2026-11-23).",
@@ -171,7 +173,7 @@
     "108": "PASS b050767 with #107",
     "109": "PASS 1be81f2 (legal:check red by design: owner TODOs, release blocker)"
   },
-  "status": "2026-11-29: S-51 merged (#123). Last: #122 drawbridge wait-for-close.",
+  "status": "2026-11-29: build done. All stories merged into develop (#122 drawbridge wait-for-close, #123 S-51). Next: docs pass, release PR.",
   "lessons": [
     "PRs green alone can break together (#104 + #107): update each PR with the latest develop before its CI counts"
   ],
@@ -184,5 +186,8 @@
       "detail": "frontend/src/scene/engine/loop.js:28 clamps dt to 50 ms, so below 20 fps every tween (bridge openTo, plank light, camera, character) runs slower than wall time (CI runner 2.7x slow). Raise the clamp to about 250 ms (keep a clamp for tab-resume jumps) so a lift takes about 4.25 s everywhere and only drops frames. Keep the e2e close.end ordering check.",
       "found": "2026-11-29 CI on #122"
     }
+  ],
+  "closed": [
+    125
   ]
 }
