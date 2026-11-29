@@ -1,0 +1,12 @@
+/* The legal texts. Sizes use rem and the design tokens, so the text size setting reflows the page (NFR-04). */
+.kc-legal { max-width: 46rem; overflow-wrap: anywhere; line-height: 1.6; }
+.kc-legal h1, .kc-legal h2, .kc-legal h3, .kc-legal h4 { line-height: 1.25; }
+.kc-legal h2 { margin-top: var(--space-6); }
+.kc-legal h3 { margin-top: var(--space-5); }
+.kc-legal ul, .kc-legal ol { padding-inline-start: var(--space-5); }
+.kc-legal li { margin-block: var(--space-2); }
+.kc-legal code { font-size: 0.9em; }
+.kc-legal__table { overflow-x: auto; margin-block: var(--space-4); max-width: 100%; }
+.kc-legal__table table { border-collapse: collapse; min-width: 100%; }
+.kc-legal__table th, .kc-legal__table td { border: 1px solid var(--c-line); padding: var(--space-2) var(--space-3); text-align: start; vertical-align: top; min-width: 8rem; }
+.kc-legal__table th { background: var(--c-panel); }
