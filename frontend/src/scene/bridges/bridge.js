@@ -7,6 +7,7 @@ import { DECK } from '../engine/bridgeSlots.js'
 import { hexToNumber, mix } from '../engine/color.js'
 import { drawBridge } from './draw.js'
 import { BRIDGE_TYPES, PLANK_HEIGHT, layoutBridge, surfaceY } from './geometry.js'
+import { DRAWBRIDGE_LEG_MS, PLANK_LIGHT_MS } from './timing.js'
 
 const easeOutBack = (t) => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2
 
@@ -119,7 +120,7 @@ export function createBridge(ctx) {
       planksHost.alpha = 1 - u
     }
     if (isReduced()) return set(target)
-    await tween(1800, (t) => set(from + (target - from) * (t * t * (3 - 2 * t))))
+    await tween(DRAWBRIDGE_LEG_MS, (t) => set(from + (target - from) * (t * t * (3 - 2 * t))))
   }
 
   return {
@@ -166,7 +167,7 @@ export function createBridge(ctx) {
         s.position.set(p.w / 2, 18)
         s.rotation = i
       })
-      await tween(650, (t) => {
+      await tween(PLANK_LIGHT_MS, (t) => {
         p.glow.alpha = (1 - t) * 0.9 + 0.35 * t
         p.glow.scale.set(1 + 0.12 * Math.sin(t * Math.PI), 1 + 0.5 * Math.sin(t * Math.PI))
         p.box.y = y0 - 14 * Math.sin(Math.min(1, t * 1.6) * Math.PI) * (1 - t * 0.4)

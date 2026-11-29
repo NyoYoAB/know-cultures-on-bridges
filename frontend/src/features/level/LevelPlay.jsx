@@ -16,6 +16,7 @@ import { hintsLeft } from '../../game/core/index.js'
 import { AnchorLayer, ChoiceTray, CrossingMap, Feedback, PuzzleHud, ResultScreen, SentenceBlanks, feedbackText } from '../../components/game/index.js'
 import { Button, Dialog } from '../../components/ui/index.js'
 import { blankViews, blanksLeft, bridgeSpec, drawbridgeDone, filledOnSentence, isOnSentence, mapView, sentenceOf, trayView } from './viewModel.js'
+import { sentenceBeatMs } from '../../scene/bridges/timing.js'
 import './level.css'
 
 /** The level screen (FR-01 to FR-07, FR-16): scene, puzzle layer, HUD, feedback, result. */
@@ -47,6 +48,7 @@ export default function LevelPlay({ level }) {
 
   const sceneRef = useRef(null)
   const trayRef = useRef(null)
+  const liftRef = useRef(null) // { eventId, done }: the lift of the last correct answer, a promise that ends when the bridge is closed
   const { engine, anchors, failed } = useScene(sceneRef, level.world)
   const [resultEventId, setResultEventId] = useState(0)
 
@@ -71,9 +73,26 @@ export default function LevelPlay({ level }) {
     if (wanted.id === displayId) return undefined
     // A drawbridge that opens and closes needs a longer beat before the next sentence replaces it.
     const lift = event?.type === 'correct' && drawbridgeDone(level, session, displayId)
-    const beat = event?.type === 'correct' ? (settings.reducedMotion ? 300 : lift ? 3200 : 900) : 0
-    const timer = setTimeout(() => setDisplayId(wanted.id), beat)
-    return () => clearTimeout(timer)
+    const beat = event?.type === 'correct' ? sentenceBeatMs({ reducedMotion: settings.reducedMotion, lift }) : 0
+    let live = true
+    const go = () => {
+      if (live) setDisplayId(wanted.id)
+    }
+    // With a lift the sentence changes when the lift has ended (open, then close), not after a fixed time: the lift is
+    // driven by frames and takes longer on a slow device. The beat is then only the cap. The microtask runs after the
+    // effect below has stored the lift of this event.
+    if (lift && !settings.reducedMotion) {
+      // No lift stored for this event: do nothing, the cap timer below ends the wait.
+      Promise.resolve().then(() => {
+        const r = liftRef.current
+        if (r?.eventId === event.id) r.done.then(go, go)
+      })
+    }
+    const timer = setTimeout(go, beat)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wanted.id, displayId, event?.type, settings.reducedMotion])
   const sentence = useMemo(() => level.sentences.find((x) => x.id === displayId) ?? wanted, [level, displayId, wanted])
@@ -150,6 +169,7 @@ export default function LevelPlay({ level }) {
       const bridgeDone = lift
         ? Promise.resolve(lit).then(() => engine.openBridge?.()).then(() => engine.closeBridge?.()).catch(() => {})
         : Promise.resolve(lit)
+      liftRef.current = lift ? { eventId: event.id, done: bridgeDone } : null
       if (event.type === 'correct' && onBridge(selected)) bridgeDone.then(() => engine?.walkTo(selected)).catch(() => {})
       if (event.type === 'complete') {
         // At the end of the last level of a world, the world's signature moment plays too (engine.playSignature, #93).
