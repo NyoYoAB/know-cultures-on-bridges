@@ -17,7 +17,6 @@ Know Cultures on Bridges is for players aged **13 and over**.
 
 Guest play collects no personal data, has no ads, no chat, and no user-generated content. Sign-in is optional and keeps only a keyed hash of the identity and level stars. The game is not directed to children, so a neutral age screen is not required for COPPA; the notice and the terms state the minimum age.
 
-[TODO(owner): legal review - confirm that the notice is enough for the markets where the game is offered, and for countries where the age of digital consent is above 13.]
 
 ## If we learn that a player is under 13
 

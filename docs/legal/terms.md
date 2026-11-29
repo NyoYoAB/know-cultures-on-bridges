@@ -30,9 +30,9 @@ We can suspend or delete an account that abuses the service (for example, automa
 
 The game teaches English with sentences, word lists, facts about cultures and bridges, pictures, music, and sounds. Each level names the source of its cultural fact. We check the facts with care, but the game is a learning game, not a reference work. Tell us about mistakes at [TODO(owner): contact email].
 
-**Licence to you:** [TODO(owner): choose the licence for the game content. Proposal: we give you a personal, non-exclusive, non-transferable licence to use the game and its content for your own learning, not for commercial use. All other rights stay with us or with our licensors.]
+**Licence to you:** we give you a personal, non-exclusive, non-transferable licence to use the game and its content for your own learning, not for commercial use. All other rights stay with us or with our licensors.
 
-Some pictures, sounds, music, and fonts come from other creators under their own licences (for example CC0 or the SIL Open Font License). [TODO(owner): decide where players can see the credits list (for example a Credits page in the app)]
+Some pictures, sounds, music, and fonts come from other creators under their own licences (for example CC0 or the SIL Open Font License). The full credits list is in our asset register: https://github.com/NyoYoAB/know-cultures-on-bridges/blob/main/docs/assets-register.md
 
 ## 5. Acceptable use
 
@@ -48,11 +48,11 @@ Our [Privacy Policy](privacy-policy.md) explains what data the game uses and you
 
 ## 7. Availability and changes
 
-We work to keep the game available, but we do not promise that it is always available or free of errors. Guest progress is stored only on your device; clearing your browser data or uninstalling the app removes it. We can change or end the game; if we end the online service, we give at least [TODO(owner): notice period, for example 30 days] notice in the game.
+We work to keep the game available, but we do not promise that it is always available or free of errors. Guest progress is stored only on your device; clearing your browser data or uninstalling the app removes it. We can change or end the game; if we end the online service, we give at least 30 days notice in the game.
 
 ## 8. Liability
 
-The game is free and provided "as is", to the extent the law permits. Nothing in these terms limits rights that you have under the consumer law of your country and that cannot be excluded by contract. [TODO(owner): legal review of the liability clause for the countries where the game is offered]
+The game is free and provided "as is", to the extent the law permits. Nothing in these terms limits rights that you have under the consumer law of your country and that cannot be excluded by contract.
 
 ## 9. App stores
 
